@@ -34,7 +34,7 @@ namespace Wavvon.Sdk.Generated.Roles.Order
         {
         }
         /// <summary>
-        /// `role_ids` must name exactly the roles the caller may move: every role except the built-ins whose priority is below the caller&apos;s highest. They keep the priorities they held between them, handed out in the new order (equal ones nudged apart), in one transaction. Capability `roles.order`.
+        /// `role_ids` must name exactly the roles the caller may move: every role except `builtin-owner` whose priority is below the caller&apos;s highest. `builtin-everyone` is movable too (capability `roles.order.everyone`), so a role can rank below it; a request that leaves it out keeps it where it is. They keep the priorities they held between them, handed out in the new order (equal ones nudged apart), in one transaction. Capability `roles.order`.
         /// </summary>
         /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.Role&gt;</returns>
         /// <param name="body">The request body</param>
@@ -55,7 +55,7 @@ namespace Wavvon.Sdk.Generated.Roles.Order
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// `role_ids` must name exactly the roles the caller may move: every role except the built-ins whose priority is below the caller&apos;s highest. They keep the priorities they held between them, handed out in the new order (equal ones nudged apart), in one transaction. Capability `roles.order`.
+        /// `role_ids` must name exactly the roles the caller may move: every role except `builtin-owner` whose priority is below the caller&apos;s highest. `builtin-everyone` is movable too (capability `roles.order.everyone`), so a role can rank below it; a request that leaves it out keeps it where it is. They keep the priorities they held between them, handed out in the new order (equal ones nudged apart), in one transaction. Capability `roles.order`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

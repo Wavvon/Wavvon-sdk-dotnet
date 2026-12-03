@@ -5,11 +5,11 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Wavvon.Sdk.Generated.Certs.Revocations
+namespace Wavvon.Sdk.Generated.Moderation.BanlistFlags
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class Revocations : IAdditionalDataHolder, IParsable
+    public partial class BanlistFlags : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -22,8 +22,28 @@ namespace Wavvon.Sdk.Generated.Certs.Revocations
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The revoked_at property</summary>
-        public long? RevokedAt { get; set; }
+        /// <summary>When the source listed them</summary>
+        public long? ListedAt { get; set; }
+        /// <summary>The raised_at property</summary>
+        public long? RaisedAt { get; set; }
+        /// <summary>The reason property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Reason { get; set; }
+#nullable restore
+#else
+        public string Reason { get; set; }
+#endif
+        /// <summary>The source_hub_pubkey property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SourceHubPubkey { get; set; }
+#nullable restore
+#else
+        public string SourceHubPubkey { get; set; }
+#endif
+        /// <summary>The status property</summary>
+        public global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlags_status? Status { get; set; }
         /// <summary>The subject_pubkey property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -33,21 +53,21 @@ namespace Wavvon.Sdk.Generated.Certs.Revocations
         public string SubjectPubkey { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Certs.Revocations.Revocations"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlags"/> and sets the default values.
         /// </summary>
-        public Revocations()
+        public BanlistFlags()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Certs.Revocations.Revocations"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlags"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Wavvon.Sdk.Generated.Certs.Revocations.Revocations CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlags CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Wavvon.Sdk.Generated.Certs.Revocations.Revocations();
+            return new global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlags();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -58,7 +78,11 @@ namespace Wavvon.Sdk.Generated.Certs.Revocations
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "revoked_at", n => { RevokedAt = n.GetLongValue(); } },
+                { "listed_at", n => { ListedAt = n.GetLongValue(); } },
+                { "raised_at", n => { RaisedAt = n.GetLongValue(); } },
+                { "reason", n => { Reason = n.GetStringValue(); } },
+                { "source_hub_pubkey", n => { SourceHubPubkey = n.GetStringValue(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlags_status>(); } },
                 { "subject_pubkey", n => { SubjectPubkey = n.GetStringValue(); } },
             };
         }
@@ -70,7 +94,11 @@ namespace Wavvon.Sdk.Generated.Certs.Revocations
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("id", Id);
-            writer.WriteLongValue("revoked_at", RevokedAt);
+            writer.WriteLongValue("listed_at", ListedAt);
+            writer.WriteLongValue("raised_at", RaisedAt);
+            writer.WriteStringValue("reason", Reason);
+            writer.WriteStringValue("source_hub_pubkey", SourceHubPubkey);
+            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlags_status>("status", Status);
             writer.WriteStringValue("subject_pubkey", SubjectPubkey);
             writer.WriteAdditionalData(AdditionalData);
         }

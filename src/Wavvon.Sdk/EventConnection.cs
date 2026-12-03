@@ -1,4 +1,5 @@
 using System.Buffers;
+using System.Net;
 using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
@@ -96,6 +97,13 @@ public sealed class EventConnection : IAsyncDisposable
             }
         }
     }
+
+    /// <summary>
+    /// Why the stream closed on its own: the hub refused a fresh login (401/403), which is what a
+    /// kick, a ban or leaving the hub looks like. <see langword="null"/> while running and after
+    /// <see cref="DisposeAsync"/>.
+    /// </summary>
+    public HubException? EndedBy { get; private set; }
 
     /// <summary>
     /// Every event in order, until the stream is disposed. Read it from one consumer only.
@@ -254,6 +262,12 @@ public sealed class EventConnection : IAsyncDisposable
                     try
                     {
                         await _reauthenticate(stop).ConfigureAwait(false);
+                    }
+                    catch (HubException e) when (e.Status is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+                    {
+                        // Membership ended: reconnecting would only knock on a closed door.
+                        EndedBy = e;
+                        return;
                     }
                     catch (WavvonException)
                     {

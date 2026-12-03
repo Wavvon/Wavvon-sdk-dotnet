@@ -39,6 +39,9 @@ public sealed record WavvonClientOptions
     /// <summary>Admits the program on an <c>invite_only</c> hub. Only needed the first time.</summary>
     public string? InviteCode { get; init; }
 
+    /// <summary>Certificates presented at every login; see <see cref="WavvonAuth.AuthenticateAsync"/>.</summary>
+    public IReadOnlyList<System.Text.Json.JsonElement>? Certifications { get; init; }
+
     /// <summary>The retry budget for every request and for reconnects.</summary>
     public RetryOptions Retry { get; init; } = RetryOptions.Default;
 
@@ -360,7 +363,8 @@ public sealed class WavvonClient : IDisposable
         try
         {
             var session = await WavvonAuth.AuthenticateAsync(
-                _transport, _hubUrl, _options.Identity, _options.InviteCode, _options.Retry, CancellationToken.None).ConfigureAwait(false);
+                _transport, _hubUrl, _options.Identity, _options.InviteCode, _options.Certifications, _options.Retry,
+                CancellationToken.None).ConfigureAwait(false);
             _session = session;
             SetState(SessionState.Ready);
             return session;

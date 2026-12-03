@@ -23,6 +23,7 @@ using Wavvon.Sdk.Generated.Channels.Item.Tags;
 using Wavvon.Sdk.Generated.Channels.Item.TalkGrants;
 using Wavvon.Sdk.Generated.Channels.Item.TalkPower;
 using Wavvon.Sdk.Generated.Channels.Item.Upload;
+using Wavvon.Sdk.Generated.Channels.Item.VoiceKick;
 using Wavvon.Sdk.Generated.Channels.Item.VoiceMutes;
 using Wavvon.Sdk.Generated.Channels.Item.VoicePins;
 namespace Wavvon.Sdk.Generated.Channels.Item
@@ -107,6 +108,11 @@ namespace Wavvon.Sdk.Generated.Channels.Item
         public global::Wavvon.Sdk.Generated.Channels.Item.Upload.UploadRequestBuilder Upload
         {
             get => new global::Wavvon.Sdk.Generated.Channels.Item.Upload.UploadRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The voiceKick property</summary>
+        public global::Wavvon.Sdk.Generated.Channels.Item.VoiceKick.VoiceKickRequestBuilder VoiceKick
+        {
+            get => new global::Wavvon.Sdk.Generated.Channels.Item.VoiceKick.VoiceKickRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The voiceMutes property</summary>
         public global::Wavvon.Sdk.Generated.Channels.Item.VoiceMutes.VoiceMutesRequestBuilder VoiceMutes

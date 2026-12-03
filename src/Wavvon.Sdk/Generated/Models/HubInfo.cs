@@ -123,8 +123,6 @@ namespace Wavvon.Sdk.Generated.Models
 #endif
         /// <summary>The max_attachment_bytes property</summary>
         public long? MaxAttachmentBytes { get; set; }
-        /// <summary>The min_pow_level property</summary>
-        public int? MinPowLevel { get; set; }
         /// <summary>The min_security_level property</summary>
         public int? MinSecurityLevel { get; set; }
         /// <summary>The name property</summary>
@@ -260,7 +258,6 @@ namespace Wavvon.Sdk.Generated.Models
                 { "landing", n => { Landing = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.Landing>(global::Wavvon.Sdk.Generated.Models.Landing.CreateFromDiscriminatorValue); } },
                 { "languages", n => { Languages = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.HubLanguages>(global::Wavvon.Sdk.Generated.Models.HubLanguages.CreateFromDiscriminatorValue); } },
                 { "max_attachment_bytes", n => { MaxAttachmentBytes = n.GetLongValue(); } },
-                { "min_pow_level", n => { MinPowLevel = n.GetIntValue(); } },
                 { "min_security_level", n => { MinSecurityLevel = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "nsfw", n => { Nsfw = n.GetBoolValue(); } },
@@ -301,7 +298,6 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteBoolValue("lan_mode", LanMode);
             writer.WriteStringValue("lan_tls", LanTls);
             writer.WriteLongValue("max_attachment_bytes", MaxAttachmentBytes);
-            writer.WriteIntValue("min_pow_level", MinPowLevel);
             writer.WriteIntValue("min_security_level", MinSecurityLevel);
             writer.WriteStringValue("name", Name);
             writer.WriteBoolValue("nsfw", Nsfw);
