@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 using System;
+using Wavvon.Sdk.Generated.Moderation.BanlistFlags;
 using Wavvon.Sdk.Generated.Moderation.Bans;
 using Wavvon.Sdk.Generated.Moderation.History;
 using Wavvon.Sdk.Generated.Moderation.Kick;
@@ -20,6 +21,11 @@ namespace Wavvon.Sdk.Generated.Moderation
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ModerationRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The banlistFlags property</summary>
+        public global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlagsRequestBuilder BanlistFlags
+        {
+            get => new global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlagsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The bans property</summary>
         public global::Wavvon.Sdk.Generated.Moderation.Bans.BansRequestBuilder Bans
         {

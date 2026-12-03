@@ -195,6 +195,9 @@ public sealed record VoiceTalkGrantedEvent : VoiceEvent;
 /// <param name="Auto">Whether the AFK sweep asked.</param>
 public sealed record VoiceMoveRequestedEvent(string TargetChannelId, string TargetChannelName, string? SourceChannelId, string? EventId, bool Auto) : VoiceEvent;
 
+/// <summary>A moderator removed this program from the room. The room is closed and not rejoined; joining again is allowed at once.</summary>
+public sealed record VoiceKickedEvent : VoiceEvent;
+
 /// <summary>The socket dropped, which ended the room on the hub; the SDK is joining again with a fresh key.</summary>
 public sealed record VoiceRejoiningEvent : VoiceEvent;
 
@@ -977,6 +980,15 @@ public sealed class Voice : IAsyncDisposable
                     {
                         _maySpeak = true;
                         Emit(new VoiceTalkGrantedEvent());
+                    }
+                    break;
+                case "voice_kicked":
+                    // The hub already dropped us: no voice_leave, and no rejoin.
+                    if (Str(raw, "channel_id") == _channelId)
+                    {
+                        _inRoom = false;
+                        Emit(new VoiceKickedEvent());
+                        _ = Task.Run(ShutdownAsync);
                     }
                     break;
                 case "voice_move":

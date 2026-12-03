@@ -38,6 +38,16 @@ namespace Wavvon.Sdk.Generated.Users.Item.Profile
 #else
         public string DisplayName { get; set; }
 #endif
+        /// <summary>How the membership ended. Present only for a former member, and only to a caller who may kick or ban.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_exit? Exit { get; set; }
+#nullable restore
+#else
+        public global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_exit Exit { get; set; }
+#endif
+        /// <summary>Left, kicked or banned. Every field but the name is then empty. Behind the `members.former` capability.</summary>
+        public bool? FormerMember { get; set; }
         /// <summary>The joined_at property</summary>
         public long? JoinedAt { get; set; }
         /// <summary>The public_key property</summary>
@@ -84,6 +94,8 @@ namespace Wavvon.Sdk.Generated.Users.Item.Profile
                 { "avatar", n => { Avatar = n.GetStringValue(); } },
                 { "badges", n => { Badges = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_badges>(global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_badges.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "display_name", n => { DisplayName = n.GetStringValue(); } },
+                { "exit", n => { Exit = n.GetObjectValue<global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_exit>(global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_exit.CreateFromDiscriminatorValue); } },
+                { "former_member", n => { FormerMember = n.GetBoolValue(); } },
                 { "joined_at", n => { JoinedAt = n.GetLongValue(); } },
                 { "public_key", n => { PublicKey = n.GetStringValue(); } },
                 { "roles", n => { Roles = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_roles>(global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_roles.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -99,6 +111,8 @@ namespace Wavvon.Sdk.Generated.Users.Item.Profile
             writer.WriteStringValue("avatar", Avatar);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_badges>("badges", Badges);
             writer.WriteStringValue("display_name", DisplayName);
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_exit>("exit", Exit);
+            writer.WriteBoolValue("former_member", FormerMember);
             writer.WriteLongValue("joined_at", JoinedAt);
             writer.WriteStringValue("public_key", PublicKey);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_roles>("roles", Roles);

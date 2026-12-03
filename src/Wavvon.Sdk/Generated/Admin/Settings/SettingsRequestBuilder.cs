@@ -13,7 +13,6 @@ using Wavvon.Sdk.Generated.Admin.Settings.Listing;
 using Wavvon.Sdk.Generated.Admin.Settings.Lobby;
 using Wavvon.Sdk.Generated.Admin.Settings.Lockdown;
 using Wavvon.Sdk.Generated.Admin.Settings.Moderation;
-using Wavvon.Sdk.Generated.Admin.Settings.Pow;
 using Wavvon.Sdk.Generated.Admin.Settings.Tags;
 using Wavvon.Sdk.Generated.Admin.Settings.Widget;
 namespace Wavvon.Sdk.Generated.Admin.Settings
@@ -58,11 +57,6 @@ namespace Wavvon.Sdk.Generated.Admin.Settings
         public global::Wavvon.Sdk.Generated.Admin.Settings.Moderation.ModerationRequestBuilder Moderation
         {
             get => new global::Wavvon.Sdk.Generated.Admin.Settings.Moderation.ModerationRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The pow property</summary>
-        public global::Wavvon.Sdk.Generated.Admin.Settings.Pow.PowRequestBuilder Pow
-        {
-            get => new global::Wavvon.Sdk.Generated.Admin.Settings.Pow.PowRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The tags property</summary>
         public global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsRequestBuilder Tags

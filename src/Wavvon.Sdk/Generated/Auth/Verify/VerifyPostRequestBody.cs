@@ -57,14 +57,6 @@ namespace Wavvon.Sdk.Generated.Auth.Verify
 #endif
         /// <summary>Set by a hub authenticating to federate; yields a `peer` session unless the key is already a member</summary>
         public bool? IsHub { get; set; }
-        /// <summary>The pow_proof property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Wavvon.Sdk.Generated.Models.PowProof? PowProof { get; set; }
-#nullable restore
-#else
-        public global::Wavvon.Sdk.Generated.Models.PowProof PowProof { get; set; }
-#endif
         /// <summary>The public_key property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -124,7 +116,6 @@ namespace Wavvon.Sdk.Generated.Auth.Verify
                 { "challenge_token", n => { ChallengeToken = n.GetStringValue(); } },
                 { "invite_code", n => { InviteCode = n.GetStringValue(); } },
                 { "is_hub", n => { IsHub = n.GetBoolValue(); } },
-                { "pow_proof", n => { PowProof = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.PowProof>(global::Wavvon.Sdk.Generated.Models.PowProof.CreateFromDiscriminatorValue); } },
                 { "public_key", n => { PublicKey = n.GetStringValue(); } },
                 { "security_level", n => { SecurityLevel = n.GetIntValue(); } },
                 { "security_nonce", n => { SecurityNonce = n.GetLongValue(); } },
@@ -145,7 +136,6 @@ namespace Wavvon.Sdk.Generated.Auth.Verify
             writer.WriteStringValue("challenge_token", ChallengeToken);
             writer.WriteStringValue("invite_code", InviteCode);
             writer.WriteBoolValue("is_hub", IsHub);
-            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.PowProof>("pow_proof", PowProof);
             writer.WriteStringValue("public_key", PublicKey);
             writer.WriteIntValue("security_level", SecurityLevel);
             writer.WriteLongValue("security_nonce", SecurityNonce);

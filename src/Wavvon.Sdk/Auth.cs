@@ -1,5 +1,6 @@
 using System.Net.Http.Json;
 using System.Text;
+using System.Text.Json;
 
 namespace Wavvon.Sdk;
 
@@ -67,6 +68,10 @@ public static class WavvonAuth
     /// <param name="hubUrl">The hub's base URL.</param>
     /// <param name="identity">Signs the challenge.</param>
     /// <param name="inviteCode">Needed once, on an <c>invite_only</c> hub, to be admitted. Ignored for members.</param>
+    /// <param name="certifications">
+    /// Certificates to present, from issuers the hub trusts, for its fast lane past the lobby and approval.
+    /// The hub confirms each one with its issuer.
+    /// </param>
     /// <param name="retry">The retry budget; <see langword="null"/> for the defaults.</param>
     /// <param name="cancellationToken">Cancels the login.</param>
     /// <exception cref="HubException">The hub refused the login.</exception>
@@ -76,6 +81,7 @@ public static class WavvonAuth
         Uri hubUrl,
         Identity identity,
         string? inviteCode = null,
+        IReadOnlyList<JsonElement>? certifications = null,
         RetryOptions? retry = null,
         CancellationToken cancellationToken = default)
     {
@@ -117,7 +123,8 @@ public static class WavvonAuth
                 var bytes = ChallengeSigningBytes(Hex.Decode(challenge.Challenge, "the challenge"), challenge.Scheme, serverPubkey);
                 return await PostAsync(
                     "auth/verify",
-                    new VerifyRequest(identity.PublicKey, challenge.Challenge, Hex.Encode(identity.Sign(bytes)), inviteCode),
+                    new VerifyRequest(identity.PublicKey, challenge.Challenge, Hex.Encode(identity.Sign(bytes)), inviteCode,
+                        certifications is { Count: > 0 } ? certifications : null),
                     ct).ConfigureAwait(false);
             },
             retry,
@@ -139,7 +146,8 @@ public static class WavvonAuth
 
     private sealed record ServerInfo(string? PublicKey);
 
-    private sealed record VerifyRequest(string PublicKey, string Challenge, string Signature, string? InviteCode);
+    private sealed record VerifyRequest(string PublicKey, string Challenge, string Signature, string? InviteCode,
+        IReadOnlyList<JsonElement>? Certifications);
 
     private sealed record VerifyAnswer(string Token, string? Scope, string? CanonicalPubkey);
 }
