@@ -173,10 +173,56 @@ public sealed class WavvonClient : IDisposable
     /// Registers or replaces this identity's app profile (<c>apps.register</c>). Do it before
     /// <see cref="Connect"/>: the hub only pushes hub events to a socket opened by a registered app.
     /// </summary>
+    /// <remarks>
+    /// <see cref="ProfilePutRequestBody.Needs"/> declares the permissions the program needs, so an
+    /// admin sees what is missing; it grants nothing. <see langword="null"/> keeps the stored list,
+    /// an empty list clears it. On a hub without <c>apps.needs</c> the field is left out and the
+    /// rest of the profile is still registered.
+    /// </remarks>
     public async Task SetAppProfileAsync(ProfilePutRequestBody profile, CancellationToken cancellationToken = default)
     {
+        ArgumentNullException.ThrowIfNull(profile);
         await RequireCapabilityAsync("apps.register", cancellationToken).ConfigureAwait(false);
+        if (profile.Needs is not null && !await HasCapabilityAsync("apps.needs", cancellationToken).ConfigureAwait(false))
+        {
+            profile = WithoutNeeds(profile);
+        }
         await Rest.Me.App.Profile.PutAsync(profile, cancellationToken: cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// A copy of <paramref name="profile"/> without <c>needs</c>, through the wire form so that no
+    /// field (including <see cref="ProfilePutRequestBody.AdditionalData"/>) is lost and the caller's
+    /// object is left as it was.
+    /// </summary>
+    private static ProfilePutRequestBody WithoutNeeds(ProfilePutRequestBody profile)
+    {
+        using var writer = new JsonSerializationWriter();
+        writer.WriteObjectValue(null, profile);
+        using var content = writer.GetSerializedContent();
+        using var doc = JsonDocument.Parse(content);
+        var copy = new JsonParseNode(doc.RootElement).GetObjectValue(ProfilePutRequestBody.CreateFromDiscriminatorValue)!;
+        copy.Needs = null;
+        return copy;
+    }
+
+    /// <summary>
+    /// <c>GET /me/app</c> (<c>apps.register</c>): this identity's app profile and commands, or
+    /// <see langword="null"/> when none is registered. <see cref="AppRegistration.Needs"/> lists the
+    /// declared needs with <see cref="AppNeedStatus.Held"/> per entry; it is <see langword="null"/>
+    /// on a hub without <c>apps.needs</c>.
+    /// </summary>
+    public async Task<AppRegistration?> GetAppRegistrationAsync(CancellationToken cancellationToken = default)
+    {
+        await RequireCapabilityAsync("apps.register", cancellationToken).ConfigureAwait(false);
+        try
+        {
+            return await Rest.Me.App.GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false);
+        }
+        catch (HubException e) when (e.Status == HttpStatusCode.NotFound)
+        {
+            return null;
+        }
     }
 
     /// <summary>Replaces this app's slash commands (<c>apps.register</c>).</summary>

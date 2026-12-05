@@ -56,7 +56,13 @@ app.MapWavvonDispatch("/hook", new DispatchHandlerOptions
 });
 await app.StartAsync();
 
-await client.SetAppProfileAsync(new ProfilePutRequestBody { Name = "Echo", WebhookUrl = "https://bot.example/hook" });
+await client.SetAppProfileAsync(new ProfilePutRequestBody
+{
+    Name = "Echo",
+    WebhookUrl = "https://bot.example/hook",
+    // What the program needs to run, so an admin sees what is missing. Grants nothing.
+    Needs = [new AppNeed { Permission = "messages.send" }],
+});
 await client.SetAppCommandsAsync([new AppCommandDef { Name = "echo", Description = "Repeat after me" }]);
 
 await using var events = client.Connect();
@@ -84,7 +90,8 @@ A fuller one is [samples/EchoBot](samples/EchoBot/Program.cs).
 | Keyset paging to the end of a list | `Pager.PaginateAsync` |
 | WebSocket events with resume after reconnect | `client.Connect()` -> `EventConnection.ReadAllAsync` |
 | HTTP polling instead of a socket | `PollEventsAsync(cursor)` |
-| App registration | `SetAppProfileAsync`, `SetAppCommandsAsync`, `SetAppSubscriptionsAsync` |
+| App registration | `SetAppProfileAsync`, `SetAppCommandsAsync`, `SetAppSubscriptionsAsync`, `GetAppRegistrationAsync` |
+| Declared permission needs, read back with `Held` per entry | `SetAppProfileAsync` with `Needs`, `GetAppRegistrationAsync` |
 | Slash command and button webhooks | `DispatchHandler`, `WebhookVerifier.VerifyDispatch`, `MapWavvonDispatch` |
 | Outgoing webhook receiver | `WebhookVerifier.VerifyOutgoingWebhook` |
 | Mini-app host | `EventConnection.AnnounceAppAsync`, `DismissAppAsync`, `SendMiniAppMessageAsync` |
@@ -108,7 +115,8 @@ advertise throws `UnsupportedByHubException`.
 
 | Feature | Capability |
 |---|---|
-| `SetAppProfileAsync`, `SetAppCommandsAsync`, `SetAppSubscriptionsAsync`, embeds, game cards | `apps.register` |
+| `SetAppProfileAsync`, `SetAppCommandsAsync`, `SetAppSubscriptionsAsync`, `GetAppRegistrationAsync`, embeds, game cards | `apps.register` |
+| `Needs` in `SetAppProfileAsync` (left out, not refused, on a hub without it) | `apps.needs` |
 | `VerifyDispatch` / `VerifyOutgoingWebhook` (they require `X-Wavvon-Signature-V1`) | `webhooks.signedtimestamp` |
 | Paging `GET /users`, `/conversations/{id}/messages`, `/admin/reports` | `list.cursor` |
 | Paging bans, mutes, invites, pending, conversations, pins, polls | `list.cursor.lists` |

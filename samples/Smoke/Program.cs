@@ -13,8 +13,9 @@
 // its owner first.
 //
 // Authenticates as a fresh identity, posts a message, registers a slash command, invokes it, and
-// checks that the verified invocation's reply lands in the channel, and polls the message back from
-// GET /me/events.
+// checks that the verified invocation's reply lands in the channel, polls the message back from
+// GET /me/events, and (on a hub with apps.needs) declares permission needs and reads them back.
+// The command name has a random suffix, so the smoke can run again against the same hub.
 
 using System.Collections.Concurrent;
 using System.Diagnostics;
@@ -83,9 +84,12 @@ internal static class Smoke
             var port = new Uri(app.Urls.First()).Port;
             var webhookUrl = $"http://{Environment.GetEnvironmentVariable("WAVVON_SMOKE_WEBHOOK_HOST") ?? "127.0.0.1"}:{port}/hook";
 
-            await client.SetAppProfileAsync(new ProfilePutRequestBody { Name = "SDK smoke", Description = "Wavvon.Sdk smoke test", WebhookUrl = webhookUrl }, ct);
-            await client.SetAppCommandsAsync([new AppCommandDef { Name = "sdksmoke", Description = "Answers pong", CooldownSeconds = 0 }], ct);
-            step($"registered /sdksmoke -> {webhookUrl}");
+            ProfilePutRequestBody Profile(List<AppNeed>? needs = null) =>
+                new() { Name = "SDK smoke", Description = "Wavvon.Sdk smoke test", WebhookUrl = webhookUrl, Needs = needs };
+            var command = $"sdksmoke{Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(3))}";
+            await client.SetAppProfileAsync(Profile(), ct);
+            await client.SetAppCommandsAsync([new AppCommandDef { Name = command, Description = "Answers pong", CooldownSeconds = 0 }], ct);
+            step($"registered /{command} -> {webhookUrl}");
 
             // After the profile, so the hub treats this socket as an app's.
             await using var events = client.Connect();
@@ -148,9 +152,9 @@ internal static class Smoke
             }
             step($"posted a message and saw it come back (created_at {own.Message.CreatedAt})");
 
-            await PostAsync("/sdksmoke ping");
+            await PostAsync($"/{command} ping");
             var reply = await WaitForAsync(m => m.Message.Content == "pong: ping", "the slash command reply");
-            if (invocation is not { Command: "sdksmoke", ArgsRaw: "ping" })
+            if (invocation?.Command != command || invocation.ArgsRaw != "ping")
             {
                 throw new InvalidOperationException($"odd invocation {invocation}");
             }
@@ -170,6 +174,51 @@ internal static class Smoke
                 throw new InvalidOperationException("the cursor did not page forward");
             }
             step($"polled {polled.Count} events, ours at seq {ours.Seq}");
+
+            if (await client.HasCapabilityAsync("apps.needs", ct))
+            {
+                await client.SetAppProfileAsync(Profile(
+                    [new AppNeed { Permission = "messages.send" }, new AppNeed { Permission = "messages.manage", ChannelId = channelId }]), ct);
+                var declared = (await client.GetAppRegistrationAsync(ct))?.Needs
+                    ?? throw new InvalidOperationException("GET /me/app returned no needs");
+                var shape = string.Join(", ", declared.Select(n => $"{n.Permission}@{n.ChannelId}"));
+                if (shape != $"messages.send@, messages.manage@{channelId}")
+                {
+                    throw new InvalidOperationException($"needs read back as {shape}");
+                }
+                if (declared.Any(n => n.Held is null))
+                {
+                    throw new InvalidOperationException("held missing in the needs read back");
+                }
+                if (declared[1].Held == true)
+                {
+                    throw new InvalidOperationException("messages.manage reported held: the declaration must grant nothing");
+                }
+                await client.SetAppProfileAsync(Profile(), ct);
+                if ((await client.GetAppRegistrationAsync(ct))?.Needs?.Count != 2)
+                {
+                    throw new InvalidOperationException("omitting needs did not keep them");
+                }
+                try
+                {
+                    await client.SetAppProfileAsync(Profile([new AppNeed { Permission = "no.such.permission" }]), ct);
+                    throw new InvalidOperationException("an unknown permission was accepted");
+                }
+                catch (HubException e) when (e.Status == System.Net.HttpStatusCode.BadRequest)
+                {
+                    // Expected: the hub refuses a permission it does not know.
+                }
+                await client.SetAppProfileAsync(Profile([]), ct);
+                if ((await client.GetAppRegistrationAsync(ct))?.Needs?.Count != 0)
+                {
+                    throw new InvalidOperationException("needs: [] did not clear them");
+                }
+                step($"declared needs and read them back ({string.Join(", ", declared.Select(n => $"{n.Permission} held={n.Held}"))})");
+            }
+            else
+            {
+                step("hub lacks apps.needs: needs not declared");
+            }
 
             if (!unknown.IsEmpty)
             {
