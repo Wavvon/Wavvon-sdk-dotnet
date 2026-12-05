@@ -47,7 +47,7 @@ namespace Wavvon.Sdk.Generated.Federation.Forum.Channels.Item.Posts
         {
         }
         /// <summary>
-        /// Requires `forum_remote_write = posts_and_replies`.
+        /// Requires `forum.posts.create` for the visitor on the channel.
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.PostDetail"/></returns>
         /// <param name="body">The request body</param>
@@ -67,7 +67,7 @@ namespace Wavvon.Sdk.Generated.Federation.Forum.Channels.Item.Posts
             return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.PostDetail>(requestInfo, global::Wavvon.Sdk.Generated.Models.PostDetail.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Requires `forum_remote_write = posts_and_replies`.
+        /// Requires `forum.posts.create` for the visitor on the channel.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

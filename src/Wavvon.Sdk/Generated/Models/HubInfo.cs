@@ -123,6 +123,14 @@ namespace Wavvon.Sdk.Generated.Models
 #endif
         /// <summary>The max_attachment_bytes property</summary>
         public long? MaxAttachmentBytes { get; set; }
+        /// <summary>Capability `webhooks.disclosure`. One entry per active outgoing webhook subscribed to a `message.*` event: where message content leaves the hub. Derived from the subscriptions, never a setting, so an admin cannot switch it off. Webhooks that receive no message content are not listed. Omitted while the list is empty.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Wavvon.Sdk.Generated.Models.HubInfo_message_disclosures>? MessageDisclosures { get; set; }
+#nullable restore
+#else
+        public List<global::Wavvon.Sdk.Generated.Models.HubInfo_message_disclosures> MessageDisclosures { get; set; }
+#endif
         /// <summary>The min_security_level property</summary>
         public int? MinSecurityLevel { get; set; }
         /// <summary>The name property</summary>
@@ -167,6 +175,14 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string SfuUrl { get; set; }
 #endif
+        /// <summary>Language codes spoken on the hub.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? SpokenLanguages { get; set; }
+#nullable restore
+#else
+        public List<string> SpokenLanguages { get; set; }
+#endif
         /// <summary>The most a screen share or camera may declare in `screen_share_start` (hubs advertising `screenshare.limits`). Each field is omitted when uncapped. Read-only on `/info` and `GET /hub/settings`; in `PATCH /hub` the object replaces all four, and a field left out or 0 clears it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -198,22 +214,6 @@ namespace Wavvon.Sdk.Generated.Models
 #nullable restore
 #else
         public string Version { get; set; }
-#endif
-        /// <summary>Omitted unless set.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? WelcomeInviteUrl { get; set; }
-#nullable restore
-#else
-        public string WelcomeInviteUrl { get; set; }
-#endif
-        /// <summary>Omitted unless set.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? WelcomeLabel { get; set; }
-#nullable restore
-#else
-        public string WelcomeLabel { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Models.HubInfo"/> and sets the default values.
@@ -258,6 +258,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "landing", n => { Landing = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.Landing>(global::Wavvon.Sdk.Generated.Models.Landing.CreateFromDiscriminatorValue); } },
                 { "languages", n => { Languages = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.HubLanguages>(global::Wavvon.Sdk.Generated.Models.HubLanguages.CreateFromDiscriminatorValue); } },
                 { "max_attachment_bytes", n => { MaxAttachmentBytes = n.GetLongValue(); } },
+                { "message_disclosures", n => { MessageDisclosures = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.HubInfo_message_disclosures>(global::Wavvon.Sdk.Generated.Models.HubInfo_message_disclosures.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "min_security_level", n => { MinSecurityLevel = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "nsfw", n => { Nsfw = n.GetBoolValue(); } },
@@ -265,12 +266,11 @@ namespace Wavvon.Sdk.Generated.Models
                 { "rotation", n => { Rotation = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.HubInfo_rotation>(global::Wavvon.Sdk.Generated.Models.HubInfo_rotation.CreateFromDiscriminatorValue); } },
                 { "self_tags", n => { SelfTags = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "sfu_url", n => { SfuUrl = n.GetStringValue(); } },
+                { "spoken_languages", n => { SpokenLanguages = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "stream_limits", n => { StreamLimits = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.StreamLimits>(global::Wavvon.Sdk.Generated.Models.StreamLimits.CreateFromDiscriminatorValue); } },
                 { "theme", n => { Theme = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.HubInfo_theme>(global::Wavvon.Sdk.Generated.Models.HubInfo_theme.CreateFromDiscriminatorValue); } },
                 { "timezone", n => { Timezone = n.GetStringValue(); } },
                 { "version", n => { Version = n.GetStringValue(); } },
-                { "welcome_invite_url", n => { WelcomeInviteUrl = n.GetStringValue(); } },
-                { "welcome_label", n => { WelcomeLabel = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -298,6 +298,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteBoolValue("lan_mode", LanMode);
             writer.WriteStringValue("lan_tls", LanTls);
             writer.WriteLongValue("max_attachment_bytes", MaxAttachmentBytes);
+            writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.HubInfo_message_disclosures>("message_disclosures", MessageDisclosures);
             writer.WriteIntValue("min_security_level", MinSecurityLevel);
             writer.WriteStringValue("name", Name);
             writer.WriteBoolValue("nsfw", Nsfw);
@@ -305,12 +306,11 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.HubInfo_rotation>("rotation", Rotation);
             writer.WriteCollectionOfPrimitiveValues<string>("self_tags", SelfTags);
             writer.WriteStringValue("sfu_url", SfuUrl);
+            writer.WriteCollectionOfPrimitiveValues<string>("spoken_languages", SpokenLanguages);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.StreamLimits>("stream_limits", StreamLimits);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.HubInfo_theme>("theme", Theme);
             writer.WriteStringValue("timezone", Timezone);
             writer.WriteStringValue("version", Version);
-            writer.WriteStringValue("welcome_invite_url", WelcomeInviteUrl);
-            writer.WriteStringValue("welcome_label", WelcomeLabel);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

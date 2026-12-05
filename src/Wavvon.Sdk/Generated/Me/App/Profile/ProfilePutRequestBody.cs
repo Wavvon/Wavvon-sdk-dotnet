@@ -87,6 +87,14 @@ namespace Wavvon.Sdk.Generated.Me.App.Profile
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>The permissions the program needs; replaces the stored list. Omitted leaves it as it is, an empty list clears it. At most 64 entries; duplicates collapse. Grants nothing.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Wavvon.Sdk.Generated.Models.AppNeed>? Needs { get; set; }
+#nullable restore
+#else
+        public List<global::Wavvon.Sdk.Generated.Models.AppNeed> Needs { get; set; }
+#endif
         /// <summary>The requires_camera property</summary>
         public bool? RequiresCamera { get; set; }
         /// <summary>https only; receives slash invocations</summary>
@@ -131,6 +139,7 @@ namespace Wavvon.Sdk.Generated.Me.App.Profile
                 { "masquerade", n => { Masquerade = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.Masquerade>(global::Wavvon.Sdk.Generated.Models.Masquerade.CreateFromDiscriminatorValue); } },
                 { "mini_app_url", n => { MiniAppUrl = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "needs", n => { Needs = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.AppNeed>(global::Wavvon.Sdk.Generated.Models.AppNeed.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "requires_camera", n => { RequiresCamera = n.GetBoolValue(); } },
                 { "webhook_url", n => { WebhookUrl = n.GetStringValue(); } },
             };
@@ -151,6 +160,7 @@ namespace Wavvon.Sdk.Generated.Me.App.Profile
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.Masquerade>("masquerade", Masquerade);
             writer.WriteStringValue("mini_app_url", MiniAppUrl);
             writer.WriteStringValue("name", Name);
+            writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.AppNeed>("needs", Needs);
             writer.WriteBoolValue("requires_camera", RequiresCamera);
             writer.WriteStringValue("webhook_url", WebhookUrl);
             writer.WriteAdditionalData(AdditionalData);

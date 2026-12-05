@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using Wavvon.Sdk.Generated.Soundboard.Item;
+using Wavvon.Sdk.Generated.Soundboard.Settings;
 namespace Wavvon.Sdk.Generated.Soundboard
 {
     /// <summary>
@@ -17,6 +18,11 @@ namespace Wavvon.Sdk.Generated.Soundboard
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SoundboardRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The settings property</summary>
+        public global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsRequestBuilder Settings
+        {
+            get => new global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the Wavvon.Sdk.Generated.soundboard.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardItemRequestBuilder"/></returns>
@@ -65,7 +71,7 @@ namespace Wavvon.Sdk.Generated.Soundboard
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Multipart upload: `name` (text), optional `emoji` (text), `audio` (Opus-in-Ogg file, ≤512 KB, ≤10s). Hubs cap at 50 clips.
+        /// Multipart upload: `name` (text), optional `emoji` (text), `audio` (Opus-in-Ogg file). The duration and byte limits are the hub&apos;s (`GET /soundboard/settings`; 10 s and 512 KB by default). There is no cap on the number of clips.
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Soundboard.SoundboardPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -104,7 +110,7 @@ namespace Wavvon.Sdk.Generated.Soundboard
             return requestInfo;
         }
         /// <summary>
-        /// Multipart upload: `name` (text), optional `emoji` (text), `audio` (Opus-in-Ogg file, ≤512 KB, ≤10s). Hubs cap at 50 clips.
+        /// Multipart upload: `name` (text), optional `emoji` (text), `audio` (Opus-in-Ogg file). The duration and byte limits are the hub&apos;s (`GET /soundboard/settings`; 10 s and 512 KB by default). There is no cap on the number of clips.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

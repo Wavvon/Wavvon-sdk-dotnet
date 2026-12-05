@@ -50,7 +50,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Permissions.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Cannot grant `admin` via an overwrite, cannot edit a role at or above the caller&apos;s own priority, and can only allow permissions the caller effectively holds on the channel.
+        /// Cannot grant `admin` via an overwrite, cannot edit a role at or above the caller&apos;s own priority, and can only allow permissions the caller effectively holds on the channel. `role_id` may also be an alliance role id or the base role of an alliance (`alleati-{alliance_id}`): then only channel-scoped permissions may be named, and never `moderation.ban.temporary` or `moderation.ban.permanent`; a hub-scoped permission is refused with 400.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="body">The request body</param>
@@ -88,7 +88,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Permissions.Item
             return requestInfo;
         }
         /// <summary>
-        /// Cannot grant `admin` via an overwrite, cannot edit a role at or above the caller&apos;s own priority, and can only allow permissions the caller effectively holds on the channel.
+        /// Cannot grant `admin` via an overwrite, cannot edit a role at or above the caller&apos;s own priority, and can only allow permissions the caller effectively holds on the channel. `role_id` may also be an alliance role id or the base role of an alliance (`alleati-{alliance_id}`): then only channel-scoped permissions may be named, and never `moderation.ban.temporary` or `moderation.ban.permanent`; a hub-scoped permission is refused with 400.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

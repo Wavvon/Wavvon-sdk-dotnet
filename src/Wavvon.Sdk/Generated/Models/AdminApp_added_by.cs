@@ -5,45 +5,48 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Wavvon.Sdk.Generated.Admin.Settings.Moderation
+namespace Wavvon.Sdk.Generated.Models
 {
+    /// <summary>
+    /// The identity that made the invite bound to this program&apos;s key, when there is one.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public partial class ModerationGetResponse : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
+    public partial class AdminApp_added_by : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The circuit_open property</summary>
-        public bool? CircuitOpen { get; set; }
-        /// <summary>The circuit_open_until property</summary>
-        public long? CircuitOpenUntil { get; set; }
-        /// <summary>The webhook_secret_set property</summary>
-        public bool? WebhookSecretSet { get; set; }
-        /// <summary>Omitted unless set.</summary>
+        /// <summary>The display_name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? WebhookUrl { get; set; }
+        public string? DisplayName { get; set; }
 #nullable restore
 #else
-        public string WebhookUrl { get; set; }
+        public string DisplayName { get; set; }
+#endif
+        /// <summary>The pubkey property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Pubkey { get; set; }
+#nullable restore
+#else
+        public string Pubkey { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Admin.Settings.Moderation.ModerationGetResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Models.AdminApp_added_by"/> and sets the default values.
         /// </summary>
-        public ModerationGetResponse()
+        public AdminApp_added_by()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Admin.Settings.Moderation.ModerationGetResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.AdminApp_added_by"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Wavvon.Sdk.Generated.Admin.Settings.Moderation.ModerationGetResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Wavvon.Sdk.Generated.Models.AdminApp_added_by CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Wavvon.Sdk.Generated.Admin.Settings.Moderation.ModerationGetResponse();
+            return new global::Wavvon.Sdk.Generated.Models.AdminApp_added_by();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -53,10 +56,8 @@ namespace Wavvon.Sdk.Generated.Admin.Settings.Moderation
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "circuit_open", n => { CircuitOpen = n.GetBoolValue(); } },
-                { "circuit_open_until", n => { CircuitOpenUntil = n.GetLongValue(); } },
-                { "webhook_secret_set", n => { WebhookSecretSet = n.GetBoolValue(); } },
-                { "webhook_url", n => { WebhookUrl = n.GetStringValue(); } },
+                { "display_name", n => { DisplayName = n.GetStringValue(); } },
+                { "pubkey", n => { Pubkey = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -66,10 +67,8 @@ namespace Wavvon.Sdk.Generated.Admin.Settings.Moderation
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteBoolValue("circuit_open", CircuitOpen);
-            writer.WriteLongValue("circuit_open_until", CircuitOpenUntil);
-            writer.WriteBoolValue("webhook_secret_set", WebhookSecretSet);
-            writer.WriteStringValue("webhook_url", WebhookUrl);
+            writer.WriteStringValue("display_name", DisplayName);
+            writer.WriteStringValue("pubkey", Pubkey);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

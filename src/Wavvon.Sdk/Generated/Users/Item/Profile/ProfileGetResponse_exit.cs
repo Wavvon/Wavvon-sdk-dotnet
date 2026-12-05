@@ -27,7 +27,7 @@ namespace Wavvon.Sdk.Generated.Users.Item.Profile
 #endif
         /// <summary>The kind property</summary>
         public global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_exit_kind? Kind { get; set; }
-        /// <summary>The ban reason</summary>
+        /// <summary>The ban reason, while the ban stands</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Reason { get; set; }

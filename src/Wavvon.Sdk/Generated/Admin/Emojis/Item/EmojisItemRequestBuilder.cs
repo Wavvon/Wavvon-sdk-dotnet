@@ -33,7 +33,7 @@ namespace Wavvon.Sdk.Generated.Admin.Emojis.Item
         {
         }
         /// <summary>
-        /// Delete a custom emoji (admin)
+        /// Delete a custom emoji (requires emojis.manage)
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -50,7 +50,7 @@ namespace Wavvon.Sdk.Generated.Admin.Emojis.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete a custom emoji (admin)
+        /// Delete a custom emoji (requires emojis.manage)
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

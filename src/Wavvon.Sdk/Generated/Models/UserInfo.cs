@@ -31,6 +31,14 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string Birthday { get; set; }
 #endif
+        /// <summary>A crest worn on this hub, from another hub, with the look this hub cached. Absent when none, or when the hub&apos;s crest policy hides it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Wavvon.Sdk.Generated.Models.WornCrest? Crest { get; set; }
+#nullable restore
+#else
+        public global::Wavvon.Sdk.Generated.Models.WornCrest Crest { get; set; }
+#endif
         /// <summary>The display_name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -110,6 +118,7 @@ namespace Wavvon.Sdk.Generated.Models
             {
                 { "avatar", n => { Avatar = n.GetStringValue(); } },
                 { "birthday", n => { Birthday = n.GetStringValue(); } },
+                { "crest", n => { Crest = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.WornCrest>(global::Wavvon.Sdk.Generated.Models.WornCrest.CreateFromDiscriminatorValue); } },
                 { "display_name", n => { DisplayName = n.GetStringValue(); } },
                 { "group_role", n => { GroupRole = n.GetStringValue(); } },
                 { "group_role_priority", n => { GroupRolePriority = n.GetLongValue(); } },
@@ -129,6 +138,7 @@ namespace Wavvon.Sdk.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("avatar", Avatar);
             writer.WriteStringValue("birthday", Birthday);
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.WornCrest>("crest", Crest);
             writer.WriteStringValue("display_name", DisplayName);
             writer.WriteStringValue("group_role", GroupRole);
             writer.WriteLongValue("group_role_priority", GroupRolePriority);

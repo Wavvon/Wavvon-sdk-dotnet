@@ -63,6 +63,14 @@ namespace Wavvon.Sdk.Generated.Me
 #else
         public string Cover { get; set; }
 #endif
+        /// <summary>The hub whose crest to wear here; empty for none. Refused (400) when that hub says the caller holds none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CrestHubUrl { get; set; }
+#nullable restore
+#else
+        public string CrestHubUrl { get; set; }
+#endif
         /// <summary>The display_name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -140,6 +148,7 @@ namespace Wavvon.Sdk.Generated.Me
                 { "bio", n => { Bio = n.GetStringValue(); } },
                 { "birthday", n => { Birthday = n.GetStringValue(); } },
                 { "cover", n => { Cover = n.GetStringValue(); } },
+                { "crest_hub_url", n => { CrestHubUrl = n.GetStringValue(); } },
                 { "display_name", n => { DisplayName = n.GetStringValue(); } },
                 { "favorite_hubs", n => { FavoriteHubs = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.FavoriteHub>(global::Wavvon.Sdk.Generated.Models.FavoriteHub.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "findable_by_allies", n => { FindableByAllies = n.GetBoolValue(); } },
@@ -163,6 +172,7 @@ namespace Wavvon.Sdk.Generated.Me
             writer.WriteStringValue("bio", Bio);
             writer.WriteStringValue("birthday", Birthday);
             writer.WriteStringValue("cover", Cover);
+            writer.WriteStringValue("crest_hub_url", CrestHubUrl);
             writer.WriteStringValue("display_name", DisplayName);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.FavoriteHub>("favorite_hubs", FavoriteHubs);
             writer.WriteBoolValue("findable_by_allies", FindableByAllies);
