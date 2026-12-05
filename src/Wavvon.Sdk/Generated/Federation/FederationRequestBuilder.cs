@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using System;
 using Wavvon.Sdk.Generated.Federation.AllianceInvite;
 using Wavvon.Sdk.Generated.Federation.AllianceMember;
+using Wavvon.Sdk.Generated.Federation.AllianceRoles;
 using Wavvon.Sdk.Generated.Federation.BadgeOffer;
 using Wavvon.Sdk.Generated.Federation.BadgeRevocations;
 using Wavvon.Sdk.Generated.Federation.Banlist;
@@ -33,6 +34,11 @@ namespace Wavvon.Sdk.Generated.Federation
         public global::Wavvon.Sdk.Generated.Federation.AllianceMember.AllianceMemberRequestBuilder AllianceMember
         {
             get => new global::Wavvon.Sdk.Generated.Federation.AllianceMember.AllianceMemberRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The allianceRoles property</summary>
+        public global::Wavvon.Sdk.Generated.Federation.AllianceRoles.AllianceRolesRequestBuilder AllianceRoles
+        {
+            get => new global::Wavvon.Sdk.Generated.Federation.AllianceRoles.AllianceRolesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The badgeOffer property</summary>
         public global::Wavvon.Sdk.Generated.Federation.BadgeOffer.BadgeOfferRequestBuilder BadgeOffer

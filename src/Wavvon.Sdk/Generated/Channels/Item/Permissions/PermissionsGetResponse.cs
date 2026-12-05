@@ -14,6 +14,14 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Permissions
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>For each alliance this channel is shared into: the base role &quot;Alleati&quot; (`builtin`) and the alliance&apos;s roles, each with the same fields as a role above plus `alliance_id` and `alliance_name`. Visitors from allied hubs get exactly what these grant, never `@everyone`&apos;s.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Wavvon.Sdk.Generated.Channels.Item.Permissions.PermissionsGetResponse_alliance_roles>? AllianceRoles { get; set; }
+#nullable restore
+#else
+        public List<global::Wavvon.Sdk.Generated.Channels.Item.Permissions.PermissionsGetResponse_alliance_roles> AllianceRoles { get; set; }
+#endif
         /// <summary>The channel_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -55,6 +63,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Permissions
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "alliance_roles", n => { AllianceRoles = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Channels.Item.Permissions.PermissionsGetResponse_alliance_roles>(global::Wavvon.Sdk.Generated.Channels.Item.Permissions.PermissionsGetResponse_alliance_roles.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "channel_id", n => { ChannelId = n.GetStringValue(); } },
                 { "roles", n => { Roles = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Channels.Item.Permissions.PermissionsGetResponse_roles>(global::Wavvon.Sdk.Generated.Channels.Item.Permissions.PermissionsGetResponse_roles.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -66,6 +75,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Permissions
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Channels.Item.Permissions.PermissionsGetResponse_alliance_roles>("alliance_roles", AllianceRoles);
             writer.WriteStringValue("channel_id", ChannelId);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Channels.Item.Permissions.PermissionsGetResponse_roles>("roles", Roles);
             writer.WriteAdditionalData(AdditionalData);

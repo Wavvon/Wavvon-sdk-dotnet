@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Messages.Item;
 using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Messages
 {
@@ -17,6 +18,18 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Messages
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class MessagesRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>Gets an item from the Wavvon.Sdk.Generated.alliances.item.channels.item.messages.item collection</summary>
+        /// <param name="position">Unique identifier of the item</param>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Messages.Item.WithMessage_ItemRequestBuilder"/></returns>
+        public global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Messages.Item.WithMessage_ItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                urlTplParams.Add("message_id", position);
+                return new global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Messages.Item.WithMessage_ItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Messages.MessagesRequestBuilder"/> and sets the default values.
         /// </summary>

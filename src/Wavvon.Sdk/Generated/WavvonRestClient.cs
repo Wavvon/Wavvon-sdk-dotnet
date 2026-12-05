@@ -20,6 +20,8 @@ using Wavvon.Sdk.Generated.Certs;
 using Wavvon.Sdk.Generated.Challenge;
 using Wavvon.Sdk.Generated.Channels;
 using Wavvon.Sdk.Generated.Conversations;
+using Wavvon.Sdk.Generated.Crest;
+using Wavvon.Sdk.Generated.Crests;
 using Wavvon.Sdk.Generated.Emojis;
 using Wavvon.Sdk.Generated.Events;
 using Wavvon.Sdk.Generated.Federation;
@@ -113,6 +115,16 @@ namespace Wavvon.Sdk.Generated
         public global::Wavvon.Sdk.Generated.Conversations.ConversationsRequestBuilder Conversations
         {
             get => new global::Wavvon.Sdk.Generated.Conversations.ConversationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The crest property</summary>
+        public global::Wavvon.Sdk.Generated.Crest.CrestRequestBuilder Crest
+        {
+            get => new global::Wavvon.Sdk.Generated.Crest.CrestRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The crests property</summary>
+        public global::Wavvon.Sdk.Generated.Crests.CrestsRequestBuilder Crests
+        {
+            get => new global::Wavvon.Sdk.Generated.Crests.CrestsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The emojis property</summary>
         public global::Wavvon.Sdk.Generated.Emojis.EmojisRequestBuilder Emojis

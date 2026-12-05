@@ -7,12 +7,14 @@ using System.IO;
 using System.Threading.Tasks;
 using System;
 using Wavvon.Sdk.Generated.Admin.Application;
+using Wavvon.Sdk.Generated.Admin.Apps;
 using Wavvon.Sdk.Generated.Admin.AuditLog;
 using Wavvon.Sdk.Generated.Admin.BadgeDefs;
 using Wavvon.Sdk.Generated.Admin.Badges;
 using Wavvon.Sdk.Generated.Admin.Banlist;
 using Wavvon.Sdk.Generated.Admin.CertTypes;
 using Wavvon.Sdk.Generated.Admin.Certs;
+using Wavvon.Sdk.Generated.Admin.Crest;
 using Wavvon.Sdk.Generated.Admin.DirectorySign;
 using Wavvon.Sdk.Generated.Admin.Emojis;
 using Wavvon.Sdk.Generated.Admin.OutgoingWebhooks;
@@ -35,6 +37,11 @@ namespace Wavvon.Sdk.Generated.Admin
         public global::Wavvon.Sdk.Generated.Admin.Application.ApplicationRequestBuilder Application
         {
             get => new global::Wavvon.Sdk.Generated.Admin.Application.ApplicationRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The apps property</summary>
+        public global::Wavvon.Sdk.Generated.Admin.Apps.AppsRequestBuilder Apps
+        {
+            get => new global::Wavvon.Sdk.Generated.Admin.Apps.AppsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The auditLog property</summary>
         public global::Wavvon.Sdk.Generated.Admin.AuditLog.AuditLogRequestBuilder AuditLog
@@ -65,6 +72,11 @@ namespace Wavvon.Sdk.Generated.Admin
         public global::Wavvon.Sdk.Generated.Admin.CertTypes.CertTypesRequestBuilder CertTypes
         {
             get => new global::Wavvon.Sdk.Generated.Admin.CertTypes.CertTypesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The crest property</summary>
+        public global::Wavvon.Sdk.Generated.Admin.Crest.CrestRequestBuilder Crest
+        {
+            get => new global::Wavvon.Sdk.Generated.Admin.Crest.CrestRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The directorySign property</summary>
         public global::Wavvon.Sdk.Generated.Admin.DirectorySign.DirectorySignRequestBuilder DirectorySign

@@ -55,6 +55,14 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>The permissions the program declared, in declaration order, each with whether its roles already give it that.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Wavvon.Sdk.Generated.Models.AppNeedStatus>? Needs { get; set; }
+#nullable restore
+#else
+        public List<global::Wavvon.Sdk.Generated.Models.AppNeedStatus> Needs { get; set; }
+#endif
         /// <summary>The pubkey property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -101,6 +109,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "homepage_url", n => { HomepageUrl = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "needs", n => { Needs = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.AppNeedStatus>(global::Wavvon.Sdk.Generated.Models.AppNeedStatus.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "pubkey", n => { Pubkey = n.GetStringValue(); } },
                 { "webhook_url", n => { WebhookUrl = n.GetStringValue(); } },
             };
@@ -117,6 +126,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("homepage_url", HomepageUrl);
             writer.WriteStringValue("name", Name);
+            writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.AppNeedStatus>("needs", Needs);
             writer.WriteStringValue("pubkey", Pubkey);
             writer.WriteStringValue("webhook_url", WebhookUrl);
             writer.WriteAdditionalData(AdditionalData);

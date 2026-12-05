@@ -111,6 +111,14 @@ namespace Wavvon.Sdk.Generated.Hub
 #endif
         /// <summary>The require_approval property</summary>
         public bool? RequireApproval { get; set; }
+        /// <summary>The spoken_languages property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? SpokenLanguages { get; set; }
+#nullable restore
+#else
+        public List<string> SpokenLanguages { get; set; }
+#endif
         /// <summary>1 to 200, default 20</summary>
         public int? StickerPacksPerHub { get; set; }
         /// <summary>64 MB to 1 TB, default 1 GB. Orphans, then least recently used copies, are evicted; a send is never refused.</summary>
@@ -142,22 +150,6 @@ namespace Wavvon.Sdk.Generated.Hub
 #nullable restore
 #else
         public string Timezone { get; set; }
-#endif
-        /// <summary>The welcome_invite_url property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? WelcomeInviteUrl { get; set; }
-#nullable restore
-#else
-        public string WelcomeInviteUrl { get; set; }
-#endif
-        /// <summary>The welcome_label property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? WelcomeLabel { get; set; }
-#nullable restore
-#else
-        public string WelcomeLabel { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Hub.HubPatchRequestBody"/> and sets the default values.
@@ -205,6 +197,7 @@ namespace Wavvon.Sdk.Generated.Hub
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "name_color_mode", n => { NameColorMode = n.GetStringValue(); } },
                 { "require_approval", n => { RequireApproval = n.GetBoolValue(); } },
+                { "spoken_languages", n => { SpokenLanguages = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "sticker_packs_per_hub", n => { StickerPacksPerHub = n.GetIntValue(); } },
                 { "stickers_copies_cap_bytes", n => { StickersCopiesCapBytes = n.GetLongValue(); } },
                 { "stickers_export", n => { StickersExport = n.GetBoolValue(); } },
@@ -215,8 +208,6 @@ namespace Wavvon.Sdk.Generated.Hub
                 { "stickers_per_pack", n => { StickersPerPack = n.GetIntValue(); } },
                 { "stream_limits", n => { StreamLimits = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.StreamLimits>(global::Wavvon.Sdk.Generated.Models.StreamLimits.CreateFromDiscriminatorValue); } },
                 { "timezone", n => { Timezone = n.GetStringValue(); } },
-                { "welcome_invite_url", n => { WelcomeInviteUrl = n.GetStringValue(); } },
-                { "welcome_label", n => { WelcomeLabel = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -247,6 +238,7 @@ namespace Wavvon.Sdk.Generated.Hub
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("name_color_mode", NameColorMode);
             writer.WriteBoolValue("require_approval", RequireApproval);
+            writer.WriteCollectionOfPrimitiveValues<string>("spoken_languages", SpokenLanguages);
             writer.WriteIntValue("sticker_packs_per_hub", StickerPacksPerHub);
             writer.WriteLongValue("stickers_copies_cap_bytes", StickersCopiesCapBytes);
             writer.WriteBoolValue("stickers_export", StickersExport);
@@ -257,8 +249,6 @@ namespace Wavvon.Sdk.Generated.Hub
             writer.WriteIntValue("stickers_per_pack", StickersPerPack);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.StreamLimits>("stream_limits", StreamLimits);
             writer.WriteStringValue("timezone", Timezone);
-            writer.WriteStringValue("welcome_invite_url", WelcomeInviteUrl);
-            writer.WriteStringValue("welcome_label", WelcomeLabel);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
