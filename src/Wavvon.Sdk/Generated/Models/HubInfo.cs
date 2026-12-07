@@ -51,6 +51,8 @@ namespace Wavvon.Sdk.Generated.Models
 #endif
         /// <summary>The challenge_mode property</summary>
         public global::Wavvon.Sdk.Generated.Models.HubInfo_challenge_mode? ChallengeMode { get; set; }
+        /// <summary>When the hub was created, unix seconds. Recorded once; for a hub that predates the field it is the earliest timestamp the database holds. Omitted when unknown (capability `hub.createdat`).</summary>
+        public long? CreatedAt { get; set; }
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -61,14 +63,6 @@ namespace Wavvon.Sdk.Generated.Models
 #endif
         /// <summary>The emoji_count property</summary>
         public long? EmojiCount { get; set; }
-        /// <summary>Omitted unless set.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? FarewellLabel { get; set; }
-#nullable restore
-#else
-        public string FarewellLabel { get; set; }
-#endif
         /// <summary>When present, send `/auth/*` here instead of to the hub. Omitted unless set.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -159,6 +153,14 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public global::Wavvon.Sdk.Generated.Models.HubInfo_rotation Rotation { get; set; }
 #endif
+        /// <summary>Optional emoji per self-tag, keyed by tag; presentation only (`hub.tagemoji`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Wavvon.Sdk.Generated.Models.HubInfo_self_tag_emoji? SelfTagEmoji { get; set; }
+#nullable restore
+#else
+        public global::Wavvon.Sdk.Generated.Models.HubInfo_self_tag_emoji SelfTagEmoji { get; set; }
+#endif
         /// <summary>The self_tags property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -246,9 +248,9 @@ namespace Wavvon.Sdk.Generated.Models
                 { "capabilities", n => { Capabilities = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "cert_requirement", n => { CertRequirement = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.HubInfo_cert_requirement>(global::Wavvon.Sdk.Generated.Models.HubInfo_cert_requirement.CreateFromDiscriminatorValue); } },
                 { "challenge_mode", n => { ChallengeMode = n.GetEnumValue<global::Wavvon.Sdk.Generated.Models.HubInfo_challenge_mode>(); } },
+                { "created_at", n => { CreatedAt = n.GetLongValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "emoji_count", n => { EmojiCount = n.GetLongValue(); } },
-                { "farewell_label", n => { FarewellLabel = n.GetStringValue(); } },
                 { "farm_url", n => { FarmUrl = n.GetStringValue(); } },
                 { "icon", n => { Icon = n.GetStringValue(); } },
                 { "invite_only", n => { InviteOnly = n.GetBoolValue(); } },
@@ -264,6 +266,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "nsfw", n => { Nsfw = n.GetBoolValue(); } },
                 { "public_key", n => { PublicKey = n.GetStringValue(); } },
                 { "rotation", n => { Rotation = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.HubInfo_rotation>(global::Wavvon.Sdk.Generated.Models.HubInfo_rotation.CreateFromDiscriminatorValue); } },
+                { "self_tag_emoji", n => { SelfTagEmoji = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.HubInfo_self_tag_emoji>(global::Wavvon.Sdk.Generated.Models.HubInfo_self_tag_emoji.CreateFromDiscriminatorValue); } },
                 { "self_tags", n => { SelfTags = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "sfu_url", n => { SfuUrl = n.GetStringValue(); } },
                 { "spoken_languages", n => { SpokenLanguages = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -286,9 +289,9 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteCollectionOfPrimitiveValues<string>("capabilities", Capabilities);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.HubInfo_cert_requirement>("cert_requirement", CertRequirement);
             writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Models.HubInfo_challenge_mode>("challenge_mode", ChallengeMode);
+            writer.WriteLongValue("created_at", CreatedAt);
             writer.WriteStringValue("description", Description);
             writer.WriteLongValue("emoji_count", EmojiCount);
-            writer.WriteStringValue("farewell_label", FarewellLabel);
             writer.WriteStringValue("farm_url", FarmUrl);
             writer.WriteStringValue("icon", Icon);
             writer.WriteBoolValue("invite_only", InviteOnly);
@@ -304,6 +307,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteBoolValue("nsfw", Nsfw);
             writer.WriteStringValue("public_key", PublicKey);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.HubInfo_rotation>("rotation", Rotation);
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.HubInfo_self_tag_emoji>("self_tag_emoji", SelfTagEmoji);
             writer.WriteCollectionOfPrimitiveValues<string>("self_tags", SelfTags);
             writer.WriteStringValue("sfu_url", SfuUrl);
             writer.WriteCollectionOfPrimitiveValues<string>("spoken_languages", SpokenLanguages);

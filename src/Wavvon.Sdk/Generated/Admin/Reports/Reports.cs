@@ -30,6 +30,14 @@ namespace Wavvon.Sdk.Generated.Admin.Reports
 #else
         public string Id { get; set; }
 #endif
+        /// <summary>Who wrote the reported message. Capability `moderation.pages`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MessageAuthorPubkey { get; set; }
+#nullable restore
+#else
+        public string MessageAuthorPubkey { get; set; }
+#endif
         /// <summary>The message_content property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -99,6 +107,7 @@ namespace Wavvon.Sdk.Generated.Admin.Reports
             {
                 { "channel_id", n => { ChannelId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "message_author_pubkey", n => { MessageAuthorPubkey = n.GetStringValue(); } },
                 { "message_content", n => { MessageContent = n.GetStringValue(); } },
                 { "message_id", n => { MessageId = n.GetStringValue(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
@@ -116,6 +125,7 @@ namespace Wavvon.Sdk.Generated.Admin.Reports
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("channel_id", ChannelId);
             writer.WriteStringValue("id", Id);
+            writer.WriteStringValue("message_author_pubkey", MessageAuthorPubkey);
             writer.WriteStringValue("message_content", MessageContent);
             writer.WriteStringValue("message_id", MessageId);
             writer.WriteStringValue("reason", Reason);

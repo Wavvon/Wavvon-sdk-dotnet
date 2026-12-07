@@ -34,7 +34,7 @@ namespace Wavvon.Sdk.Generated.Me.App.Profile
         {
         }
         /// <summary>
-        /// Register or replace the caller&apos;s app profile (apps.register)
+        /// Open to a holder of `apps.register` and to a member seated through an invite bound to its key (capability `apps.boundinvite`): declaring a profile and its needs grants nothing. Commands, subscriptions, embeds and launch cards still need `apps.register`, which a program declares as a need like any other.
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.AppRegistration"/></returns>
         /// <param name="body">The request body</param>
@@ -54,7 +54,7 @@ namespace Wavvon.Sdk.Generated.Me.App.Profile
             return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.AppRegistration>(requestInfo, global::Wavvon.Sdk.Generated.Models.AppRegistration.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Register or replace the caller&apos;s app profile (apps.register)
+        /// Open to a holder of `apps.register` and to a member seated through an invite bound to its key (capability `apps.boundinvite`): declaring a profile and its needs grants nothing. Commands, subscriptions, embeds and launch cards still need `apps.register`, which a program declares as a need like any other.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

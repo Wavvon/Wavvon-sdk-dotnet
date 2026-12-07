@@ -16,6 +16,8 @@ namespace Wavvon.Sdk.Generated.Admin.Banlist.Sources
         public long? AddedAt { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Entries this source&apos;s last sync left. Capability `moderation.pages`.</summary>
+        public long? EntryCount { get; set; }
         /// <summary>The issuer_pubkey property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -23,6 +25,14 @@ namespace Wavvon.Sdk.Generated.Admin.Banlist.Sources
 #nullable restore
 #else
         public string IssuerPubkey { get; set; }
+#endif
+        /// <summary>The source hub&apos;s name from its `/info`, refreshed on each sync; null until a sync has reached it. Capability `moderation.pages`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name { get; set; }
+#nullable restore
+#else
+        public string Name { get; set; }
 #endif
         /// <summary>The policy property</summary>
         public global::Wavvon.Sdk.Generated.Admin.Banlist.Sources.Sources_policy? Policy { get; set; }
@@ -60,7 +70,9 @@ namespace Wavvon.Sdk.Generated.Admin.Banlist.Sources
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "added_at", n => { AddedAt = n.GetLongValue(); } },
+                { "entry_count", n => { EntryCount = n.GetLongValue(); } },
                 { "issuer_pubkey", n => { IssuerPubkey = n.GetStringValue(); } },
+                { "name", n => { Name = n.GetStringValue(); } },
                 { "policy", n => { Policy = n.GetEnumValue<global::Wavvon.Sdk.Generated.Admin.Banlist.Sources.Sources_policy>(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
@@ -73,7 +85,9 @@ namespace Wavvon.Sdk.Generated.Admin.Banlist.Sources
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("added_at", AddedAt);
+            writer.WriteLongValue("entry_count", EntryCount);
             writer.WriteStringValue("issuer_pubkey", IssuerPubkey);
+            writer.WriteStringValue("name", Name);
             writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Admin.Banlist.Sources.Sources_policy>("policy", Policy);
             writer.WriteStringValue("url", Url);
             writer.WriteAdditionalData(AdditionalData);

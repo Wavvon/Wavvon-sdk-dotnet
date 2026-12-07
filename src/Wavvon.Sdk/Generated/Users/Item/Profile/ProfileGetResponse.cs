@@ -23,7 +23,7 @@ namespace Wavvon.Sdk.Generated.Users.Item.Profile
 #else
         public string Avatar { get; set; }
 #endif
-        /// <summary>The badges property</summary>
+        /// <summary>The member&apos;s active catalogue badges on this hub (an award whose certificate is neither revoked nor expired, of a badge an admin has not hidden), oldest award first. Behind the `badges.earned` capability; an older hub listed hub-to-hub badges here, which never matched a member.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_badges>? Badges { get; set; }

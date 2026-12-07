@@ -14,7 +14,17 @@ namespace Wavvon.Sdk.Generated.Users.Item.Profile
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>Only present, and true, on the holder&apos;s own read of a badge they hid from others. Everyone else&apos;s read omits hidden badges. Behind the `badges.hide` capability.</summary>
+        public bool? Hidden { get; set; }
+        /// <summary>The badge&apos;s icon, when it has one.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Icon { get; set; }
+#nullable restore
+#else
+        public string Icon { get; set; }
+#endif
+        /// <summary>The catalogue badge id (`GET /badges/defs`), stable across levels: the id `PATCH /me` `hidden_badges` names.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -22,13 +32,21 @@ namespace Wavvon.Sdk.Generated.Users.Item.Profile
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The label property</summary>
+        /// <summary>The name of the level held, else the badge&apos;s name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Label { get; set; }
 #nullable restore
 #else
         public string Label { get; set; }
+#endif
+        /// <summary>The program that owns the badge, when a program made it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ProgramPubkey { get; set; }
+#nullable restore
+#else
+        public string ProgramPubkey { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_badges"/> and sets the default values.
@@ -55,8 +73,11 @@ namespace Wavvon.Sdk.Generated.Users.Item.Profile
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "hidden", n => { Hidden = n.GetBoolValue(); } },
+                { "icon", n => { Icon = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
+                { "program_pubkey", n => { ProgramPubkey = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -66,8 +87,11 @@ namespace Wavvon.Sdk.Generated.Users.Item.Profile
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("hidden", Hidden);
+            writer.WriteStringValue("icon", Icon);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("label", Label);
+            writer.WriteStringValue("program_pubkey", ProgramPubkey);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

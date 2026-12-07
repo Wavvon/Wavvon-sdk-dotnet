@@ -8,7 +8,6 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
-using Wavvon.Sdk.Generated.Hub.Languages.Default;
 using Wavvon.Sdk.Generated.Hub.Languages.Item;
 using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Hub.Languages
@@ -19,11 +18,6 @@ namespace Wavvon.Sdk.Generated.Hub.Languages
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LanguagesRequestBuilder : BaseRequestBuilder
     {
-        /// <summary>The default property</summary>
-        public global::Wavvon.Sdk.Generated.Hub.Languages.Default.DefaultRequestBuilder Default
-        {
-            get => new global::Wavvon.Sdk.Generated.Hub.Languages.Default.DefaultRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>Gets an item from the Wavvon.Sdk.Generated.hub.languages.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Hub.Languages.Item.WithSha256ItemRequestBuilder"/></returns>

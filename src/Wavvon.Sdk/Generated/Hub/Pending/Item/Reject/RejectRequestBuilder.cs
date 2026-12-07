@@ -33,7 +33,7 @@ namespace Wavvon.Sdk.Generated.Hub.Pending.Item.Reject
         {
         }
         /// <summary>
-        /// The joiner stays pending, reads the reason at `GET /application/status`, and may apply again after a cooldown. They leave the approval queue until they do.
+        /// Works for any pending joiner, with or without an application (hubs advertising `admission.rejectany`; older hubs answer 404 without one). The joiner stays pending, reads the optional reason at `GET /application/status`, and may apply again after a cooldown (seven days). They leave the approval queue until then; a joiner refused without an application re-enters the queue when the cooldown ends.
         /// </summary>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Wavvon.Sdk.Generated.Hub.Pending.Item.Reject
             await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The joiner stays pending, reads the reason at `GET /application/status`, and may apply again after a cooldown. They leave the approval queue until they do.
+        /// Works for any pending joiner, with or without an application (hubs advertising `admission.rejectany`; older hubs answer 404 without one). The joiner stays pending, reads the optional reason at `GET /application/status`, and may apply again after a cooldown (seven days). They leave the approval queue until then; a joiner refused without an application re-enters the queue when the cooldown ends.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -21,7 +21,7 @@ namespace Wavvon.Sdk.Generated.Widget
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WidgetRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/widget{?theme*}", pathParameters)
+        public WidgetRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/widget{?lang*,theme*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,7 +29,7 @@ namespace Wavvon.Sdk.Generated.Widget
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WidgetRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/widget{?theme*}", rawUrl)
+        public WidgetRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/widget{?lang*,theme*}", rawUrl)
         {
         }
         /// <summary>
@@ -84,6 +84,16 @@ namespace Wavvon.Sdk.Generated.Widget
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WidgetRequestBuilderGetQueryParameters 
         {
+            /// <summary>Language of the page&apos;s own words (en, it, es, de; a region such as it-IT reads as its language). Anything else falls back to English.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("lang")]
+            public string? Lang { get; set; }
+#nullable restore
+#else
+            [QueryParameter("lang")]
+            public string Lang { get; set; }
+#endif
             #pragma warning disable CS1591
             [QueryParameter("theme")]
             public global::Wavvon.Sdk.Generated.Widget.GetThemeQueryParameterType? Theme { get; set; }
