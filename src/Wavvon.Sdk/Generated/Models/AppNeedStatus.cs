@@ -30,7 +30,7 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string ChannelName { get; set; }
 #endif
-        /// <summary>True when the program&apos;s roles already give it this permission (in that channel</summary>
+        /// <summary>True when the program&apos;s roles already give it this permission (in that channel, when one is named).</summary>
         public bool? Held { get; set; }
         /// <summary>The permission property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

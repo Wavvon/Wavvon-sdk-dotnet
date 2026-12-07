@@ -33,7 +33,7 @@ namespace Wavvon.Sdk.Generated.Admin.Reports.Item.Review
         {
         }
         /// <summary>
-        /// Review a report — dismiss, delete the message, or ban the sender (admin)
+        /// `delete_message` publishes `message.deleted_by_moderator` (with `report_id` in the payload). `ban_user` is a permanent ban on the same terms as `POST /moderation/bans`: it needs `moderation.ban.permanent` and a rank above the author&apos;s, ends the membership, and publishes `member.banned` (with `report_id`). Capability `moderation.pages`.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="body">The request body</param>
@@ -53,7 +53,7 @@ namespace Wavvon.Sdk.Generated.Admin.Reports.Item.Review
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Review a report — dismiss, delete the message, or ban the sender (admin)
+        /// `delete_message` publishes `message.deleted_by_moderator` (with `report_id` in the payload). `ban_user` is a permanent ban on the same terms as `POST /moderation/bans`: it needs `moderation.ban.permanent` and a rank above the author&apos;s, ends the membership, and publishes `member.banned` (with `report_id`). Capability `moderation.pages`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

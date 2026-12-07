@@ -5,39 +5,49 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Wavvon.Sdk.Generated.Hub.Languages.Default
+namespace Wavvon.Sdk.Generated.Admin.Settings.Tags
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class DefaultPutRequestBody : IAdditionalDataHolder, IParsable
+    public partial class TagsPatchResponse : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>null clears the default</summary>
+        /// <summary>The emoji property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Code { get; set; }
+        public global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchResponse_emoji? Emoji { get; set; }
 #nullable restore
 #else
-        public string Code { get; set; }
+        public global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchResponse_emoji Emoji { get; set; }
+#endif
+        /// <summary>The nsfw property</summary>
+        public bool? Nsfw { get; set; }
+        /// <summary>The tags property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Tags { get; set; }
+#nullable restore
+#else
+        public List<string> Tags { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Hub.Languages.Default.DefaultPutRequestBody"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchResponse"/> and sets the default values.
         /// </summary>
-        public DefaultPutRequestBody()
+        public TagsPatchResponse()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Hub.Languages.Default.DefaultPutRequestBody"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Wavvon.Sdk.Generated.Hub.Languages.Default.DefaultPutRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Wavvon.Sdk.Generated.Hub.Languages.Default.DefaultPutRequestBody();
+            return new global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -47,7 +57,9 @@ namespace Wavvon.Sdk.Generated.Hub.Languages.Default
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "code", n => { Code = n.GetStringValue(); } },
+                { "emoji", n => { Emoji = n.GetObjectValue<global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchResponse_emoji>(global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchResponse_emoji.CreateFromDiscriminatorValue); } },
+                { "nsfw", n => { Nsfw = n.GetBoolValue(); } },
+                { "tags", n => { Tags = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -57,7 +69,9 @@ namespace Wavvon.Sdk.Generated.Hub.Languages.Default
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("code", Code);
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchResponse_emoji>("emoji", Emoji);
+            writer.WriteBoolValue("nsfw", Nsfw);
+            writer.WriteCollectionOfPrimitiveValues<string>("tags", Tags);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

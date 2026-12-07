@@ -21,7 +21,7 @@ namespace Wavvon.Sdk.Generated.Admin.AuditLog
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AuditLogRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/admin/audit-log{?actor*,cursor*,event_type*,limit*,since*,until*}", pathParameters)
+        public AuditLogRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/admin/audit-log{?actor*,cursor*,event_type*,limit*,since*,staff_only*,until*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,7 +29,7 @@ namespace Wavvon.Sdk.Generated.Admin.AuditLog
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AuditLogRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/admin/audit-log{?actor*,cursor*,event_type*,limit*,since*,until*}", rawUrl)
+        public AuditLogRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/admin/audit-log{?actor*,cursor*,event_type*,limit*,since*,staff_only*,until*}", rawUrl)
         {
         }
         /// <summary>
@@ -118,6 +118,9 @@ namespace Wavvon.Sdk.Generated.Admin.AuditLog
             /// <summary>Unix timestamp lower bound</summary>
             [QueryParameter("since")]
             public long? Since { get; set; }
+            /// <summary>Only what administrators and moderators did: `channel.created`, `channel.deleted`, `channel.permission_overwrite.set` / `.cleared`, `forum.post_deleted_by_visitor`, `forum.reply_deleted_by_visitor`, `hub.lockdown`, `hub.updated`, `invite.created`, `member.banned`, `member.kicked`, `member.unbanned`, `message.deleted_by_moderator`, `message.deleted_by_visitor`, `role.appearance_updated`, `role.assigned`, `role.unassigned`, `role_category.created` / `.updated` / `.deleted`, `voice.kicked`. Capability `moderation.pages`.</summary>
+            [QueryParameter("staff_only")]
+            public bool? StaffOnly { get; set; }
             /// <summary>Unix timestamp upper bound</summary>
             [QueryParameter("until")]
             public long? Until { get; set; }

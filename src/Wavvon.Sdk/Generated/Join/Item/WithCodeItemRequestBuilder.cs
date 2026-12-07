@@ -51,7 +51,7 @@ namespace Wavvon.Sdk.Generated.Join.Item
             return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Join.Item.WithCodeGetResponse>(requestInfo, global::Wavvon.Sdk.Generated.Join.Item.WithCodeGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Increments the invite&apos;s use count and auto-approves the caller, bypassing the approval queue.
+        /// Increments the invite&apos;s use count and auto-approves the caller, bypassing the approval queue, except while a join application is enabled or a ban-evasion flag holds the caller. An invite bound to the caller&apos;s key approves through an application too, and lets the member declare an app profile without `apps.register` (capability `apps.boundinvite`).
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -87,7 +87,7 @@ namespace Wavvon.Sdk.Generated.Join.Item
             return requestInfo;
         }
         /// <summary>
-        /// Increments the invite&apos;s use count and auto-approves the caller, bypassing the approval queue.
+        /// Increments the invite&apos;s use count and auto-approves the caller, bypassing the approval queue, except while a join application is enabled or a ban-evasion flag holds the caller. An invite bound to the caller&apos;s key approves through an application too, and lets the member declare an app profile without `apps.register` (capability `apps.boundinvite`).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -32,6 +32,14 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string Id { get; set; }
 #endif
+        /// <summary>Names of the alliance&apos;s member hubs other than this one, oldest member first. Empty on a just-created alliance. Capability `links.names`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? MemberHubNames { get; set; }
+#nullable restore
+#else
+        public List<string> MemberHubNames { get; set; }
+#endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -68,6 +76,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "created_at", n => { CreatedAt = n.GetLongValue(); } },
                 { "created_by", n => { CreatedBy = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "member_hub_names", n => { MemberHubNames = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
             };
         }
@@ -81,6 +90,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteLongValue("created_at", CreatedAt);
             writer.WriteStringValue("created_by", CreatedBy);
             writer.WriteStringValue("id", Id);
+            writer.WriteCollectionOfPrimitiveValues<string>("member_hub_names", MemberHubNames);
             writer.WriteStringValue("name", Name);
             writer.WriteAdditionalData(AdditionalData);
         }

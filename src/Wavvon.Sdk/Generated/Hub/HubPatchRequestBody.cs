@@ -49,14 +49,6 @@ namespace Wavvon.Sdk.Generated.Hub
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>The farewell_label property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? FarewellLabel { get; set; }
-#nullable restore
-#else
-        public string FarewellLabel { get; set; }
-#endif
         /// <summary>The icon property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -184,7 +176,6 @@ namespace Wavvon.Sdk.Generated.Hub
                 { "birthdays_enabled", n => { BirthdaysEnabled = n.GetBoolValue(); } },
                 { "default_invite_role_id", n => { DefaultInviteRoleId = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
-                { "farewell_label", n => { FarewellLabel = n.GetStringValue(); } },
                 { "icon", n => { Icon = n.GetStringValue(); } },
                 { "landing_colors", n => { LandingColors = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "landing_image", n => { LandingImage = n.GetStringValue(); } },
@@ -225,7 +216,6 @@ namespace Wavvon.Sdk.Generated.Hub
             writer.WriteBoolValue("birthdays_enabled", BirthdaysEnabled);
             writer.WriteStringValue("default_invite_role_id", DefaultInviteRoleId);
             writer.WriteStringValue("description", Description);
-            writer.WriteStringValue("farewell_label", FarewellLabel);
             writer.WriteStringValue("icon", Icon);
             writer.WriteCollectionOfPrimitiveValues<string>("landing_colors", LandingColors);
             writer.WriteStringValue("landing_image", LandingImage);

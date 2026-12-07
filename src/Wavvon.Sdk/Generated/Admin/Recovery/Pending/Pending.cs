@@ -58,6 +58,8 @@ namespace Wavvon.Sdk.Generated.Admin.Recovery.Pending
 #else
         public string Status { get; set; }
 #endif
+        /// <summary>Attestations the old key&apos;s recovery contacts must give, the number `attestation_count` is measured against; 0 when the old key has no recovery settings. Capability `settings.readback`.</summary>
+        public long? Threshold { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Admin.Recovery.Pending.Pending"/> and sets the default values.
         /// </summary>
@@ -90,6 +92,7 @@ namespace Wavvon.Sdk.Generated.Admin.Recovery.Pending
                 { "old_pubkey", n => { OldPubkey = n.GetStringValue(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
+                { "threshold", n => { Threshold = n.GetLongValue(); } },
             };
         }
         /// <summary>
@@ -106,6 +109,7 @@ namespace Wavvon.Sdk.Generated.Admin.Recovery.Pending
             writer.WriteStringValue("old_pubkey", OldPubkey);
             writer.WriteStringValue("reason", Reason);
             writer.WriteStringValue("status", Status);
+            writer.WriteLongValue("threshold", Threshold);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

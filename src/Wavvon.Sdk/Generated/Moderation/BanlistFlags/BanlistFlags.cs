@@ -42,6 +42,14 @@ namespace Wavvon.Sdk.Generated.Moderation.BanlistFlags
 #else
         public string SourceHubPubkey { get; set; }
 #endif
+        /// <summary>The followed source&apos;s hub name, while it is followed and a sync has reached it. Capability `moderation.pages`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SourceName { get; set; }
+#nullable restore
+#else
+        public string SourceName { get; set; }
+#endif
         /// <summary>The status property</summary>
         public global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlags_status? Status { get; set; }
         /// <summary>The subject_pubkey property</summary>
@@ -82,6 +90,7 @@ namespace Wavvon.Sdk.Generated.Moderation.BanlistFlags
                 { "raised_at", n => { RaisedAt = n.GetLongValue(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
                 { "source_hub_pubkey", n => { SourceHubPubkey = n.GetStringValue(); } },
+                { "source_name", n => { SourceName = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlags_status>(); } },
                 { "subject_pubkey", n => { SubjectPubkey = n.GetStringValue(); } },
             };
@@ -98,6 +107,7 @@ namespace Wavvon.Sdk.Generated.Moderation.BanlistFlags
             writer.WriteLongValue("raised_at", RaisedAt);
             writer.WriteStringValue("reason", Reason);
             writer.WriteStringValue("source_hub_pubkey", SourceHubPubkey);
+            writer.WriteStringValue("source_name", SourceName);
             writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlags_status>("status", Status);
             writer.WriteStringValue("subject_pubkey", SubjectPubkey);
             writer.WriteAdditionalData(AdditionalData);

@@ -24,6 +24,8 @@ namespace Wavvon.Sdk.Generated.Hub.Theme
 #else
         public string Sha256 { get; set; }
 #endif
+        /// <summary>When the package was stored (RFC 3339, UTC; `hub.theme.uploadedat`)</summary>
+        public DateTimeOffset? UploadedAt { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Hub.Theme.ThemePutResponse"/> and sets the default values.
         /// </summary>
@@ -51,6 +53,7 @@ namespace Wavvon.Sdk.Generated.Hub.Theme
             {
                 { "has_preview", n => { HasPreview = n.GetBoolValue(); } },
                 { "sha256", n => { Sha256 = n.GetStringValue(); } },
+                { "uploaded_at", n => { UploadedAt = n.GetDateTimeOffsetValue(); } },
             };
         }
         /// <summary>
@@ -62,6 +65,7 @@ namespace Wavvon.Sdk.Generated.Hub.Theme
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("has_preview", HasPreview);
             writer.WriteStringValue("sha256", Sha256);
+            writer.WriteDateTimeOffsetValue("uploaded_at", UploadedAt);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

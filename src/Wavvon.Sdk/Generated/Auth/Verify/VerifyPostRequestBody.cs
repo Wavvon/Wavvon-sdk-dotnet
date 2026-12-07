@@ -47,7 +47,7 @@ namespace Wavvon.Sdk.Generated.Auth.Verify
 #else
         public string ChallengeToken { get; set; }
 #endif
-        /// <summary>Required for invite-only hubs</summary>
+        /// <summary>Required for invite-only hubs. An invite bound to the caller&apos;s key (`bound_pubkey`, answering to the presented key, its canonical identity or its master) also stands in for the admission challenge and seats the caller `approved`, skipping `require_approval` and the join application; the member may then declare an app profile without `apps.register` (capability `apps.boundinvite`). A ban-evasion match is still held pending.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? InviteCode { get; set; }

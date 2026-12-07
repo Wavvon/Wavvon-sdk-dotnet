@@ -23,7 +23,7 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string Colour { get; set; }
 #endif
-        /// <summary>A removal</summary>
+        /// <summary>A removal, kept so it propagates</summary>
         public bool? Deleted { get; set; }
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

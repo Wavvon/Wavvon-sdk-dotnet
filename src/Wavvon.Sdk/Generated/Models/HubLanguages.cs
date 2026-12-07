@@ -14,14 +14,6 @@ namespace Wavvon.Sdk.Generated.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The default language code, or null</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Default { get; set; }
-#nullable restore
-#else
-        public string Default { get; set; }
-#endif
         /// <summary>The packs property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -55,7 +47,6 @@ namespace Wavvon.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "default", n => { Default = n.GetStringValue(); } },
                 { "packs", n => { Packs = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.HubLanguagePack>(global::Wavvon.Sdk.Generated.Models.HubLanguagePack.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -66,7 +57,6 @@ namespace Wavvon.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("default", Default);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.HubLanguagePack>("packs", Packs);
             writer.WriteAdditionalData(AdditionalData);
         }

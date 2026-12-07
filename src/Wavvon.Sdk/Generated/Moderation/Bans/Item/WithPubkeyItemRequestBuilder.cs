@@ -33,7 +33,7 @@ namespace Wavvon.Sdk.Generated.Moderation.Bans.Item
         {
         }
         /// <summary>
-        /// Lifts either kind. It stays on the permanent permission because removing a ban is never the escalation the split guards against.
+        /// Lifts either kind. It stays on the permanent permission because removing a ban is never the escalation the split guards against. Lifting a ban records `member.unbanned` (actor, the unbanned key as target); a key that was not banned records nothing.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -50,7 +50,7 @@ namespace Wavvon.Sdk.Generated.Moderation.Bans.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lifts either kind. It stays on the permanent permission because removing a ban is never the escalation the split guards against.
+        /// Lifts either kind. It stays on the permanent permission because removing a ban is never the escalation the split guards against. Lifting a ban records `member.unbanned` (actor, the unbanned key as target); a key that was not banned records nothing.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

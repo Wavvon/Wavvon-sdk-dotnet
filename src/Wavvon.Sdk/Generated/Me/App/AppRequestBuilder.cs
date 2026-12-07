@@ -52,7 +52,7 @@ namespace Wavvon.Sdk.Generated.Me.App
         {
         }
         /// <summary>
-        /// The caller&apos;s own app registration (apps.register)
+        /// The caller&apos;s own app registration (apps.register, or seated through a bound invite)
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.AppRegistration"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -70,7 +70,7 @@ namespace Wavvon.Sdk.Generated.Me.App
             return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.AppRegistration>(requestInfo, global::Wavvon.Sdk.Generated.Models.AppRegistration.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The caller&apos;s own app registration (apps.register)
+        /// The caller&apos;s own app registration (apps.register, or seated through a bound invite)
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

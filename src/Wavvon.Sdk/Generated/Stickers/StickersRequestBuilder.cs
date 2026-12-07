@@ -7,6 +7,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System;
 using Wavvon.Sdk.Generated.Stickers.Item;
+using Wavvon.Sdk.Generated.Stickers.Limits;
 using Wavvon.Sdk.Generated.Stickers.Packs;
 namespace Wavvon.Sdk.Generated.Stickers
 {
@@ -16,6 +17,11 @@ namespace Wavvon.Sdk.Generated.Stickers
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class StickersRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The limits property</summary>
+        public global::Wavvon.Sdk.Generated.Stickers.Limits.LimitsRequestBuilder Limits
+        {
+            get => new global::Wavvon.Sdk.Generated.Stickers.Limits.LimitsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The packs property</summary>
         public global::Wavvon.Sdk.Generated.Stickers.Packs.PacksRequestBuilder Packs
         {
