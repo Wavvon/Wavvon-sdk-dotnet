@@ -193,7 +193,7 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public global::Wavvon.Sdk.Generated.Models.StreamLimits StreamLimits { get; set; }
 #endif
-        /// <summary>The hub default theme (`hub.theme`), present while one is set. The package is at `/hub/theme/{sha256}` and, when `has_preview`, its preview image at `/hub/theme/{sha256}/preview`.</summary>
+        /// <summary>The hub theme in use (`hub.theme`), present while one is in use. The package is at `/hub/theme/{sha256}` and, when `has_preview`, its preview image at `/hub/theme/{sha256}/preview`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Wavvon.Sdk.Generated.Models.HubInfo_theme? Theme { get; set; }

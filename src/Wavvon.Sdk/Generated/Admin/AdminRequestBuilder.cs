@@ -25,6 +25,7 @@ using Wavvon.Sdk.Generated.Admin.Settings;
 using Wavvon.Sdk.Generated.Admin.Stickers;
 using Wavvon.Sdk.Generated.Admin.Survey;
 using Wavvon.Sdk.Generated.Admin.Webhooks;
+using Wavvon.Sdk.Generated.Admin.Widgets;
 namespace Wavvon.Sdk.Generated.Admin
 {
     /// <summary>
@@ -127,6 +128,11 @@ namespace Wavvon.Sdk.Generated.Admin
         public global::Wavvon.Sdk.Generated.Admin.Webhooks.WebhooksRequestBuilder Webhooks
         {
             get => new global::Wavvon.Sdk.Generated.Admin.Webhooks.WebhooksRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The widgets property</summary>
+        public global::Wavvon.Sdk.Generated.Admin.Widgets.WidgetsRequestBuilder Widgets
+        {
+            get => new global::Wavvon.Sdk.Generated.Admin.Widgets.WidgetsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Admin.AdminRequestBuilder"/> and sets the default values.

@@ -8,14 +8,38 @@ using System;
 namespace Wavvon.Sdk.Generated.Models
 {
     /// <summary>
-    /// What the public widget shows. Never a public key; invisible members and members with `widget_hidden` are not counted.
+    /// What a public widget shows. Never a public key; invisible members and members with `widget_hidden` are not counted.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WidgetData : IAdditionalDataHolder, IParsable
     {
+        /// <summary>The accent property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Accent { get; set; }
+#nullable restore
+#else
+        public string Accent { get; set; }
+#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The icon property</summary>
+        /// <summary>The hub card&apos;s banner, when the widget shows it and the hub has one.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Banner { get; set; }
+#nullable restore
+#else
+        public string Banner { get; set; }
+#endif
+        /// <summary>The button_label property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ButtonLabel { get; set; }
+#nullable restore
+#else
+        public string ButtonLabel { get; set; }
+#endif
+        /// <summary>The hub icon, only when it is an inline image.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Icon { get; set; }
@@ -31,7 +55,7 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string InviteUrl { get; set; }
 #endif
-        /// <summary>In `names` and `voice` modes.</summary>
+        /// <summary>In `names` and `voice` modes, at most `max_names`; `avatar` only when the widget shows avatars.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Wavvon.Sdk.Generated.Models.WidgetData_members>? Members { get; set; }
@@ -39,6 +63,8 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public List<global::Wavvon.Sdk.Generated.Models.WidgetData_members> Members { get; set; }
 #endif
+        /// <summary>Names left out beyond `max_names`; absent when none.</summary>
+        public int? More { get; set; }
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -82,9 +108,13 @@ namespace Wavvon.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "accent", n => { Accent = n.GetStringValue(); } },
+                { "banner", n => { Banner = n.GetStringValue(); } },
+                { "button_label", n => { ButtonLabel = n.GetStringValue(); } },
                 { "icon", n => { Icon = n.GetStringValue(); } },
                 { "invite_url", n => { InviteUrl = n.GetStringValue(); } },
                 { "members", n => { Members = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.WidgetData_members>(global::Wavvon.Sdk.Generated.Models.WidgetData_members.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "more", n => { More = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "online_count", n => { OnlineCount = n.GetIntValue(); } },
                 { "voice", n => { Voice = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.WidgetData_voice>(global::Wavvon.Sdk.Generated.Models.WidgetData_voice.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -97,9 +127,13 @@ namespace Wavvon.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("accent", Accent);
+            writer.WriteStringValue("banner", Banner);
+            writer.WriteStringValue("button_label", ButtonLabel);
             writer.WriteStringValue("icon", Icon);
             writer.WriteStringValue("invite_url", InviteUrl);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.WidgetData_members>("members", Members);
+            writer.WriteIntValue("more", More);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("online_count", OnlineCount);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.WidgetData_voice>("voice", Voice);

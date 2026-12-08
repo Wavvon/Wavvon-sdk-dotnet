@@ -3,25 +3,25 @@ using System.Runtime.Serialization;
 using System;
 namespace Wavvon.Sdk.Generated.Models
 {
-    /// <summary>off (default), the online count, names too, or names plus who is in which voice room</summary>
+    /// <summary>Language of the page&apos;s own words.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum WidgetSettings_mode
+    public enum Widget_lang
     {
-        [EnumMember(Value = "off")]
+        [EnumMember(Value = "en")]
         #pragma warning disable CS1591
-        Off,
+        En,
         #pragma warning restore CS1591
-        [EnumMember(Value = "counts")]
+        [EnumMember(Value = "it")]
         #pragma warning disable CS1591
-        Counts,
+        It,
         #pragma warning restore CS1591
-        [EnumMember(Value = "names")]
+        [EnumMember(Value = "es")]
         #pragma warning disable CS1591
-        Names,
+        Es,
         #pragma warning restore CS1591
-        [EnumMember(Value = "voice")]
+        [EnumMember(Value = "de")]
         #pragma warning disable CS1591
-        Voice,
+        De,
         #pragma warning restore CS1591
     }
 }

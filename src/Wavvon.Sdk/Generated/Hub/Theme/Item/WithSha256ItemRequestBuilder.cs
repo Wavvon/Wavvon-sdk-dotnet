@@ -39,7 +39,7 @@ namespace Wavvon.Sdk.Generated.Hub.Theme.Item
         {
         }
         /// <summary>
-        /// Answers only for the current theme&apos;s hash, with `Cache-Control: public, max-age=31536000, immutable`.
+        /// Answers only for the hash of the theme in use, with `Cache-Control: public, max-age=31536000, immutable`.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -57,7 +57,7 @@ namespace Wavvon.Sdk.Generated.Hub.Theme.Item
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Answers only for the current theme&apos;s hash, with `Cache-Control: public, max-age=31536000, immutable`.
+        /// Answers only for the hash of the theme in use, with `Cache-Control: public, max-age=31536000, immutable`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

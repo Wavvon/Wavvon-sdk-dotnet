@@ -15,6 +15,7 @@ using Wavvon.Sdk.Generated.Hub.Members;
 using Wavvon.Sdk.Generated.Hub.Pending;
 using Wavvon.Sdk.Generated.Hub.Settings;
 using Wavvon.Sdk.Generated.Hub.Theme;
+using Wavvon.Sdk.Generated.Hub.Themes;
 namespace Wavvon.Sdk.Generated.Hub
 {
     /// <summary>
@@ -57,6 +58,11 @@ namespace Wavvon.Sdk.Generated.Hub
         public global::Wavvon.Sdk.Generated.Hub.Theme.ThemeRequestBuilder Theme
         {
             get => new global::Wavvon.Sdk.Generated.Hub.Theme.ThemeRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The themes property</summary>
+        public global::Wavvon.Sdk.Generated.Hub.Themes.ThemesRequestBuilder Themes
+        {
+            get => new global::Wavvon.Sdk.Generated.Hub.Themes.ThemesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Hub.HubRequestBuilder"/> and sets the default values.

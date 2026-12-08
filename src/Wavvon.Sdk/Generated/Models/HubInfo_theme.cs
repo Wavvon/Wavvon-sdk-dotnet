@@ -8,7 +8,7 @@ using System;
 namespace Wavvon.Sdk.Generated.Models
 {
     /// <summary>
-    /// The hub default theme (`hub.theme`), present while one is set. The package is at `/hub/theme/{sha256}` and, when `has_preview`, its preview image at `/hub/theme/{sha256}/preview`.
+    /// The hub theme in use (`hub.theme`), present while one is in use. The package is at `/hub/theme/{sha256}` and, when `has_preview`, its preview image at `/hub/theme/{sha256}/preview`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class HubInfo_theme : IAdditionalDataHolder, IParsable
