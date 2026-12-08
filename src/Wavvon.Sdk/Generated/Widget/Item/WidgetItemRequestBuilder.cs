@@ -9,32 +9,32 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using Wavvon.Sdk.Generated.Models;
-namespace Wavvon.Sdk.Generated.Public.WidgetJson
+namespace Wavvon.Sdk.Generated.Widget.Item
 {
     /// <summary>
-    /// Builds and executes requests for operations under \public\widget.json
+    /// Builds and executes requests for operations under \widget\{id}
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class WidgetJsonRequestBuilder : BaseRequestBuilder
+    public partial class WidgetItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>
-        /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Public.WidgetJson.WidgetJsonRequestBuilder"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Widget.Item.WidgetItemRequestBuilder"/> and sets the default values.
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WidgetJsonRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/public/widget.json", pathParameters)
+        public WidgetItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/widget/{id}", pathParameters)
         {
         }
         /// <summary>
-        /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Public.WidgetJson.WidgetJsonRequestBuilder"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Widget.Item.WidgetItemRequestBuilder"/> and sets the default values.
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WidgetJsonRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/public/widget.json", rawUrl)
+        public WidgetItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/widget/{id}", rawUrl)
         {
         }
         /// <summary>
-        /// Public, unauthenticated, rate limited per address, cached for ten seconds and served with `Access-Control-Allow-Origin: *`. Capability `hub.widget`.
+        /// Public, unauthenticated, rate limited per address and cached for ten seconds per widget (dropped when the widget is updated or deleted). `/widget/{id}` is script-free HTML whose Content-Security-Policy allows any site to frame it (`default-src &apos;none&apos;; style-src &apos;unsafe-inline&apos;; img-src data: &apos;self&apos;; frame-ancestors *`). `/widget/{id}.json` is the same widget&apos;s data, served with `Access-Control-Allow-Origin: *`. A deleted or unknown id answers 404 on both. Capability `hub.widgets`.
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.WidgetData"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Wavvon.Sdk.Generated.Public.WidgetJson
             return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.WidgetData>(requestInfo, global::Wavvon.Sdk.Generated.Models.WidgetData.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Public, unauthenticated, rate limited per address, cached for ten seconds and served with `Access-Control-Allow-Origin: *`. Capability `hub.widget`.
+        /// Public, unauthenticated, rate limited per address and cached for ten seconds per widget (dropped when the widget is updated or deleted). `/widget/{id}` is script-free HTML whose Content-Security-Policy allows any site to frame it (`default-src &apos;none&apos;; style-src &apos;unsafe-inline&apos;; img-src data: &apos;self&apos;; frame-ancestors *`). `/widget/{id}.json` is the same widget&apos;s data, served with `Access-Control-Allow-Origin: *`. A deleted or unknown id answers 404 on both. Capability `hub.widgets`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -73,11 +73,11 @@ namespace Wavvon.Sdk.Generated.Public.WidgetJson
         /// <summary>
         /// Returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Public.WidgetJson.WidgetJsonRequestBuilder"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Widget.Item.WidgetItemRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
-        public global::Wavvon.Sdk.Generated.Public.WidgetJson.WidgetJsonRequestBuilder WithUrl(string rawUrl)
+        public global::Wavvon.Sdk.Generated.Widget.Item.WidgetItemRequestBuilder WithUrl(string rawUrl)
         {
-            return new global::Wavvon.Sdk.Generated.Public.WidgetJson.WidgetJsonRequestBuilder(rawUrl, RequestAdapter);
+            return new global::Wavvon.Sdk.Generated.Widget.Item.WidgetItemRequestBuilder(rawUrl, RequestAdapter);
         }
     }
 }

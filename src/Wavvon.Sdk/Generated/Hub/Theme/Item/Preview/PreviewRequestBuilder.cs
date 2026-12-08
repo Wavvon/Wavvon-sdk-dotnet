@@ -33,7 +33,7 @@ namespace Wavvon.Sdk.Generated.Hub.Theme.Item.Preview
         {
         }
         /// <summary>
-        /// The hub default theme&apos;s preview image (public, immutable)
+        /// The preview image of the theme in use (public, immutable)
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +51,7 @@ namespace Wavvon.Sdk.Generated.Hub.Theme.Item.Preview
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The hub default theme&apos;s preview image (public, immutable)
+        /// The preview image of the theme in use (public, immutable)
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

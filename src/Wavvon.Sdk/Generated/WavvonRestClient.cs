@@ -41,7 +41,6 @@ using Wavvon.Sdk.Generated.Permissions;
 using Wavvon.Sdk.Generated.Polls;
 using Wavvon.Sdk.Generated.Preview;
 using Wavvon.Sdk.Generated.Profile;
-using Wavvon.Sdk.Generated.Public;
 using Wavvon.Sdk.Generated.Push;
 using Wavvon.Sdk.Generated.Recovery;
 using Wavvon.Sdk.Generated.RoleCategories;
@@ -220,11 +219,6 @@ namespace Wavvon.Sdk.Generated
         public global::Wavvon.Sdk.Generated.Profile.ProfileRequestBuilder Profile
         {
             get => new global::Wavvon.Sdk.Generated.Profile.ProfileRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The public property</summary>
-        public global::Wavvon.Sdk.Generated.Public.PublicRequestBuilder Public
-        {
-            get => new global::Wavvon.Sdk.Generated.Public.PublicRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The push property</summary>
         public global::Wavvon.Sdk.Generated.Push.PushRequestBuilder Push
