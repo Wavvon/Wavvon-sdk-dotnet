@@ -8,7 +8,7 @@ namespace Wavvon.Sdk;
 /// ICE-lite and answers with its host candidates, so no STUN or TURN server is configured.
 /// </summary>
 /// <remarks>
-/// ponytail: SIPSorcery sends every message reliable and ordered whatever the channel asks, and its
+/// SIPSorcery sends every message reliable and ordered whatever the channel asks, and its
 /// SCTP has no FORWARD-TSN, so a lost uplink packet is retransmitted rather than dropped. Fine on a
 /// clean path; on a lossy one it adds latency. Revisit if SIPSorcery gains partial reliability.
 /// </remarks>
