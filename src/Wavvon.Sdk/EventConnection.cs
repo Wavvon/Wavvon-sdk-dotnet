@@ -45,7 +45,7 @@ public sealed class EventConnection : IAsyncDisposable
     private readonly Func<CancellationToken, Task<WebSocket>> _connect;
     private readonly Func<CancellationToken, Task> _reauthenticate;
     private readonly RetryOptions _retry;
-    // ponytail: unbounded buffer; a program that never reads grows it. Bound it if that bites.
+    // Unbounded buffer; a program that never reads grows it. Bound it if that bites.
     private readonly Channel<WsEvent> _events = Channel.CreateUnbounded<WsEvent>(new UnboundedChannelOptions { SingleReader = true });
     private readonly SemaphoreSlim _sendLock = new(1, 1);
     private readonly CancellationTokenSource _stop = new();
