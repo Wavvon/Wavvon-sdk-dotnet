@@ -13,7 +13,6 @@ using Wavvon.Sdk.Generated.Federation.BadgeOffer;
 using Wavvon.Sdk.Generated.Federation.BadgeRevocations;
 using Wavvon.Sdk.Generated.Federation.Banlist;
 using Wavvon.Sdk.Generated.Federation.Dm;
-using Wavvon.Sdk.Generated.Federation.DmMemberChange;
 using Wavvon.Sdk.Generated.Federation.Forum;
 using Wavvon.Sdk.Generated.Federation.Listing;
 using Wavvon.Sdk.Generated.Federation.Stickers;
@@ -59,11 +58,6 @@ namespace Wavvon.Sdk.Generated.Federation
         public global::Wavvon.Sdk.Generated.Federation.Dm.DmRequestBuilder Dm
         {
             get => new global::Wavvon.Sdk.Generated.Federation.Dm.DmRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The dmMemberChange property</summary>
-        public global::Wavvon.Sdk.Generated.Federation.DmMemberChange.DmMemberChangeRequestBuilder DmMemberChange
-        {
-            get => new global::Wavvon.Sdk.Generated.Federation.DmMemberChange.DmMemberChangeRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The forum property</summary>
         public global::Wavvon.Sdk.Generated.Federation.Forum.ForumRequestBuilder Forum
