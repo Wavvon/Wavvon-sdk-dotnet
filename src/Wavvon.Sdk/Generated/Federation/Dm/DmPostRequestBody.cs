@@ -57,14 +57,6 @@ namespace Wavvon.Sdk.Generated.Federation.Dm
 #else
         public global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope EncryptedEnvelope { get; set; }
 #endif
-        /// <summary>The group_encrypted_envelope property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Wavvon.Sdk.Generated.Models.GroupEncryptedEnvelope? GroupEncryptedEnvelope { get; set; }
-#nullable restore
-#else
-        public global::Wavvon.Sdk.Generated.Models.GroupEncryptedEnvelope GroupEncryptedEnvelope { get; set; }
-#endif
         /// <summary>The members property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -146,7 +138,6 @@ namespace Wavvon.Sdk.Generated.Federation.Dm
                 { "conversation_id", n => { ConversationId = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetLongValue(); } },
                 { "encrypted_envelope", n => { EncryptedEnvelope = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope>(global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope.CreateFromDiscriminatorValue); } },
-                { "group_encrypted_envelope", n => { GroupEncryptedEnvelope = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.GroupEncryptedEnvelope>(global::Wavvon.Sdk.Generated.Models.GroupEncryptedEnvelope.CreateFromDiscriminatorValue); } },
                 { "members", n => { Members = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "message_id", n => { MessageId = n.GetStringValue(); } },
                 { "mirror", n => { Mirror = n.GetBoolValue(); } },
@@ -169,7 +160,6 @@ namespace Wavvon.Sdk.Generated.Federation.Dm
             writer.WriteStringValue("conv_type", ConvType);
             writer.WriteLongValue("created_at", CreatedAt);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope>("encrypted_envelope", EncryptedEnvelope);
-            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.GroupEncryptedEnvelope>("group_encrypted_envelope", GroupEncryptedEnvelope);
             writer.WriteCollectionOfPrimitiveValues<string>("members", Members);
             writer.WriteStringValue("message_id", MessageId);
             writer.WriteBoolValue("mirror", Mirror);
