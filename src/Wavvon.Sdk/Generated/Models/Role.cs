@@ -50,6 +50,8 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string Id { get; set; }
 #endif
+        /// <summary>Members may mention it as `@Name` (the whole name,case-insensitive), notifying its holders who can read thechannel. Capability `mentions.roles`.</summary>
+        public bool? Mentionable { get; set; }
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -99,6 +101,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "display_separately", n => { DisplaySeparately = n.GetBoolValue(); } },
                 { "icon", n => { Icon = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "mentionable", n => { Mentionable = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "permissions", n => { Permissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "priority", n => { Priority = n.GetLongValue(); } },
@@ -117,6 +120,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteBoolValue("display_separately", DisplaySeparately);
             writer.WriteStringValue("icon", Icon);
             writer.WriteStringValue("id", Id);
+            writer.WriteBoolValue("mentionable", Mentionable);
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfPrimitiveValues<string>("permissions", Permissions);
             writer.WriteLongValue("priority", Priority);

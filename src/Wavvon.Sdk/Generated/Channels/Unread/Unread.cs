@@ -22,6 +22,8 @@ namespace Wavvon.Sdk.Generated.Channels.Unread
 #else
         public string ChannelId { get; set; }
 #endif
+        /// <summary>Of the unread, those addressed to the caller (mentionsand replies). Capability `notifications.inbox`.</summary>
+        public long? MentionCount { get; set; }
         /// <summary>The unread_count property</summary>
         public long? UnreadCount { get; set; }
         /// <summary>
@@ -50,6 +52,7 @@ namespace Wavvon.Sdk.Generated.Channels.Unread
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "channel_id", n => { ChannelId = n.GetStringValue(); } },
+                { "mention_count", n => { MentionCount = n.GetLongValue(); } },
                 { "unread_count", n => { UnreadCount = n.GetLongValue(); } },
             };
         }
@@ -61,6 +64,7 @@ namespace Wavvon.Sdk.Generated.Channels.Unread
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("channel_id", ChannelId);
+            writer.WriteLongValue("mention_count", MentionCount);
             writer.WriteLongValue("unread_count", UnreadCount);
             writer.WriteAdditionalData(AdditionalData);
         }

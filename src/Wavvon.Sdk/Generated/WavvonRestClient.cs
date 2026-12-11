@@ -37,6 +37,7 @@ using Wavvon.Sdk.Generated.Me;
 using Wavvon.Sdk.Generated.Messages;
 using Wavvon.Sdk.Generated.Metrics;
 using Wavvon.Sdk.Generated.Moderation;
+using Wavvon.Sdk.Generated.Notifications;
 using Wavvon.Sdk.Generated.Permissions;
 using Wavvon.Sdk.Generated.Polls;
 using Wavvon.Sdk.Generated.Preview;
@@ -199,6 +200,11 @@ namespace Wavvon.Sdk.Generated
         public global::Wavvon.Sdk.Generated.Moderation.ModerationRequestBuilder Moderation
         {
             get => new global::Wavvon.Sdk.Generated.Moderation.ModerationRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The notifications property</summary>
+        public global::Wavvon.Sdk.Generated.Notifications.NotificationsRequestBuilder Notifications
+        {
+            get => new global::Wavvon.Sdk.Generated.Notifications.NotificationsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The permissions property</summary>
         public global::Wavvon.Sdk.Generated.Permissions.PermissionsRequestBuilder Permissions
