@@ -60,6 +60,22 @@ namespace Wavvon.Sdk.Generated.Notifications
 #endif
         /// <summary>The read property</summary>
         public bool? Read { get; set; }
+        /// <summary>The first 200 characters of the message this one answers; null when it is not a reply or that message is gone</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ReplyExcerpt { get; set; }
+#nullable restore
+#else
+        public string ReplyExcerpt { get; set; }
+#endif
+        /// <summary>For kind `role`, the name of the caller&apos;s role the message mentions, while the caller still holds it</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RoleName { get; set; }
+#nullable restore
+#else
+        public string RoleName { get; set; }
+#endif
         /// <summary>The sender property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -109,6 +125,8 @@ namespace Wavvon.Sdk.Generated.Notifications
                 { "kind", n => { Kind = n.GetEnumValue<global::Wavvon.Sdk.Generated.Notifications.Notifications_kind>(); } },
                 { "message_id", n => { MessageId = n.GetStringValue(); } },
                 { "read", n => { Read = n.GetBoolValue(); } },
+                { "reply_excerpt", n => { ReplyExcerpt = n.GetStringValue(); } },
+                { "role_name", n => { RoleName = n.GetStringValue(); } },
                 { "sender", n => { Sender = n.GetStringValue(); } },
                 { "sender_name", n => { SenderName = n.GetStringValue(); } },
             };
@@ -128,6 +146,8 @@ namespace Wavvon.Sdk.Generated.Notifications
             writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Notifications.Notifications_kind>("kind", Kind);
             writer.WriteStringValue("message_id", MessageId);
             writer.WriteBoolValue("read", Read);
+            writer.WriteStringValue("reply_excerpt", ReplyExcerpt);
+            writer.WriteStringValue("role_name", RoleName);
             writer.WriteStringValue("sender", Sender);
             writer.WriteStringValue("sender_name", SenderName);
             writer.WriteAdditionalData(AdditionalData);
