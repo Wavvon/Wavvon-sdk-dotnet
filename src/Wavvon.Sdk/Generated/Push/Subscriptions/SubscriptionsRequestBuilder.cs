@@ -52,7 +52,7 @@ namespace Wavvon.Sdk.Generated.Push.Subscriptions
             await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Keyed by `endpoint` per identity: a second call updates the keys andthe notify modes. The hub pushes a mention, a reply to the caller&apos;smessage or a DM while the caller has no socket open, is not in`dnd`, and the channel (or the hub) is not `silent` in `notify`.The encrypted payload (RFC 8291) is only`{hub, kind: mention|reply|dm, channel_id | conversation_id}`, nevermessage text. The endpoint must be https and resolve to a publicaddress unless the operator set `WAVVON_ALLOW_PRIVATE_WEBHOOKS`; a404 or 410 from the push service drops the subscription. At most 20per identity.
+        /// Keyed by `endpoint` per identity: a second call updates the keys andthe notify modes. The hub pushes a mention, a reply to the caller&apos;smessage, a mention of a role they hold or of `@everyone`, or a DMwhile the caller has no socket open, is not in `dnd`, and thechannel (or the hub) is not `silent` in `notify`.The encrypted payload (RFC 8291) is only`{hub, kind: mention|reply|role|everyone|dm, channel_id | conversation_id}`, nevermessage text. The endpoint must be https and resolve to a publicaddress unless the operator set `WAVVON_ALLOW_PRIVATE_WEBHOOKS`; a404 or 410 from the push service drops the subscription. At most 20per identity.
         /// </summary>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -92,7 +92,7 @@ namespace Wavvon.Sdk.Generated.Push.Subscriptions
             return requestInfo;
         }
         /// <summary>
-        /// Keyed by `endpoint` per identity: a second call updates the keys andthe notify modes. The hub pushes a mention, a reply to the caller&apos;smessage or a DM while the caller has no socket open, is not in`dnd`, and the channel (or the hub) is not `silent` in `notify`.The encrypted payload (RFC 8291) is only`{hub, kind: mention|reply|dm, channel_id | conversation_id}`, nevermessage text. The endpoint must be https and resolve to a publicaddress unless the operator set `WAVVON_ALLOW_PRIVATE_WEBHOOKS`; a404 or 410 from the push service drops the subscription. At most 20per identity.
+        /// Keyed by `endpoint` per identity: a second call updates the keys andthe notify modes. The hub pushes a mention, a reply to the caller&apos;smessage, a mention of a role they hold or of `@everyone`, or a DMwhile the caller has no socket open, is not in `dnd`, and thechannel (or the hub) is not `silent` in `notify`.The encrypted payload (RFC 8291) is only`{hub, kind: mention|reply|role|everyone|dm, channel_id | conversation_id}`, nevermessage text. The endpoint must be https and resolve to a publicaddress unless the operator set `WAVVON_ALLOW_PRIVATE_WEBHOOKS`; a404 or 410 from the push service drops the subscription. At most 20per identity.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

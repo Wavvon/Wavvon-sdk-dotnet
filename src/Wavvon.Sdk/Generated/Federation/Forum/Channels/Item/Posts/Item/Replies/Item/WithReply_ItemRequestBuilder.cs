@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Federation.Forum.Channels.Item.Posts.Item.Replies.Item.Reactions;
 namespace Wavvon.Sdk.Generated.Federation.Forum.Channels.Item.Posts.Item.Replies.Item
 {
     /// <summary>
@@ -16,6 +17,11 @@ namespace Wavvon.Sdk.Generated.Federation.Forum.Channels.Item.Posts.Item.Replies
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithReply_ItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The reactions property</summary>
+        public global::Wavvon.Sdk.Generated.Federation.Forum.Channels.Item.Posts.Item.Replies.Item.Reactions.ReactionsRequestBuilder Reactions
+        {
+            get => new global::Wavvon.Sdk.Generated.Federation.Forum.Channels.Item.Posts.Item.Replies.Item.Reactions.ReactionsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Federation.Forum.Channels.Item.Posts.Item.Replies.Item.WithReply_ItemRequestBuilder"/> and sets the default values.
         /// </summary>
