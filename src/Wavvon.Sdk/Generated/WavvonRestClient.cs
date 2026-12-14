@@ -46,7 +46,6 @@ using Wavvon.Sdk.Generated.Push;
 using Wavvon.Sdk.Generated.Recovery;
 using Wavvon.Sdk.Generated.RoleCategories;
 using Wavvon.Sdk.Generated.Roles;
-using Wavvon.Sdk.Generated.Screenshare;
 using Wavvon.Sdk.Generated.Search;
 using Wavvon.Sdk.Generated.Soundboard;
 using Wavvon.Sdk.Generated.Stickers;
@@ -245,11 +244,6 @@ namespace Wavvon.Sdk.Generated
         public global::Wavvon.Sdk.Generated.Roles.RolesRequestBuilder Roles
         {
             get => new global::Wavvon.Sdk.Generated.Roles.RolesRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The screenshare property</summary>
-        public global::Wavvon.Sdk.Generated.Screenshare.ScreenshareRequestBuilder Screenshare
-        {
-            get => new global::Wavvon.Sdk.Generated.Screenshare.ScreenshareRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The search property</summary>
         public global::Wavvon.Sdk.Generated.Search.SearchRequestBuilder Search

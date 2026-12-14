@@ -14,6 +14,14 @@ namespace Wavvon.Sdk.Generated.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Channels this choice shows to whoever picks it (capability `channels.browse`). Applied at submit even when free text sends the answers to review. Not on an application, and not a category.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ChannelIds { get; set; }
+#nullable restore
+#else
+        public List<string> ChannelIds { get; set; }
+#endif
         /// <summary>The display_order property</summary>
         public long? DisplayOrder { get; set; }
         /// <summary>The id property</summary>
@@ -65,6 +73,7 @@ namespace Wavvon.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "channel_ids", n => { ChannelIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "display_order", n => { DisplayOrder = n.GetLongValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
@@ -78,6 +87,7 @@ namespace Wavvon.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfPrimitiveValues<string>("channel_ids", ChannelIds);
             writer.WriteLongValue("display_order", DisplayOrder);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("label", Label);
