@@ -66,6 +66,8 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string CustomIconSvg { get; set; }
 #endif
+        /// <summary>Shown on arrival, as set on this row (channel-browse.md, capability `channels.browse`). Null on a channel that inherits its category&apos;s; a category always has a value.</summary>
+        public bool? DefaultShown { get; set; }
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -132,6 +134,8 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string ParentId { get; set; }
 #endif
+        /// <summary>Whether the caller shows this channel in the sidebar: their own choice, else the resolved default. Every readable channel is listed either way; hiding is the client&apos;s rendering (capability `channels.browse`).</summary>
+        public bool? Shown { get; set; }
         /// <summary>Seconds a member must wait between messages here; 0 is off (capability channels.slowmode)</summary>
         public int? SlowmodeSecs { get; set; }
         /// <summary>Spawner channels only (omitted otherwise) — the name template for spawned rooms.</summary>
@@ -175,6 +179,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "created_at", n => { CreatedAt = n.GetLongValue(); } },
                 { "created_by", n => { CreatedBy = n.GetStringValue(); } },
                 { "custom_icon_svg", n => { CustomIconSvg = n.GetStringValue(); } },
+                { "default_shown", n => { DefaultShown = n.GetBoolValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "display_order", n => { DisplayOrder = n.GetLongValue(); } },
                 { "event_id", n => { EventId = n.GetStringValue(); } },
@@ -187,6 +192,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "nsfw", n => { Nsfw = n.GetBoolValue(); } },
                 { "owner_pubkey", n => { OwnerPubkey = n.GetStringValue(); } },
                 { "parent_id", n => { ParentId = n.GetStringValue(); } },
+                { "shown", n => { Shown = n.GetBoolValue(); } },
                 { "slowmode_secs", n => { SlowmodeSecs = n.GetIntValue(); } },
                 { "spawner_name_template", n => { SpawnerNameTemplate = n.GetStringValue(); } },
             };
@@ -206,6 +212,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteLongValue("created_at", CreatedAt);
             writer.WriteStringValue("created_by", CreatedBy);
             writer.WriteStringValue("custom_icon_svg", CustomIconSvg);
+            writer.WriteBoolValue("default_shown", DefaultShown);
             writer.WriteStringValue("description", Description);
             writer.WriteLongValue("display_order", DisplayOrder);
             writer.WriteStringValue("event_id", EventId);
@@ -218,6 +225,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteBoolValue("nsfw", Nsfw);
             writer.WriteStringValue("owner_pubkey", OwnerPubkey);
             writer.WriteStringValue("parent_id", ParentId);
+            writer.WriteBoolValue("shown", Shown);
             writer.WriteIntValue("slowmode_secs", SlowmodeSecs);
             writer.WriteStringValue("spawner_name_template", SpawnerNameTemplate);
             writer.WriteAdditionalData(AdditionalData);

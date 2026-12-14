@@ -33,7 +33,7 @@ namespace Wavvon.Sdk.Generated.Survey.Current
         {
         }
         /// <summary>
-        /// Get the active onboarding survey
+        /// The active onboarding survey, or `null` when none is enabled. On hubsadvertising `survey.answered` it carries `answered`: whether the callerhas already answered it, so a client prompts only those who have not.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +51,7 @@ namespace Wavvon.Sdk.Generated.Survey.Current
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the active onboarding survey
+        /// The active onboarding survey, or `null` when none is enabled. On hubsadvertising `survey.answered` it carries `answered`: whether the callerhas already answered it, so a client prompts only those who have not.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

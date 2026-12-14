@@ -110,10 +110,9 @@ namespace Wavvon.Sdk.Generated.Admin.Survey.Responses
             [QueryParameter("limit")]
             public long? Limit { get; set; }
             #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>`pending` keeps members still waiting on approval, which since the survey stopped touching admission is nobody.</summary>
             [QueryParameter("status")]
             public global::Wavvon.Sdk.Generated.Admin.Survey.Responses.GetStatusQueryParameterType? Status { get; set; }
-            #pragma warning restore CS1591
         }
     }
 }

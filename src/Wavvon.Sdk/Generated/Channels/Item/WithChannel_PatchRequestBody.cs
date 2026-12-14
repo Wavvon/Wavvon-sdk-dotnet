@@ -48,6 +48,8 @@ namespace Wavvon.Sdk.Generated.Channels.Item
 #else
         public string CustomIconSvg { get; set; }
 #endif
+        /// <summary>Shown on arrival (capability `channels.browse`). Null makes a channel inherit its category&apos;s; a category refuses null with 400. Needs channels.manage.</summary>
+        public bool? DefaultShown { get; set; }
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -120,6 +122,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item
                 { "channel_type", n => { ChannelType = n.GetEnumValue<global::Wavvon.Sdk.Generated.Channels.Item.WithChannel_PatchRequestBody_channel_type>(); } },
                 { "color", n => { Color = n.GetStringValue(); } },
                 { "custom_icon_svg", n => { CustomIconSvg = n.GetStringValue(); } },
+                { "default_shown", n => { DefaultShown = n.GetBoolValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "forum_require_tag", n => { ForumRequireTag = n.GetBoolValue(); } },
                 { "icon", n => { Icon = n.GetStringValue(); } },
@@ -143,6 +146,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item
             writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Channels.Item.WithChannel_PatchRequestBody_channel_type>("channel_type", ChannelType);
             writer.WriteStringValue("color", Color);
             writer.WriteStringValue("custom_icon_svg", CustomIconSvg);
+            writer.WriteBoolValue("default_shown", DefaultShown);
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("forum_require_tag", ForumRequireTag);
             writer.WriteStringValue("icon", Icon);
