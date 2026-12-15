@@ -11,6 +11,6 @@
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/Wavvon/Wavvon-docs/blob/main/docs/sdk.md</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Wavvon/Wavvon-sdk-dotnet</RepositoryUrl>
-    <Version>0.1.0</Version>
+    <Version>0.3.0</Version>
   </PropertyGroup>
 </Project>
