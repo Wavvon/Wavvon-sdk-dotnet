@@ -8,9 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
-using Wavvon.Sdk.Generated.Conversations.Item.Members;
 using Wavvon.Sdk.Generated.Conversations.Item.Messages;
-using Wavvon.Sdk.Generated.Conversations.Item.SenderKeys;
 using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Conversations.Item
 {
@@ -20,20 +18,10 @@ namespace Wavvon.Sdk.Generated.Conversations.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithConversation_ItemRequestBuilder : BaseRequestBuilder
     {
-        /// <summary>The members property</summary>
-        public global::Wavvon.Sdk.Generated.Conversations.Item.Members.MembersRequestBuilder Members
-        {
-            get => new global::Wavvon.Sdk.Generated.Conversations.Item.Members.MembersRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>The messages property</summary>
         public global::Wavvon.Sdk.Generated.Conversations.Item.Messages.MessagesRequestBuilder Messages
         {
             get => new global::Wavvon.Sdk.Generated.Conversations.Item.Messages.MessagesRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The senderKeys property</summary>
-        public global::Wavvon.Sdk.Generated.Conversations.Item.SenderKeys.SenderKeysRequestBuilder SenderKeys
-        {
-            get => new global::Wavvon.Sdk.Generated.Conversations.Item.SenderKeys.SenderKeysRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Conversations.Item.WithConversation_ItemRequestBuilder"/> and sets the default values.

@@ -41,14 +41,6 @@ namespace Wavvon.Sdk.Generated.Conversations.Item.Messages
 #else
         public global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope EncryptedEnvelope { get; set; }
 #endif
-        /// <summary>The group_encrypted_envelope property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Wavvon.Sdk.Generated.Models.GroupEncryptedEnvelope? GroupEncryptedEnvelope { get; set; }
-#nullable restore
-#else
-        public global::Wavvon.Sdk.Generated.Models.GroupEncryptedEnvelope GroupEncryptedEnvelope { get; set; }
-#endif
         /// <summary>With a v2 plaintext_signature: the id the client chose and signed. The hub adopts it. Required alongside a signature on a dms.plaintext.v2 hub.</summary>
         public Guid? MessageId { get; set; }
         /// <summary>Hex Ed25519 signature over the federated plaintext DM bytes (wire-format.md, v2 on a hub advertising dms.plaintext.v2). A recipient on another hub refuses an unsigned plaintext DM.</summary>
@@ -96,7 +88,6 @@ namespace Wavvon.Sdk.Generated.Conversations.Item.Messages
                 { "content", n => { Content = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetLongValue(); } },
                 { "encrypted_envelope", n => { EncryptedEnvelope = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope>(global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope.CreateFromDiscriminatorValue); } },
-                { "group_encrypted_envelope", n => { GroupEncryptedEnvelope = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.GroupEncryptedEnvelope>(global::Wavvon.Sdk.Generated.Models.GroupEncryptedEnvelope.CreateFromDiscriminatorValue); } },
                 { "message_id", n => { MessageId = n.GetGuidValue(); } },
                 { "plaintext_signature", n => { PlaintextSignature = n.GetStringValue(); } },
                 { "plaintext_signer_cert", n => { PlaintextSignerCert = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.SubkeyCert>(global::Wavvon.Sdk.Generated.Models.SubkeyCert.CreateFromDiscriminatorValue); } },
@@ -113,7 +104,6 @@ namespace Wavvon.Sdk.Generated.Conversations.Item.Messages
             writer.WriteStringValue("content", Content);
             writer.WriteLongValue("created_at", CreatedAt);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope>("encrypted_envelope", EncryptedEnvelope);
-            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.GroupEncryptedEnvelope>("group_encrypted_envelope", GroupEncryptedEnvelope);
             writer.WriteGuidValue("message_id", MessageId);
             writer.WriteStringValue("plaintext_signature", PlaintextSignature);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.SubkeyCert>("plaintext_signer_cert", PlaintextSignerCert);

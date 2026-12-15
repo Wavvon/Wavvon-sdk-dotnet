@@ -7,10 +7,14 @@ using System.IO;
 using System.Threading.Tasks;
 using System;
 using Wavvon.Sdk.Generated.Admin.Application;
+using Wavvon.Sdk.Generated.Admin.Apps;
 using Wavvon.Sdk.Generated.Admin.AuditLog;
+using Wavvon.Sdk.Generated.Admin.BadgeDefs;
 using Wavvon.Sdk.Generated.Admin.Badges;
 using Wavvon.Sdk.Generated.Admin.Banlist;
+using Wavvon.Sdk.Generated.Admin.CertTypes;
 using Wavvon.Sdk.Generated.Admin.Certs;
+using Wavvon.Sdk.Generated.Admin.Crest;
 using Wavvon.Sdk.Generated.Admin.DirectorySign;
 using Wavvon.Sdk.Generated.Admin.Emojis;
 using Wavvon.Sdk.Generated.Admin.OutgoingWebhooks;
@@ -21,6 +25,7 @@ using Wavvon.Sdk.Generated.Admin.Settings;
 using Wavvon.Sdk.Generated.Admin.Stickers;
 using Wavvon.Sdk.Generated.Admin.Survey;
 using Wavvon.Sdk.Generated.Admin.Webhooks;
+using Wavvon.Sdk.Generated.Admin.Widgets;
 namespace Wavvon.Sdk.Generated.Admin
 {
     /// <summary>
@@ -34,10 +39,20 @@ namespace Wavvon.Sdk.Generated.Admin
         {
             get => new global::Wavvon.Sdk.Generated.Admin.Application.ApplicationRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The apps property</summary>
+        public global::Wavvon.Sdk.Generated.Admin.Apps.AppsRequestBuilder Apps
+        {
+            get => new global::Wavvon.Sdk.Generated.Admin.Apps.AppsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The auditLog property</summary>
         public global::Wavvon.Sdk.Generated.Admin.AuditLog.AuditLogRequestBuilder AuditLog
         {
             get => new global::Wavvon.Sdk.Generated.Admin.AuditLog.AuditLogRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The badgeDefs property</summary>
+        public global::Wavvon.Sdk.Generated.Admin.BadgeDefs.BadgeDefsRequestBuilder BadgeDefs
+        {
+            get => new global::Wavvon.Sdk.Generated.Admin.BadgeDefs.BadgeDefsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The badges property</summary>
         public global::Wavvon.Sdk.Generated.Admin.Badges.BadgesRequestBuilder Badges
@@ -53,6 +68,16 @@ namespace Wavvon.Sdk.Generated.Admin
         public global::Wavvon.Sdk.Generated.Admin.Certs.CertsRequestBuilder Certs
         {
             get => new global::Wavvon.Sdk.Generated.Admin.Certs.CertsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The certTypes property</summary>
+        public global::Wavvon.Sdk.Generated.Admin.CertTypes.CertTypesRequestBuilder CertTypes
+        {
+            get => new global::Wavvon.Sdk.Generated.Admin.CertTypes.CertTypesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The crest property</summary>
+        public global::Wavvon.Sdk.Generated.Admin.Crest.CrestRequestBuilder Crest
+        {
+            get => new global::Wavvon.Sdk.Generated.Admin.Crest.CrestRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The directorySign property</summary>
         public global::Wavvon.Sdk.Generated.Admin.DirectorySign.DirectorySignRequestBuilder DirectorySign
@@ -103,6 +128,11 @@ namespace Wavvon.Sdk.Generated.Admin
         public global::Wavvon.Sdk.Generated.Admin.Webhooks.WebhooksRequestBuilder Webhooks
         {
             get => new global::Wavvon.Sdk.Generated.Admin.Webhooks.WebhooksRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The widgets property</summary>
+        public global::Wavvon.Sdk.Generated.Admin.Widgets.WidgetsRequestBuilder Widgets
+        {
+            get => new global::Wavvon.Sdk.Generated.Admin.Widgets.WidgetsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Admin.AdminRequestBuilder"/> and sets the default values.

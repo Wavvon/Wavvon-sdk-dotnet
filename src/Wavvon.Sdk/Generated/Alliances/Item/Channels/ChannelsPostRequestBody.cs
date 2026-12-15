@@ -22,12 +22,8 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels
 #else
         public string ChannelId { get; set; }
 #endif
-        /// <summary>Federated forum writes into this channel (forum.md §9). Default replies_only.</summary>
-        public global::Wavvon.Sdk.Generated.Alliances.Item.Channels.ChannelsPostRequestBody_forum_remote_write? ForumRemoteWrite { get; set; }
         /// <summary>Share the whole subtree beneath this channel, resolved live at read time rather than snapshotted.</summary>
         public bool? IncludeDescendants { get; set; }
-        /// <summary>Whether members of allied hubs may join voice here (alliances.md). Default allowed; `none` refuses the grant at redemption with `voice_remote_join_disabled`.</summary>
-        public global::Wavvon.Sdk.Generated.Alliances.Item.Channels.ChannelsPostRequestBody_voice_remote_join? VoiceRemoteJoin { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Alliances.Item.Channels.ChannelsPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -55,9 +51,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "channel_id", n => { ChannelId = n.GetStringValue(); } },
-                { "forum_remote_write", n => { ForumRemoteWrite = n.GetEnumValue<global::Wavvon.Sdk.Generated.Alliances.Item.Channels.ChannelsPostRequestBody_forum_remote_write>(); } },
                 { "include_descendants", n => { IncludeDescendants = n.GetBoolValue(); } },
-                { "voice_remote_join", n => { VoiceRemoteJoin = n.GetEnumValue<global::Wavvon.Sdk.Generated.Alliances.Item.Channels.ChannelsPostRequestBody_voice_remote_join>(); } },
             };
         }
         /// <summary>
@@ -68,9 +62,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("channel_id", ChannelId);
-            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Alliances.Item.Channels.ChannelsPostRequestBody_forum_remote_write>("forum_remote_write", ForumRemoteWrite);
             writer.WriteBoolValue("include_descendants", IncludeDescendants);
-            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Alliances.Item.Channels.ChannelsPostRequestBody_voice_remote_join>("voice_remote_join", VoiceRemoteJoin);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

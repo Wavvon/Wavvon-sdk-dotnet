@@ -14,13 +14,7 @@ namespace Wavvon.Sdk.Generated.Badges
     #pragma warning restore CS1591
     {
         /// <summary>The accepted_at property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AcceptedAt { get; set; }
-#nullable restore
-#else
-        public string AcceptedAt { get; set; }
-#endif
+        public long? AcceptedAt { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The id property</summary>
@@ -30,6 +24,14 @@ namespace Wavvon.Sdk.Generated.Badges
 #nullable restore
 #else
         public string Id { get; set; }
+#endif
+        /// <summary>The issuing hub&apos;s name as it sent it with the offer; null when it did not. Capability `links.names`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? IssuerName { get; set; }
+#nullable restore
+#else
+        public string IssuerName { get; set; }
 #endif
         /// <summary>The issuer_pubkey property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -88,8 +90,9 @@ namespace Wavvon.Sdk.Generated.Badges
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "accepted_at", n => { AcceptedAt = n.GetStringValue(); } },
+                { "accepted_at", n => { AcceptedAt = n.GetLongValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "issuer_name", n => { IssuerName = n.GetStringValue(); } },
                 { "issuer_pubkey", n => { IssuerPubkey = n.GetStringValue(); } },
                 { "issuer_url", n => { IssuerUrl = n.GetStringValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
@@ -103,8 +106,9 @@ namespace Wavvon.Sdk.Generated.Badges
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("accepted_at", AcceptedAt);
+            writer.WriteLongValue("accepted_at", AcceptedAt);
             writer.WriteStringValue("id", Id);
+            writer.WriteStringValue("issuer_name", IssuerName);
             writer.WriteStringValue("issuer_pubkey", IssuerPubkey);
             writer.WriteStringValue("issuer_url", IssuerUrl);
             writer.WriteStringValue("label", Label);

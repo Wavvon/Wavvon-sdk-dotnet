@@ -20,6 +20,8 @@ using Wavvon.Sdk.Generated.Certs;
 using Wavvon.Sdk.Generated.Challenge;
 using Wavvon.Sdk.Generated.Channels;
 using Wavvon.Sdk.Generated.Conversations;
+using Wavvon.Sdk.Generated.Crest;
+using Wavvon.Sdk.Generated.Crests;
 using Wavvon.Sdk.Generated.Emojis;
 using Wavvon.Sdk.Generated.Events;
 using Wavvon.Sdk.Generated.Federation;
@@ -35,15 +37,15 @@ using Wavvon.Sdk.Generated.Me;
 using Wavvon.Sdk.Generated.Messages;
 using Wavvon.Sdk.Generated.Metrics;
 using Wavvon.Sdk.Generated.Moderation;
+using Wavvon.Sdk.Generated.Notifications;
 using Wavvon.Sdk.Generated.Permissions;
 using Wavvon.Sdk.Generated.Polls;
 using Wavvon.Sdk.Generated.Preview;
 using Wavvon.Sdk.Generated.Profile;
-using Wavvon.Sdk.Generated.Public;
+using Wavvon.Sdk.Generated.Push;
 using Wavvon.Sdk.Generated.Recovery;
 using Wavvon.Sdk.Generated.RoleCategories;
 using Wavvon.Sdk.Generated.Roles;
-using Wavvon.Sdk.Generated.Screenshare;
 using Wavvon.Sdk.Generated.Search;
 using Wavvon.Sdk.Generated.Soundboard;
 using Wavvon.Sdk.Generated.Stickers;
@@ -112,6 +114,16 @@ namespace Wavvon.Sdk.Generated
         public global::Wavvon.Sdk.Generated.Conversations.ConversationsRequestBuilder Conversations
         {
             get => new global::Wavvon.Sdk.Generated.Conversations.ConversationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The crest property</summary>
+        public global::Wavvon.Sdk.Generated.Crest.CrestRequestBuilder Crest
+        {
+            get => new global::Wavvon.Sdk.Generated.Crest.CrestRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The crests property</summary>
+        public global::Wavvon.Sdk.Generated.Crests.CrestsRequestBuilder Crests
+        {
+            get => new global::Wavvon.Sdk.Generated.Crests.CrestsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The emojis property</summary>
         public global::Wavvon.Sdk.Generated.Emojis.EmojisRequestBuilder Emojis
@@ -188,6 +200,11 @@ namespace Wavvon.Sdk.Generated
         {
             get => new global::Wavvon.Sdk.Generated.Moderation.ModerationRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The notifications property</summary>
+        public global::Wavvon.Sdk.Generated.Notifications.NotificationsRequestBuilder Notifications
+        {
+            get => new global::Wavvon.Sdk.Generated.Notifications.NotificationsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The permissions property</summary>
         public global::Wavvon.Sdk.Generated.Permissions.PermissionsRequestBuilder Permissions
         {
@@ -208,10 +225,10 @@ namespace Wavvon.Sdk.Generated
         {
             get => new global::Wavvon.Sdk.Generated.Profile.ProfileRequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>The public property</summary>
-        public global::Wavvon.Sdk.Generated.Public.PublicRequestBuilder Public
+        /// <summary>The push property</summary>
+        public global::Wavvon.Sdk.Generated.Push.PushRequestBuilder Push
         {
-            get => new global::Wavvon.Sdk.Generated.Public.PublicRequestBuilder(PathParameters, RequestAdapter);
+            get => new global::Wavvon.Sdk.Generated.Push.PushRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The recovery property</summary>
         public global::Wavvon.Sdk.Generated.Recovery.RecoveryRequestBuilder Recovery
@@ -227,11 +244,6 @@ namespace Wavvon.Sdk.Generated
         public global::Wavvon.Sdk.Generated.Roles.RolesRequestBuilder Roles
         {
             get => new global::Wavvon.Sdk.Generated.Roles.RolesRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The screenshare property</summary>
-        public global::Wavvon.Sdk.Generated.Screenshare.ScreenshareRequestBuilder Screenshare
-        {
-            get => new global::Wavvon.Sdk.Generated.Screenshare.ScreenshareRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The search property</summary>
         public global::Wavvon.Sdk.Generated.Search.SearchRequestBuilder Search

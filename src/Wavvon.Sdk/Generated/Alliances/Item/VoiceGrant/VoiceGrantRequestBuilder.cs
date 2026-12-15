@@ -33,7 +33,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant
         {
         }
         /// <summary>
-        /// Called by one of **this** hub&apos;s members, for a voice channel owned byanother member of the alliance. Returns a short-lived (5 minute) grant topresent at the owning hub&apos;s `POST /auth/verify`, plus where to present it.This hub gates on the only local permission that means anything about aremote channel — the caller is a member here, approved and not muted — andresolves the owning hub by asking each alliance member which sharedchannels it owns. Every channel fact is re-checked by the owning hubagainst its own shared set on redemption.
+        /// Called by one of **this** hub&apos;s members, for a voice channel owned byanother member of the alliance. Returns a short-lived (5 minute) grant topresent at the owning hub&apos;s `POST /auth/verify`, plus where to present it.This hub gates on the only local permission that means anything about aremote channel — the caller is a member here, approved and not muted — andresolves the owning hub by asking each alliance member which sharedchannels it owns. Every channel fact is re-checked by the owning hubagainst its own shared set on redemption. The grant states the allianceroles the member holds here (`alliance_role_ids`, omitted when empty);the owning hub admits the visitor only if the channel grants `voice.join`to &quot;Alleati&quot; or to one of them.
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant.VoiceGrantPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -53,7 +53,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant
             return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant.VoiceGrantPostResponse>(requestInfo, global::Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant.VoiceGrantPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Called by one of **this** hub&apos;s members, for a voice channel owned byanother member of the alliance. Returns a short-lived (5 minute) grant topresent at the owning hub&apos;s `POST /auth/verify`, plus where to present it.This hub gates on the only local permission that means anything about aremote channel — the caller is a member here, approved and not muted — andresolves the owning hub by asking each alliance member which sharedchannels it owns. Every channel fact is re-checked by the owning hubagainst its own shared set on redemption.
+        /// Called by one of **this** hub&apos;s members, for a voice channel owned byanother member of the alliance. Returns a short-lived (5 minute) grant topresent at the owning hub&apos;s `POST /auth/verify`, plus where to present it.This hub gates on the only local permission that means anything about aremote channel — the caller is a member here, approved and not muted — andresolves the owning hub by asking each alliance member which sharedchannels it owns. Every channel fact is re-checked by the owning hubagainst its own shared set on redemption. The grant states the allianceroles the member holds here (`alliance_role_ids`, omitted when empty);the owning hub admits the visitor only if the channel grants `voice.join`to &quot;Alleati&quot; or to one of them.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

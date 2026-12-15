@@ -16,6 +16,8 @@ namespace Wavvon.Sdk.Generated.Admin.Settings.Banlist
         public long? AddedAt { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The entry_count property</summary>
+        public long? EntryCount { get; set; }
         /// <summary>The issuer_pubkey property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -23,6 +25,14 @@ namespace Wavvon.Sdk.Generated.Admin.Settings.Banlist
 #nullable restore
 #else
         public string IssuerPubkey { get; set; }
+#endif
+        /// <summary>As in `GET /admin/banlist/sources`</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name { get; set; }
+#nullable restore
+#else
+        public string Name { get; set; }
 #endif
         /// <summary>The policy property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -66,7 +76,9 @@ namespace Wavvon.Sdk.Generated.Admin.Settings.Banlist
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "added_at", n => { AddedAt = n.GetLongValue(); } },
+                { "entry_count", n => { EntryCount = n.GetLongValue(); } },
                 { "issuer_pubkey", n => { IssuerPubkey = n.GetStringValue(); } },
+                { "name", n => { Name = n.GetStringValue(); } },
                 { "policy", n => { Policy = n.GetStringValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
@@ -79,7 +91,9 @@ namespace Wavvon.Sdk.Generated.Admin.Settings.Banlist
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("added_at", AddedAt);
+            writer.WriteLongValue("entry_count", EntryCount);
             writer.WriteStringValue("issuer_pubkey", IssuerPubkey);
+            writer.WriteStringValue("name", Name);
             writer.WriteStringValue("policy", Policy);
             writer.WriteStringValue("url", Url);
             writer.WriteAdditionalData(AdditionalData);

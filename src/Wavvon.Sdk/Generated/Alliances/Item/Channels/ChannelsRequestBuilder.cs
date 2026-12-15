@@ -64,7 +64,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Needs **both**: the right to act on this alliance (`alliances.manage` or the alliance&apos;s own grant list) and `channels.manage` on the channel being shared — sharing exposes a channel to people outside this hub, so managing one federation link must not be enough to do it alone. Also the way the per-share policies are changed: re-sharing a channel with `forum_remote_write` or `voice_remote_join` set updates that policy. An omitted policy is left as it stands, so a re-share to flip `include_descendants` does not silently reset one. `include_descendants` is NOT omit-safe — it always takes the value sent.
+        /// Needs **both**: the right to act on this alliance (`alliances.manage` or the alliance&apos;s own grant list) and `channels.manage` on the channel being shared — sharing exposes a channel to people outside this hub, so managing one federation link must not be enough to do it alone. A shared channel is only added or removed: what visitors from allied hubs may do in it is set in the channel&apos;s permissions, on the base role &quot;Alleati&quot; and the alliance roles (`PUT /channels/{channel_id}/permissions/{role_id}`). The first time a channel is shared, &quot;Alleati&quot; is given `messages.read`, `messages.send` and `voice.join` on it, which is what the old defaults allowed; a channel that already has permissions set for the alliance keeps them. `include_descendants` always takes the value sent.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="body">The request body</param>
@@ -102,7 +102,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels
             return requestInfo;
         }
         /// <summary>
-        /// Needs **both**: the right to act on this alliance (`alliances.manage` or the alliance&apos;s own grant list) and `channels.manage` on the channel being shared — sharing exposes a channel to people outside this hub, so managing one federation link must not be enough to do it alone. Also the way the per-share policies are changed: re-sharing a channel with `forum_remote_write` or `voice_remote_join` set updates that policy. An omitted policy is left as it stands, so a re-share to flip `include_descendants` does not silently reset one. `include_descendants` is NOT omit-safe — it always takes the value sent.
+        /// Needs **both**: the right to act on this alliance (`alliances.manage` or the alliance&apos;s own grant list) and `channels.manage` on the channel being shared — sharing exposes a channel to people outside this hub, so managing one federation link must not be enough to do it alone. A shared channel is only added or removed: what visitors from allied hubs may do in it is set in the channel&apos;s permissions, on the base role &quot;Alleati&quot; and the alliance roles (`PUT /channels/{channel_id}/permissions/{role_id}`). The first time a channel is shared, &quot;Alleati&quot; is given `messages.read`, `messages.send` and `voice.join` on it, which is what the old defaults allowed; a channel that already has permissions set for the alliance keeps them. `include_descendants` always takes the value sent.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

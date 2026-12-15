@@ -70,6 +70,14 @@ namespace Wavvon.Sdk.Generated.Federation.AllianceInvite
 #else
         public string InviteToken { get; set; }
 #endif
+        /// <summary>The alliance&apos;s member hubs, oldest first, the sender included. At most 256 names of 200 characters.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? MemberHubNames { get; set; }
+#nullable restore
+#else
+        public List<string> MemberHubNames { get; set; }
+#endif
         /// <summary>The message property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -78,6 +86,8 @@ namespace Wavvon.Sdk.Generated.Federation.AllianceInvite
 #else
         public string Message { get; set; }
 #endif
+        /// <summary>Channels the members share into the alliance, categories not counted.</summary>
+        public long? SharedChannelCount { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Federation.AllianceInvite.AllianceInvitePostRequestBody"/> and sets the default values.
         /// </summary>
@@ -110,7 +120,9 @@ namespace Wavvon.Sdk.Generated.Federation.AllianceInvite
                 { "from_hub_url", n => { FromHubUrl = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "invite_token", n => { InviteToken = n.GetStringValue(); } },
+                { "member_hub_names", n => { MemberHubNames = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
+                { "shared_channel_count", n => { SharedChannelCount = n.GetLongValue(); } },
             };
         }
         /// <summary>
@@ -127,7 +139,9 @@ namespace Wavvon.Sdk.Generated.Federation.AllianceInvite
             writer.WriteStringValue("from_hub_url", FromHubUrl);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("invite_token", InviteToken);
+            writer.WriteCollectionOfPrimitiveValues<string>("member_hub_names", MemberHubNames);
             writer.WriteStringValue("message", Message);
+            writer.WriteLongValue("shared_channel_count", SharedChannelCount);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

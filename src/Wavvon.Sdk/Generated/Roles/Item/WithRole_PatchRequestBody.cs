@@ -40,6 +40,8 @@ namespace Wavvon.Sdk.Generated.Roles.Item
 #else
         public string Icon { get; set; }
 #endif
+        /// <summary>Refused on the built-in everyone role.</summary>
+        public bool? Mentionable { get; set; }
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -87,6 +89,7 @@ namespace Wavvon.Sdk.Generated.Roles.Item
                 { "color", n => { Color = n.GetStringValue(); } },
                 { "display_separately", n => { DisplaySeparately = n.GetBoolValue(); } },
                 { "icon", n => { Icon = n.GetStringValue(); } },
+                { "mentionable", n => { Mentionable = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "permissions", n => { Permissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "priority", n => { Priority = n.GetLongValue(); } },
@@ -103,6 +106,7 @@ namespace Wavvon.Sdk.Generated.Roles.Item
             writer.WriteStringValue("color", Color);
             writer.WriteBoolValue("display_separately", DisplaySeparately);
             writer.WriteStringValue("icon", Icon);
+            writer.WriteBoolValue("mentionable", Mentionable);
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfPrimitiveValues<string>("permissions", Permissions);
             writer.WriteLongValue("priority", Priority);

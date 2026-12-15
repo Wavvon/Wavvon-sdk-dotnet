@@ -38,13 +38,13 @@ namespace Wavvon.Sdk.Generated.Admin.DirectorySign
 #else
         public string InviteCode { get; set; }
 #endif
-        /// <summary>The language property</summary>
+        /// <summary>Language codes spoken on the hub; sorted in the payload.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Language { get; set; }
+        public List<string>? Languages { get; set; }
 #nullable restore
 #else
-        public string Language { get; set; }
+        public List<string> Languages { get; set; }
 #endif
         /// <summary>The tags property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -82,7 +82,7 @@ namespace Wavvon.Sdk.Generated.Admin.DirectorySign
                 { "bio", n => { Bio = n.GetStringValue(); } },
                 { "hub_url", n => { HubUrl = n.GetStringValue(); } },
                 { "invite_code", n => { InviteCode = n.GetStringValue(); } },
-                { "language", n => { Language = n.GetStringValue(); } },
+                { "languages", n => { Languages = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "tags", n => { Tags = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
@@ -96,7 +96,7 @@ namespace Wavvon.Sdk.Generated.Admin.DirectorySign
             writer.WriteStringValue("bio", Bio);
             writer.WriteStringValue("hub_url", HubUrl);
             writer.WriteStringValue("invite_code", InviteCode);
-            writer.WriteStringValue("language", Language);
+            writer.WriteCollectionOfPrimitiveValues<string>("languages", Languages);
             writer.WriteCollectionOfPrimitiveValues<string>("tags", Tags);
             writer.WriteAdditionalData(AdditionalData);
         }

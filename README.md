@@ -1,5 +1,10 @@
 # Wavvon.Sdk
 
+[![NuGet](https://img.shields.io/nuget/v/Wavvon.Sdk)](https://www.nuget.org/packages/Wavvon.Sdk)
+[![CI](https://github.com/Wavvon/Wavvon-sdk-dotnet/actions/workflows/ci.yml/badge.svg)](https://github.com/Wavvon/Wavvon-sdk-dotnet/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![.NET](https://img.shields.io/badge/.NET-8%20%7C%2010-512BD4?logo=dotnet)](src/Wavvon.Sdk/Wavvon.Sdk.csproj)
+
 Write programs that talk to a [Wavvon](https://github.com/Wavvon) hub in C#:
 bots, apps with slash commands and buttons, event consumers, mini-app hosts,
 and receivers for outgoing webhooks.
@@ -51,7 +56,13 @@ app.MapWavvonDispatch("/hook", new DispatchHandlerOptions
 });
 await app.StartAsync();
 
-await client.SetAppProfileAsync(new ProfilePutRequestBody { Name = "Echo", WebhookUrl = "https://bot.example/hook" });
+await client.SetAppProfileAsync(new ProfilePutRequestBody
+{
+    Name = "Echo",
+    WebhookUrl = "https://bot.example/hook",
+    // What the program needs to run, so an admin sees what is missing. Grants nothing.
+    Needs = [new AppNeed { Permission = "messages.send" }],
+});
 await client.SetAppCommandsAsync([new AppCommandDef { Name = "echo", Description = "Repeat after me" }]);
 
 await using var events = client.Connect();
@@ -79,10 +90,13 @@ A fuller one is [samples/EchoBot](samples/EchoBot/Program.cs).
 | Keyset paging to the end of a list | `Pager.PaginateAsync` |
 | WebSocket events with resume after reconnect | `client.Connect()` -> `EventConnection.ReadAllAsync` |
 | HTTP polling instead of a socket | `PollEventsAsync(cursor)` |
-| App registration | `SetAppProfileAsync`, `SetAppCommandsAsync`, `SetAppSubscriptionsAsync` |
+| App registration | `SetAppProfileAsync`, `SetAppCommandsAsync`, `SetAppSubscriptionsAsync`, `GetAppRegistrationAsync` |
+| Declared permission needs, read back with `Held` per entry | `SetAppProfileAsync` with `Needs`, `GetAppRegistrationAsync` |
 | Slash command and button webhooks | `DispatchHandler`, `WebhookVerifier.VerifyDispatch`, `MapWavvonDispatch` |
 | Outgoing webhook receiver | `WebhookVerifier.VerifyOutgoingWebhook` |
 | Mini-app host | `EventConnection.AnnounceAppAsync`, `DismissAppAsync`, `SendMiniAppMessageAsync` |
+| Voice: join a room, send and receive end-to-end encrypted Opus, proximity zones | `client.JoinVoiceAsync(channelId)` -> `Voice.SendOpusAsync`, `ReadAllAsync`, `SetPosition` |
+| DH key for voice: publish, fetch, verify, pin on first use | `PublishDhKeyAsync`, `PeerDhKeyAsync`, `AcceptDhKeyAsync`, `IDhPinStore` |
 
 Request and response bodies of `client.Rest` are Kiota's generated classes,
 named after the spec (`ProfilePutRequestBody`, `AppCommandDef`).
@@ -101,11 +115,13 @@ advertise throws `UnsupportedByHubException`.
 
 | Feature | Capability |
 |---|---|
-| `SetAppProfileAsync`, `SetAppCommandsAsync`, `SetAppSubscriptionsAsync`, embeds, game cards | `apps.register` |
+| `SetAppProfileAsync`, `SetAppCommandsAsync`, `SetAppSubscriptionsAsync`, `GetAppRegistrationAsync`, embeds, game cards | `apps.register` |
+| `Needs` in `SetAppProfileAsync` (left out, not refused, on a hub without it) | `apps.needs` |
 | `VerifyDispatch` / `VerifyOutgoingWebhook` (they require `X-Wavvon-Signature-V1`) | `webhooks.signedtimestamp` |
 | Paging `GET /users`, `/conversations/{id}/messages`, `/admin/reports` | `list.cursor` |
 | Paging bans, mutes, invites, pending, conversations, pins, polls | `list.cursor.lists` |
 | `PingMessage` / `PongEvent` over the socket | `ws.ping` |
+| `JoinVoiceAsync` | `channels.voice` and `voice.webrtc` |
 
 Login, REST, the socket and polling need no capability.
 
@@ -134,8 +150,9 @@ Login, REST, the socket and polling need no capability.
 
 Every signed byte sequence is checked against the shared wire vectors in
 Wavvon-server (`crates/identity/wire-vectors.json`, format 1): the auth
-challenge, the Ed25519 dispatch signature, and the outgoing-webhook HKDF +
-HMAC. CI reads them from Wavvon-server at commit
+challenge, the Ed25519 dispatch signature, the outgoing-webhook HKDF +
+HMAC, the DH key derivation and record, and the voice key wrap and packet
+seal. CI reads them from Wavvon-server at commit
 `78ff4aab3ba905ef4480d02d47f24d63762cc697`.
 
 The REST client was generated from Wavvon-docs at the commit in

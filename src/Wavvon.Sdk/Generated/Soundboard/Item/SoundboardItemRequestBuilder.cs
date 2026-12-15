@@ -62,6 +62,26 @@ namespace Wavvon.Sdk.Generated.Soundboard.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
+        /// Edits in place, so the id and audio stay. `emoji` null or empty clears the icon, as an upload without one. Publishes the hub event `soundboard.clip_updated`. Advertised by the `content.edit` capability.
+        /// </summary>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchResponse"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchResponse?> PatchAsync(global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchResponse> PatchAsync(global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchResponse>(requestInfo, global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// Delete a soundboard clip (manage_soundboard)
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
@@ -77,6 +97,28 @@ namespace Wavvon.Sdk.Generated.Soundboard.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            return requestInfo;
+        }
+        /// <summary>
+        /// Edits in place, so the id and audio stay. `emoji` null or empty clears the icon, as an upload without one. Publishes the hub event `soundboard.clip_updated`. Advertised by the `content.edit` capability.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPatchRequestInformation(global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPatchRequestInformation(global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.PATCH, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>

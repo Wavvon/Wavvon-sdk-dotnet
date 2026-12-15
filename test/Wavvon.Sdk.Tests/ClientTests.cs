@@ -1,4 +1,6 @@
 using System.Net;
+using System.Text.Json.Nodes;
+using Wavvon.Sdk.Generated.Me.App.Profile;
 using Wavvon.Sdk.Generated.Models;
 using Xunit;
 
@@ -13,9 +15,10 @@ public sealed class ClientTests
         private string _valid = "";
         public int Flaky { get; set; }
         public List<string> Log { get; } = [];
+        public string? Profile { get; private set; }
         public void Revoke() => _valid = "revoked";
 
-        public FakeHandler Handler => new((request, _) =>
+        public FakeHandler Handler => new((request, body) =>
         {
             var path = request.RequestUri!.AbsolutePath;
             lock (Log)
@@ -47,6 +50,17 @@ public sealed class ClientTests
             if (path == "/me/app/commands")
             {
                 return Http.Text(HttpStatusCode.OK);
+            }
+            if (path == "/me/app/profile")
+            {
+                Profile = body;
+                return Http.Text(HttpStatusCode.OK);
+            }
+            if (path == "/me/app")
+            {
+                return Profile is null
+                    ? Http.Text(HttpStatusCode.NotFound, "no app")
+                    : Http.Json(new { pubkey = "me", name = "Echo", commands = Array.Empty<object>(), needs = new[] { new { permission = "messages.send", held = false } } });
             }
             if (path == "/me/events")
             {
@@ -135,6 +149,54 @@ public sealed class ClientTests
         using var with = hub.Client();
         await with.SetAppCommandsAsync([new AppCommandDef { Name = "echo", Description = "Echo" }], ct);
         Assert.Contains("PUT /me/app/commands", hub.Log);
+    }
+
+    [Fact]
+    public async Task DeclaresNeedsOnlyToAHubThatAdvertisesAppsNeeds()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        ProfilePutRequestBody Profile() => new()
+        {
+            Name = "Echo",
+            Needs = [new AppNeed { Permission = "messages.send" }, new AppNeed { Permission = "messages.manage", ChannelId = "c1" }],
+        };
+
+        var hub = new TokenHub("apps.register", "apps.needs");
+        using var client = hub.Client();
+        Assert.Null(await client.GetAppRegistrationAsync(ct));
+        await client.SetAppProfileAsync(Profile(), ct);
+        Assert.Equal(
+            """{"name":"Echo","needs":[{"permission":"messages.send"},{"channel_id":"c1","permission":"messages.manage"}]}""",
+            Canonical(hub.Profile!));
+        var registration = await client.GetAppRegistrationAsync(ct);
+        var need = Assert.Single(registration!.Needs!);
+        Assert.Equal("messages.send", need.Permission);
+        Assert.False(need.Held);
+
+        var old = new TokenHub("apps.register");
+        using var oldClient = old.Client();
+        var profile = Profile();
+        await oldClient.SetAppProfileAsync(profile, ct);
+        Assert.Equal("""{"name":"Echo"}""", Canonical(old.Profile!));
+        Assert.Equal(2, profile.Needs!.Count);
+
+        var cleared = new TokenHub("apps.register", "apps.needs");
+        using var clearClient = cleared.Client();
+        await clearClient.SetAppProfileAsync(new ProfilePutRequestBody { Name = "Echo", Needs = [] }, ct);
+        Assert.Equal("""{"name":"Echo","needs":[]}""", Canonical(cleared.Profile!));
+    }
+
+    /// <summary>The JSON with object keys sorted, so a comparison does not depend on field order.</summary>
+    private static string Canonical(string json)
+    {
+        static JsonNode? Sort(JsonNode? node) => node switch
+        {
+            JsonObject o => new JsonObject(
+                o.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => KeyValuePair.Create(p.Key, Sort(p.Value?.DeepClone())))),
+            JsonArray a => new JsonArray([.. a.Select(e => Sort(e?.DeepClone()))]),
+            _ => node?.DeepClone(),
+        };
+        return Sort(JsonNode.Parse(json))!.ToJsonString();
     }
 
     [Fact]

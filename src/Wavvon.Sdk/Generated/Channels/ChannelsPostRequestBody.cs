@@ -38,6 +38,8 @@ namespace Wavvon.Sdk.Generated.Channels
 #else
         public string ChannelType { get; set; }
 #endif
+        /// <summary>Shown on arrival. Absent or null on a channel inherits its category&apos;s; a category takes true when absent.</summary>
+        public bool? DefaultShown { get; set; }
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -102,6 +104,7 @@ namespace Wavvon.Sdk.Generated.Channels
                 { "banner_file_id", n => { BannerFileId = n.GetStringValue(); } },
                 { "banner_url", n => { BannerUrl = n.GetStringValue(); } },
                 { "channel_type", n => { ChannelType = n.GetStringValue(); } },
+                { "default_shown", n => { DefaultShown = n.GetBoolValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "is_category", n => { IsCategory = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -120,6 +123,7 @@ namespace Wavvon.Sdk.Generated.Channels
             writer.WriteStringValue("banner_file_id", BannerFileId);
             writer.WriteStringValue("banner_url", BannerUrl);
             writer.WriteStringValue("channel_type", ChannelType);
+            writer.WriteBoolValue("default_shown", DefaultShown);
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("is_category", IsCategory);
             writer.WriteStringValue("name", Name);

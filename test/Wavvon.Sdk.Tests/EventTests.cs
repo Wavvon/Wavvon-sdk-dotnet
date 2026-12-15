@@ -172,6 +172,24 @@ public sealed class EventConnectionTests
     }
 
     [Fact]
+    public async Task StopsForGoodWhenTheHubRefusesAFreshLogin()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        using var hub = new LoopbackHub();
+        await using var connection = new EventConnection(
+            hub.ConnectAsync, _ => throw new HubException(HttpStatusCode.Forbidden, "banned"), Fast.Retry, null);
+
+        await (await hub.Accepted.Reader.ReadAsync(ct)).CloseAsync();
+        await foreach (var _ in connection.ReadAllAsync(ct))
+        {
+            // Completes once the connection gives up.
+        }
+        Assert.Equal(ConnectionState.Closed, connection.State);
+        Assert.Equal(HttpStatusCode.Forbidden, connection.EndedBy?.Status);
+        Assert.False(hub.Accepted.Reader.TryRead(out _));
+    }
+
+    [Fact]
     public async Task DeliversBinaryFramesAsUnknown()
     {
         var ct = TestContext.Current.CancellationToken;

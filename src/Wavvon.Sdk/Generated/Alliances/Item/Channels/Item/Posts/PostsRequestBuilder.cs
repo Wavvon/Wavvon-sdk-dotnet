@@ -66,7 +66,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Subject to the owning channel&apos;s `forum_remote_write` policy — `none`, `replies_only` (rejects this) or `posts_and_replies`.
+        /// For a partner&apos;s channel, needs `forum.posts.create` for the visitor on that channel: granted to &quot;Alleati&quot; or to an alliance role the visitor&apos;s hub vouches for.
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.PostDetail"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +105,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts
             return requestInfo;
         }
         /// <summary>
-        /// Subject to the owning channel&apos;s `forum_remote_write` policy — `none`, `replies_only` (rejects this) or `posts_and_replies`.
+        /// For a partner&apos;s channel, needs `forum.posts.create` for the visitor on that channel: granted to &quot;Alleati&quot; or to an alliance role the visitor&apos;s hub vouches for.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

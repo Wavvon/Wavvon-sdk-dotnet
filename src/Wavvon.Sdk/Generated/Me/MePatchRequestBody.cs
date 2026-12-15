@@ -63,6 +63,14 @@ namespace Wavvon.Sdk.Generated.Me
 #else
         public string Cover { get; set; }
 #endif
+        /// <summary>The hub whose crest to wear here; empty for none. Refused (400) when that hub says the caller holds none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CrestHubUrl { get; set; }
+#nullable restore
+#else
+        public string CrestHubUrl { get; set; }
+#endif
         /// <summary>The display_name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -81,6 +89,14 @@ namespace Wavvon.Sdk.Generated.Me
 #endif
         /// <summary>List me to members of allied hubs (see `GET /alliances/{alliance_id}/people`). Per hub, off by default; only takes effect while the alliance&apos;s own `people_visible` switch is on. Hubs advertising `alliance.people`.</summary>
         public bool? FindableByAllies { get; set; }
+        /// <summary>Ids of badges (the `id` in `GET /users/{pubkey}/profile` badges) to hide from other members on this hub&apos;s card. Full replacement; `[]` unhides all. At most 200 non-empty ids, else 400. Behind the `badges.hide` capability.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? HiddenBadges { get; set; }
+#nullable restore
+#else
+        public List<string> HiddenBadges { get; set; }
+#endif
         /// <summary>The name_color property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -140,9 +156,11 @@ namespace Wavvon.Sdk.Generated.Me
                 { "bio", n => { Bio = n.GetStringValue(); } },
                 { "birthday", n => { Birthday = n.GetStringValue(); } },
                 { "cover", n => { Cover = n.GetStringValue(); } },
+                { "crest_hub_url", n => { CrestHubUrl = n.GetStringValue(); } },
                 { "display_name", n => { DisplayName = n.GetStringValue(); } },
                 { "favorite_hubs", n => { FavoriteHubs = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.FavoriteHub>(global::Wavvon.Sdk.Generated.Models.FavoriteHub.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "findable_by_allies", n => { FindableByAllies = n.GetBoolValue(); } },
+                { "hidden_badges", n => { HiddenBadges = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "name_color", n => { NameColor = n.GetStringValue(); } },
                 { "pronouns", n => { Pronouns = n.GetStringValue(); } },
                 { "show_hubs", n => { ShowHubs = n.GetBoolValue(); } },
@@ -163,9 +181,11 @@ namespace Wavvon.Sdk.Generated.Me
             writer.WriteStringValue("bio", Bio);
             writer.WriteStringValue("birthday", Birthday);
             writer.WriteStringValue("cover", Cover);
+            writer.WriteStringValue("crest_hub_url", CrestHubUrl);
             writer.WriteStringValue("display_name", DisplayName);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.FavoriteHub>("favorite_hubs", FavoriteHubs);
             writer.WriteBoolValue("findable_by_allies", FindableByAllies);
+            writer.WriteCollectionOfPrimitiveValues<string>("hidden_badges", HiddenBadges);
             writer.WriteStringValue("name_color", NameColor);
             writer.WriteStringValue("pronouns", Pronouns);
             writer.WriteBoolValue("show_hubs", ShowHubs);

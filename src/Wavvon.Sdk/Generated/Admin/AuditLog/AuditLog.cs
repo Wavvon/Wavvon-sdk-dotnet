@@ -40,6 +40,14 @@ namespace Wavvon.Sdk.Generated.Admin.AuditLog
 #else
         public string EventType { get; set; }
 #endif
+        /// <summary>Present on an entry by a visitor from an allied hub: the hub they acted from.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OriginHubPubkey { get; set; }
+#nullable restore
+#else
+        public string OriginHubPubkey { get; set; }
+#endif
         /// <summary>The payload property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -87,6 +95,7 @@ namespace Wavvon.Sdk.Generated.Admin.AuditLog
                 { "at", n => { At = n.GetLongValue(); } },
                 { "channel_id", n => { ChannelId = n.GetStringValue(); } },
                 { "event_type", n => { EventType = n.GetStringValue(); } },
+                { "origin_hub_pubkey", n => { OriginHubPubkey = n.GetStringValue(); } },
                 { "payload", n => { Payload = n.GetObjectValue<global::Wavvon.Sdk.Generated.Admin.AuditLog.AuditLog_payload>(global::Wavvon.Sdk.Generated.Admin.AuditLog.AuditLog_payload.CreateFromDiscriminatorValue); } },
                 { "seq", n => { Seq = n.GetLongValue(); } },
                 { "target_pubkey", n => { TargetPubkey = n.GetStringValue(); } },
@@ -103,6 +112,7 @@ namespace Wavvon.Sdk.Generated.Admin.AuditLog
             writer.WriteLongValue("at", At);
             writer.WriteStringValue("channel_id", ChannelId);
             writer.WriteStringValue("event_type", EventType);
+            writer.WriteStringValue("origin_hub_pubkey", OriginHubPubkey);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Admin.AuditLog.AuditLog_payload>("payload", Payload);
             writer.WriteLongValue("seq", Seq);
             writer.WriteStringValue("target_pubkey", TargetPubkey);

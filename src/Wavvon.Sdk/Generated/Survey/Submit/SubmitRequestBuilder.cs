@@ -33,7 +33,7 @@ namespace Wavvon.Sdk.Generated.Survey.Submit
         {
         }
         /// <summary>
-        /// Choice answers auto-apply configured roles. Free-text answers route theuser to pending approval. Returns the resulting approval state.
+        /// The survey runs after joining and decides nothing about admission:`approval_status` never changes and `next_state` is always`approved` (older hubs answered `pending` when free text was given).Chosen answers give their roles and show their channels; free text isstored for moderators and earns nothing.Answering again (capability `channels.browse`) replaces the previousanswers: their channels give way to the new ones (the member&apos;s ownchoices stay), and roles the previous answers granted and these do notare removed (never a role given by hand).
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="body">The request body</param>
@@ -53,7 +53,7 @@ namespace Wavvon.Sdk.Generated.Survey.Submit
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Choice answers auto-apply configured roles. Free-text answers route theuser to pending approval. Returns the resulting approval state.
+        /// The survey runs after joining and decides nothing about admission:`approval_status` never changes and `next_state` is always`approved` (older hubs answered `pending` when free text was given).Chosen answers give their roles and show their channels; free text isstored for moderators and earns nothing.Answering again (capability `channels.browse`) replaces the previousanswers: their channels give way to the new ones (the member&apos;s ownchoices stay), and roles the previous answers granted and these do notare removed (never a role given by hand).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

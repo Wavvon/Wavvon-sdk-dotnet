@@ -14,6 +14,14 @@ namespace Wavvon.Sdk.Generated.Federation.BadgeOffer
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The issuer&apos;s display name, at most 200 characters. Not signed, like `label`; shown beside the badge, never trusted.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? FromHubName { get; set; }
+#nullable restore
+#else
+        public string FromHubName { get; set; }
+#endif
         /// <summary>The from_hub_pubkey property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -87,6 +95,7 @@ namespace Wavvon.Sdk.Generated.Federation.BadgeOffer
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "from_hub_name", n => { FromHubName = n.GetStringValue(); } },
                 { "from_hub_pubkey", n => { FromHubPubkey = n.GetStringValue(); } },
                 { "from_hub_url", n => { FromHubUrl = n.GetStringValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
@@ -102,6 +111,7 @@ namespace Wavvon.Sdk.Generated.Federation.BadgeOffer
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("from_hub_name", FromHubName);
             writer.WriteStringValue("from_hub_pubkey", FromHubPubkey);
             writer.WriteStringValue("from_hub_url", FromHubUrl);
             writer.WriteStringValue("label", Label);

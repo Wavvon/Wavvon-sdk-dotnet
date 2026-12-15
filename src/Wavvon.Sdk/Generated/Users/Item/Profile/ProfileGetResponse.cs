@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Users.Item.Profile
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
@@ -22,13 +23,21 @@ namespace Wavvon.Sdk.Generated.Users.Item.Profile
 #else
         public string Avatar { get; set; }
 #endif
-        /// <summary>The badges property</summary>
+        /// <summary>The member&apos;s active catalogue badges on this hub (an award whose certificate is neither revoked nor expired, of a badge an admin has not hidden), oldest award first. Behind the `badges.earned` capability; an older hub listed hub-to-hub badges here, which never matched a member.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_badges>? Badges { get; set; }
 #nullable restore
 #else
         public List<global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_badges> Badges { get; set; }
+#endif
+        /// <summary>A crest worn on this hub, from another hub, with the look this hub cached. Absent when none, or when the hub&apos;s crest policy hides it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Wavvon.Sdk.Generated.Models.WornCrest? Crest { get; set; }
+#nullable restore
+#else
+        public global::Wavvon.Sdk.Generated.Models.WornCrest Crest { get; set; }
 #endif
         /// <summary>The display_name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -38,6 +47,16 @@ namespace Wavvon.Sdk.Generated.Users.Item.Profile
 #else
         public string DisplayName { get; set; }
 #endif
+        /// <summary>How the membership ended. Present only for a former member, and only to a caller who may kick or ban.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_exit? Exit { get; set; }
+#nullable restore
+#else
+        public global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_exit Exit { get; set; }
+#endif
+        /// <summary>Left, kicked or banned. Every field but the name is then empty. Behind the `members.former` capability.</summary>
+        public bool? FormerMember { get; set; }
         /// <summary>The joined_at property</summary>
         public long? JoinedAt { get; set; }
         /// <summary>The public_key property</summary>
@@ -83,7 +102,10 @@ namespace Wavvon.Sdk.Generated.Users.Item.Profile
             {
                 { "avatar", n => { Avatar = n.GetStringValue(); } },
                 { "badges", n => { Badges = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_badges>(global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_badges.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "crest", n => { Crest = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.WornCrest>(global::Wavvon.Sdk.Generated.Models.WornCrest.CreateFromDiscriminatorValue); } },
                 { "display_name", n => { DisplayName = n.GetStringValue(); } },
+                { "exit", n => { Exit = n.GetObjectValue<global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_exit>(global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_exit.CreateFromDiscriminatorValue); } },
+                { "former_member", n => { FormerMember = n.GetBoolValue(); } },
                 { "joined_at", n => { JoinedAt = n.GetLongValue(); } },
                 { "public_key", n => { PublicKey = n.GetStringValue(); } },
                 { "roles", n => { Roles = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_roles>(global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_roles.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -98,7 +120,10 @@ namespace Wavvon.Sdk.Generated.Users.Item.Profile
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("avatar", Avatar);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_badges>("badges", Badges);
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.WornCrest>("crest", Crest);
             writer.WriteStringValue("display_name", DisplayName);
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_exit>("exit", Exit);
+            writer.WriteBoolValue("former_member", FormerMember);
             writer.WriteLongValue("joined_at", JoinedAt);
             writer.WriteStringValue("public_key", PublicKey);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Users.Item.Profile.ProfileGetResponse_roles>("roles", Roles);

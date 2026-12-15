@@ -40,6 +40,8 @@ namespace Wavvon.Sdk.Generated.Roles
 #else
         public string Icon { get; set; }
 #endif
+        /// <summary>The mentionable property</summary>
+        public bool? Mentionable { get; set; }
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -64,6 +66,7 @@ namespace Wavvon.Sdk.Generated.Roles
         public RolesPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            Mentionable = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -87,6 +90,7 @@ namespace Wavvon.Sdk.Generated.Roles
                 { "color", n => { Color = n.GetStringValue(); } },
                 { "display_separately", n => { DisplaySeparately = n.GetBoolValue(); } },
                 { "icon", n => { Icon = n.GetStringValue(); } },
+                { "mentionable", n => { Mentionable = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "permissions", n => { Permissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "priority", n => { Priority = n.GetLongValue(); } },
@@ -103,6 +107,7 @@ namespace Wavvon.Sdk.Generated.Roles
             writer.WriteStringValue("color", Color);
             writer.WriteBoolValue("display_separately", DisplaySeparately);
             writer.WriteStringValue("icon", Icon);
+            writer.WriteBoolValue("mentionable", Mentionable);
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfPrimitiveValues<string>("permissions", Permissions);
             writer.WriteLongValue("priority", Priority);

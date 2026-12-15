@@ -34,7 +34,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Certs
         {
         }
         /// <summary>
-        /// Returns non-revoked, non-expired certs this hub issued for the user plus cross-hub certs deposited into the user&apos;s portfolio. Used by receiving hubs to pull certs directly from the issuer.
+        /// Returns non-revoked, non-expired certs this hub issued for the user. A receiving hub confirms a presented cert by pulling it from here.
         /// </summary>
         /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.Certification&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,7 +53,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Certs
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Returns non-revoked, non-expired certs this hub issued for the user plus cross-hub certs deposited into the user&apos;s portfolio. Used by receiving hubs to pull certs directly from the issuer.
+        /// Returns non-revoked, non-expired certs this hub issued for the user. A receiving hub confirms a presented cert by pulling it from here.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -66,7 +66,7 @@ namespace Wavvon.Sdk.Generated.Conversations
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Create a DM conversation
+        /// Direct messages are 1:1 only: `members` holds exactly one other key, and any other count is refused with 400 (decisions.md, &quot;Direct messages are 1:1 only&quot;).
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.Conversation"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +105,7 @@ namespace Wavvon.Sdk.Generated.Conversations
             return requestInfo;
         }
         /// <summary>
-        /// Create a DM conversation
+        /// Direct messages are 1:1 only: `members` holds exactly one other key, and any other count is refused with 400 (decisions.md, &quot;Direct messages are 1:1 only&quot;).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

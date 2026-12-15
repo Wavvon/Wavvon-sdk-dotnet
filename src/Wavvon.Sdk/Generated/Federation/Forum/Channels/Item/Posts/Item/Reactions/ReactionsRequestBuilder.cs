@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Federation.Forum.Channels.Item.Posts.Item.Reactions.Item;
 namespace Wavvon.Sdk.Generated.Federation.Forum.Channels.Item.Posts.Item.Reactions
 {
     /// <summary>
@@ -16,6 +17,18 @@ namespace Wavvon.Sdk.Generated.Federation.Forum.Channels.Item.Posts.Item.Reactio
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ReactionsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>Gets an item from the Wavvon.Sdk.Generated.federation.forum.channels.item.posts.item.reactions.item collection</summary>
+        /// <param name="position">Unique identifier of the item</param>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Federation.Forum.Channels.Item.Posts.Item.Reactions.Item.WithEmojiItemRequestBuilder"/></returns>
+        public global::Wavvon.Sdk.Generated.Federation.Forum.Channels.Item.Posts.Item.Reactions.Item.WithEmojiItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                urlTplParams.Add("emoji", position);
+                return new global::Wavvon.Sdk.Generated.Federation.Forum.Channels.Item.Posts.Item.Reactions.Item.WithEmojiItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Federation.Forum.Channels.Item.Posts.Item.Reactions.ReactionsRequestBuilder"/> and sets the default values.
         /// </summary>
