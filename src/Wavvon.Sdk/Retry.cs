@@ -65,10 +65,25 @@ public static class RetryPolicy
         CancellationToken cancellationToken = default) =>
         SendAsync(attempt, options ?? RetryOptions.Default, Random.Shared.NextDouble, cancellationToken);
 
+    /// <summary>
+    /// Whether a failed attempt of <paramref name="method"/> may be sent again after a 5xx, a timeout or
+    /// a network error. POST and PATCH may already have been applied when the answer is lost, so they
+    /// are repeated only after a 429, which the hub sends before doing anything.
+    /// </summary>
+    internal static bool RepeatsAfterLoss(HttpMethod method) => method != HttpMethod.Post && method != HttpMethod.Patch;
+
+    internal static Task<HttpResponseMessage> SendAsync(
+        Func<CancellationToken, Task<HttpResponseMessage>> attempt,
+        RetryOptions options,
+        Func<double> random,
+        CancellationToken cancellationToken) =>
+        SendAsync(attempt, options, random, repeatAfterLoss: true, cancellationToken);
+
     internal static async Task<HttpResponseMessage> SendAsync(
         Func<CancellationToken, Task<HttpResponseMessage>> attempt,
         RetryOptions options,
         Func<double> random,
+        bool repeatAfterLoss,
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(attempt);
@@ -103,6 +118,15 @@ public static class RetryPolicy
                 {
                     error = e;
                 }
+            }
+            if (!repeatAfterLoss && status != HttpStatusCode.TooManyRequests)
+            {
+                throw new HubUnavailableException(
+                    status is { } lost
+                        ? $"hub answered {(int)lost}; the request is not repeated because it may already have been applied"
+                        : "no answer from the hub; the request is not repeated because it may already have been applied",
+                    status,
+                    error);
             }
             if (n >= options.MaxAttempts)
             {

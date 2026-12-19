@@ -448,7 +448,12 @@ public sealed class WavvonClient : IDisposable
         var content = request.Content is null ? null : await request.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
 
         Task<HttpResponseMessage> SendAsync(string token) =>
-            RetryPolicy.SendAsync(ct => _transport.SendAsync(Copy(request, content, token), ct), _options.Retry, cancellationToken);
+            RetryPolicy.SendAsync(
+                ct => _transport.SendAsync(Copy(request, content, token), ct),
+                _options.Retry,
+                Random.Shared.NextDouble,
+                RetryPolicy.RepeatsAfterLoss(request.Method),
+                cancellationToken);
 
         var session = await LoginAsync(cancellationToken).ConfigureAwait(false);
         var response = await SendAsync(session.Token).ConfigureAwait(false);
