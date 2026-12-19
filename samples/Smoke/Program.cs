@@ -280,7 +280,7 @@ internal static class LocalHub
                 ["WAVVON_VOICE_UDP_PORT"] = (httpPort + 1).ToString(System.Globalization.CultureInfo.InvariantCulture),
                 ["WAVVON_PUBLIC_URL"] = hubUrl.AbsoluteUri.TrimEnd('/'),
                 ["WAVVON_OWNER_PUBKEY"] = ownerIdentity.PublicKey,
-                ["WAVVON_WEB_CLIENT_DIR"] = "",
+                ["WAVVON_WEB_CLIENT"] = "",
             },
         };
         var log = new ConcurrentQueue<string>();
