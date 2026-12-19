@@ -12,6 +12,7 @@ using Wavvon.Sdk.Generated.Badges.Defs;
 using Wavvon.Sdk.Generated.Badges.Item;
 using Wavvon.Sdk.Generated.Badges.Pending;
 using Wavvon.Sdk.Generated.Badges.Programs;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Badges
 {
     /// <summary>
@@ -66,20 +67,20 @@ namespace Wavvon.Sdk.Generated.Badges
         /// <summary>
         /// List badges this hub holds (admin)
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Badges.Badges&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.HeldBadge&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Badges.Badges>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.HeldBadge>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Badges.Badges>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.HeldBadge>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Badges.Badges>(requestInfo, global::Wavvon.Sdk.Generated.Badges.Badges.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.HeldBadge>(requestInfo, global::Wavvon.Sdk.Generated.Models.HeldBadge.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>

@@ -70,6 +70,8 @@ namespace Wavvon.Sdk.Generated.Models
 #endif
         /// <summary>The priority property</summary>
         public long? Priority { get; set; }
+        /// <summary>What this role adds to its holders&apos; talk power. A voice channelwith a `min_talk_power` lets a member transmit when the highestvalue across their roles reaches it. Capability`roles.talkpower`; an older hub omits it.</summary>
+        public long? TalkPower { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Models.Role"/> and sets the default values.
         /// </summary>
@@ -105,6 +107,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "permissions", n => { Permissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "priority", n => { Priority = n.GetLongValue(); } },
+                { "talk_power", n => { TalkPower = n.GetLongValue(); } },
             };
         }
         /// <summary>
@@ -124,6 +127,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfPrimitiveValues<string>("permissions", Permissions);
             writer.WriteLongValue("priority", Priority);
+            writer.WriteLongValue("talk_power", TalkPower);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -66,7 +66,10 @@ public static class WavvonAuth
     /// </summary>
     /// <param name="http">Sends the two requests; no bearer is added.</param>
     /// <param name="hubUrl">The hub's base URL.</param>
-    /// <param name="identity">Signs the challenge.</param>
+    /// <param name="identity">
+    /// Signs the challenge. A <see cref="ProgramIdentity"/> also presents its device cert and control
+    /// chain, so the hub seats its identity id.
+    /// </param>
     /// <param name="inviteCode">Needed once, on an <c>invite_only</c> hub, to be admitted. Ignored for members.</param>
     /// <param name="certifications">
     /// Certificates to present, from issuers the hub trusts, for its fast lane past the lobby and approval.
@@ -121,10 +124,12 @@ public static class WavvonAuth
                     }
                 }
                 var bytes = ChallengeSigningBytes(Hex.Decode(challenge.Challenge, "the challenge"), challenge.Scheme, serverPubkey);
+                // The hub seats the identity id only with the cert and the chain.
+                var proof = identity is ProgramIdentity program ? program.LoginProof() : default;
                 return await PostAsync(
                     "auth/verify",
                     new VerifyRequest(identity.PublicKey, challenge.Challenge, Hex.Encode(identity.Sign(bytes)), inviteCode,
-                        certifications is { Count: > 0 } ? certifications : null),
+                        certifications is { Count: > 0 } ? certifications : null, proof.Cert, proof.Chain),
                     ct).ConfigureAwait(false);
             },
             retry,
@@ -139,7 +144,9 @@ public static class WavvonAuth
         return new Session(
             granted.Token,
             granted.Scope ?? "member",
-            string.IsNullOrEmpty(granted.CanonicalPubkey) ? identity.PublicKey : granted.CanonicalPubkey);
+            string.IsNullOrEmpty(granted.CanonicalPubkey)
+                ? identity is ProgramIdentity p ? p.IdentityId : identity.PublicKey
+                : granted.CanonicalPubkey);
     }
 
     private sealed record ChallengeAnswer(string Challenge, string? Scheme);
@@ -147,7 +154,7 @@ public static class WavvonAuth
     private sealed record ServerInfo(string? PublicKey);
 
     private sealed record VerifyRequest(string PublicKey, string Challenge, string Signature, string? InviteCode,
-        IReadOnlyList<JsonElement>? Certifications);
+        IReadOnlyList<JsonElement>? Certifications, SubkeyCert? SubkeyCert, IReadOnlyList<ControlRecord>? ControlChain);
 
     private sealed record VerifyAnswer(string Token, string? Scope, string? CanonicalPubkey);
 }

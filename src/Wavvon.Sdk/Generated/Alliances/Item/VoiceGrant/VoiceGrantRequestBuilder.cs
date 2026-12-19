@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant
 {
     /// <summary>
@@ -35,22 +36,22 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant
         /// <summary>
         /// Called by one of **this** hub&apos;s members, for a voice channel owned byanother member of the alliance. Returns a short-lived (5 minute) grant topresent at the owning hub&apos;s `POST /auth/verify`, plus where to present it.This hub gates on the only local permission that means anything about aremote channel — the caller is a member here, approved and not muted — andresolves the owning hub by asking each alliance member which sharedchannels it owns. Every channel fact is re-checked by the owning hubagainst its own shared set on redemption. The grant states the allianceroles the member holds here (`alliance_role_ids`, omitted when empty);the owning hub admits the visitor only if the channel grants `voice.join`to &quot;Alleati&quot; or to one of them.
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant.VoiceGrantPostResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.MintedVoiceGrant"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant.VoiceGrantPostResponse?> PostAsync(global::Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant.VoiceGrantPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.MintedVoiceGrant?> PostAsync(global::Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant.VoiceGrantPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant.VoiceGrantPostResponse> PostAsync(global::Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant.VoiceGrantPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.MintedVoiceGrant> PostAsync(global::Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant.VoiceGrantPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant.VoiceGrantPostResponse>(requestInfo, global::Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant.VoiceGrantPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.MintedVoiceGrant>(requestInfo, global::Wavvon.Sdk.Generated.Models.MintedVoiceGrant.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Called by one of **this** hub&apos;s members, for a voice channel owned byanother member of the alliance. Returns a short-lived (5 minute) grant topresent at the owning hub&apos;s `POST /auth/verify`, plus where to present it.This hub gates on the only local permission that means anything about aremote channel — the caller is a member here, approved and not muted — andresolves the owning hub by asking each alliance member which sharedchannels it owns. Every channel fact is re-checked by the owning hubagainst its own shared set on redemption. The grant states the allianceroles the member holds here (`alliance_role_ids`, omitted when empty);the owning hub admits the visitor only if the channel grants `voice.join`to &quot;Alleati&quot; or to one of them.

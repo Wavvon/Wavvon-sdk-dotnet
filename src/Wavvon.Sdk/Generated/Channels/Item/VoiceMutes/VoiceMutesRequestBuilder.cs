@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using Wavvon.Sdk.Generated.Channels.Item.VoiceMutes.Item;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Channels.Item.VoiceMutes
 {
     /// <summary>
@@ -48,40 +49,41 @@ namespace Wavvon.Sdk.Generated.Channels.Item.VoiceMutes
         /// <summary>
         /// List per-channel voice mutes (mute_members)
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Channels.Item.VoiceMutes.VoiceMutes&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.ChannelVoiceMute&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Channels.Item.VoiceMutes.VoiceMutes>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.ChannelVoiceMute>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Channels.Item.VoiceMutes.VoiceMutes>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.ChannelVoiceMute>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Channels.Item.VoiceMutes.VoiceMutes>(requestInfo, global::Wavvon.Sdk.Generated.Channels.Item.VoiceMutes.VoiceMutes.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.ChannelVoiceMute>(requestInfo, global::Wavvon.Sdk.Generated.Models.ChannelVoiceMute.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>
         /// Voice-mute a user in a channel (mute_members)
         /// </summary>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.ChannelVoiceMute"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task PostAsync(global::Wavvon.Sdk.Generated.Channels.Item.VoiceMutes.VoiceMutesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.ChannelVoiceMute?> PostAsync(global::Wavvon.Sdk.Generated.Channels.Item.VoiceMutes.VoiceMutesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task PostAsync(global::Wavvon.Sdk.Generated.Channels.Item.VoiceMutes.VoiceMutesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.ChannelVoiceMute> PostAsync(global::Wavvon.Sdk.Generated.Channels.Item.VoiceMutes.VoiceMutesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.ChannelVoiceMute>(requestInfo, global::Wavvon.Sdk.Generated.Models.ChannelVoiceMute.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// List per-channel voice mutes (mute_members)
@@ -120,6 +122,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item.VoiceMutes
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }

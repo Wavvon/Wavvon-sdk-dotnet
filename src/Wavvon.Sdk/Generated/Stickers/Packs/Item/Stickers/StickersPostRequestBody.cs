@@ -22,7 +22,7 @@ namespace Wavvon.Sdk.Generated.Stickers.Packs.Item.Stickers
 #else
         public byte[] File { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Cut to 32 characters by the hub.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }

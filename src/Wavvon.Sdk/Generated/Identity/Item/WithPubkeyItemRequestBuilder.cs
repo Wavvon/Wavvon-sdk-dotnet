@@ -7,10 +7,14 @@ using System.IO;
 using System.Threading.Tasks;
 using System;
 using Wavvon.Sdk.Generated.Identity.Item.Certs;
+using Wavvon.Sdk.Generated.Identity.Item.Control;
+using Wavvon.Sdk.Generated.Identity.Item.ControllerCandidates;
 using Wavvon.Sdk.Generated.Identity.Item.Designation;
+using Wavvon.Sdk.Generated.Identity.Item.DeviceKeys;
 using Wavvon.Sdk.Generated.Identity.Item.Devices;
-using Wavvon.Sdk.Generated.Identity.Item.DhKey;
 using Wavvon.Sdk.Generated.Identity.Item.Prefs;
+using Wavvon.Sdk.Generated.Identity.Item.Recovery;
+using Wavvon.Sdk.Generated.Identity.Item.RecoveryPolicy;
 using Wavvon.Sdk.Generated.Identity.Item.Revocations;
 namespace Wavvon.Sdk.Generated.Identity.Item
 {
@@ -25,25 +29,45 @@ namespace Wavvon.Sdk.Generated.Identity.Item
         {
             get => new global::Wavvon.Sdk.Generated.Identity.Item.Certs.CertsRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The control property</summary>
+        public global::Wavvon.Sdk.Generated.Identity.Item.Control.ControlRequestBuilder Control
+        {
+            get => new global::Wavvon.Sdk.Generated.Identity.Item.Control.ControlRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The controllerCandidates property</summary>
+        public global::Wavvon.Sdk.Generated.Identity.Item.ControllerCandidates.ControllerCandidatesRequestBuilder ControllerCandidates
+        {
+            get => new global::Wavvon.Sdk.Generated.Identity.Item.ControllerCandidates.ControllerCandidatesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The designation property</summary>
         public global::Wavvon.Sdk.Generated.Identity.Item.Designation.DesignationRequestBuilder Designation
         {
             get => new global::Wavvon.Sdk.Generated.Identity.Item.Designation.DesignationRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The deviceKeys property</summary>
+        public global::Wavvon.Sdk.Generated.Identity.Item.DeviceKeys.DeviceKeysRequestBuilder DeviceKeys
+        {
+            get => new global::Wavvon.Sdk.Generated.Identity.Item.DeviceKeys.DeviceKeysRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The devices property</summary>
         public global::Wavvon.Sdk.Generated.Identity.Item.Devices.DevicesRequestBuilder Devices
         {
             get => new global::Wavvon.Sdk.Generated.Identity.Item.Devices.DevicesRequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>The dhKey property</summary>
-        public global::Wavvon.Sdk.Generated.Identity.Item.DhKey.DhKeyRequestBuilder DhKey
-        {
-            get => new global::Wavvon.Sdk.Generated.Identity.Item.DhKey.DhKeyRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>The prefs property</summary>
         public global::Wavvon.Sdk.Generated.Identity.Item.Prefs.PrefsRequestBuilder Prefs
         {
             get => new global::Wavvon.Sdk.Generated.Identity.Item.Prefs.PrefsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The recovery property</summary>
+        public global::Wavvon.Sdk.Generated.Identity.Item.Recovery.RecoveryRequestBuilder Recovery
+        {
+            get => new global::Wavvon.Sdk.Generated.Identity.Item.Recovery.RecoveryRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The recoveryPolicy property</summary>
+        public global::Wavvon.Sdk.Generated.Identity.Item.RecoveryPolicy.RecoveryPolicyRequestBuilder RecoveryPolicy
+        {
+            get => new global::Wavvon.Sdk.Generated.Identity.Item.RecoveryPolicy.RecoveryPolicyRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The revocations property</summary>
         public global::Wavvon.Sdk.Generated.Identity.Item.Revocations.RevocationsRequestBuilder Revocations

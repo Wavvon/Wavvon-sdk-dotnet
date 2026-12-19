@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using System;
 using Wavvon.Sdk.Generated.Identity.Pairing.Claim;
 using Wavvon.Sdk.Generated.Identity.Pairing.Complete;
+using Wavvon.Sdk.Generated.Identity.Pairing.History;
 using Wavvon.Sdk.Generated.Identity.Pairing.Offer;
 using Wavvon.Sdk.Generated.Identity.Pairing.Status;
 namespace Wavvon.Sdk.Generated.Identity.Pairing
@@ -27,6 +28,11 @@ namespace Wavvon.Sdk.Generated.Identity.Pairing
         public global::Wavvon.Sdk.Generated.Identity.Pairing.Complete.CompleteRequestBuilder Complete
         {
             get => new global::Wavvon.Sdk.Generated.Identity.Pairing.Complete.CompleteRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The history property</summary>
+        public global::Wavvon.Sdk.Generated.Identity.Pairing.History.HistoryRequestBuilder History
+        {
+            get => new global::Wavvon.Sdk.Generated.Identity.Pairing.History.HistoryRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The offer property</summary>
         public global::Wavvon.Sdk.Generated.Identity.Pairing.Offer.OfferRequestBuilder Offer

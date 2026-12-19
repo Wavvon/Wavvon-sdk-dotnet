@@ -60,6 +60,8 @@ namespace Wavvon.Sdk.Generated.Roles
 #endif
         /// <summary>The priority property</summary>
         public long? Priority { get; set; }
+        /// <summary>Refused with 400 outside 0 to 1,000,000. Capability `roles.talkpower`.</summary>
+        public long? TalkPower { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Roles.RolesPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -67,6 +69,7 @@ namespace Wavvon.Sdk.Generated.Roles
         {
             AdditionalData = new Dictionary<string, object>();
             Mentionable = false;
+            TalkPower = 0L;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -94,6 +97,7 @@ namespace Wavvon.Sdk.Generated.Roles
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "permissions", n => { Permissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "priority", n => { Priority = n.GetLongValue(); } },
+                { "talk_power", n => { TalkPower = n.GetLongValue(); } },
             };
         }
         /// <summary>
@@ -111,6 +115,7 @@ namespace Wavvon.Sdk.Generated.Roles
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfPrimitiveValues<string>("permissions", Permissions);
             writer.WriteLongValue("priority", Priority);
+            writer.WriteLongValue("talk_power", TalkPower);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

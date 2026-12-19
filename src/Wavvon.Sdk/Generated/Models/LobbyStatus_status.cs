@@ -3,18 +3,13 @@ using System.Runtime.Serialization;
 using System;
 namespace Wavvon.Sdk.Generated.Models
 {
+    /// <summary>`lobby` while the session is confined to the lobby and the level is unmet; `member` otherwise. It follows the session&apos;s scope: asking with the level met (or the floor lowered) releases a confined session, so a client never sees `member` while member routes still answer 403 `lobby_scope_confined`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum LobbyStatus_status
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "lobby")]
         #pragma warning disable CS1591
         Lobby,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "promoted")]
-        #pragma warning disable CS1591
-        Promoted,
         #pragma warning restore CS1591
         [EnumMember(Value = "member")]
         #pragma warning disable CS1591

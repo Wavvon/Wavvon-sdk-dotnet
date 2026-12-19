@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Soundboard.Settings
 {
     /// <summary>
@@ -35,40 +36,40 @@ namespace Wavvon.Sdk.Generated.Soundboard.Settings
         /// <summary>
         /// Any authenticated member may read. A client that trims a clip to fit reads the maximum here. Advertised by the `soundboard.cliplimit` capability.
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsGetResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.SoundboardSettings"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsGetResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.SoundboardSettings?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsGetResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.SoundboardSettings> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsGetResponse>(requestInfo, global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.SoundboardSettings>(requestInfo, global::Wavvon.Sdk.Generated.Models.SoundboardSettings.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Lowering it leaves clips already in the library alone; it applies to later uploads.
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsPatchResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.SoundboardSettings"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsPatchResponse?> PatchAsync(global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.SoundboardSettings?> PatchAsync(global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsPatchResponse> PatchAsync(global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.SoundboardSettings> PatchAsync(global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsPatchResponse>(requestInfo, global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsPatchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.SoundboardSettings>(requestInfo, global::Wavvon.Sdk.Generated.Models.SoundboardSettings.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Any authenticated member may read. A client that trims a clip to fit reads the maximum here. Advertised by the `soundboard.cliplimit` capability.

@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Admin.OutgoingWebhooks.Item.Subscriptions
 {
     /// <summary>
@@ -35,24 +36,24 @@ namespace Wavvon.Sdk.Generated.Admin.OutgoingWebhooks.Item.Subscriptions
         /// <summary>
         /// List an outgoing webhook&apos;s event subscriptions (admin)
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Admin.OutgoingWebhooks.Item.Subscriptions.Subscriptions&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.WebhookSubscriptionDto&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Admin.OutgoingWebhooks.Item.Subscriptions.Subscriptions>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.WebhookSubscriptionDto>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Admin.OutgoingWebhooks.Item.Subscriptions.Subscriptions>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.WebhookSubscriptionDto>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Admin.OutgoingWebhooks.Item.Subscriptions.Subscriptions>(requestInfo, global::Wavvon.Sdk.Generated.Admin.OutgoingWebhooks.Item.Subscriptions.Subscriptions.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.WebhookSubscriptionDto>(requestInfo, global::Wavvon.Sdk.Generated.Models.WebhookSubscriptionDto.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// `message.*` events (other than `message.mention_bot`) require an explicit `channels` list.
+        /// `message.*` events (other than `message.mention`) require an explicit `channels` list. An event type the hub does not publish is a 400.
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Admin.OutgoingWebhooks.Item.Subscriptions.SubscriptionsPutResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -91,7 +92,7 @@ namespace Wavvon.Sdk.Generated.Admin.OutgoingWebhooks.Item.Subscriptions
             return requestInfo;
         }
         /// <summary>
-        /// `message.*` events (other than `message.mention_bot`) require an explicit `channels` list.
+        /// `message.*` events (other than `message.mention`) require an explicit `channels` list. An event type the hub does not publish is a 400.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

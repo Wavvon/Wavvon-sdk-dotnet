@@ -34,7 +34,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithPost_ItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/alliances/{alliance_id}/channels/{channel_id}/posts/{post_id}", pathParameters)
+        public WithPost_ItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/alliances/{alliance_id}/channels/{channel_id}/posts/{post_id}{?after*,limit*}", pathParameters)
         {
         }
         /// <summary>
@@ -42,7 +42,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithPost_ItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/alliances/{alliance_id}/channels/{channel_id}/posts/{post_id}", rawUrl)
+        public WithPost_ItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/alliances/{alliance_id}/channels/{channel_id}/posts/{post_id}{?after*,limit*}", rawUrl)
         {
         }
         /// <summary>
@@ -70,11 +70,11 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Models.PostDetail?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.PostDetail?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts.Item.WithPost_ItemRequestBuilder.WithPost_ItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Models.PostDetail> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.PostDetail> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts.Item.WithPost_ItemRequestBuilder.WithPost_ItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -105,11 +105,11 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts.Item.WithPost_ItemRequestBuilder.WithPost_ItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts.Item.WithPost_ItemRequestBuilder.WithPost_ItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -125,6 +125,27 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts.Item
         public global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts.Item.WithPost_ItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts.Item.WithPost_ItemRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// One post with its replies, from an alliance-shared forum channel
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithPost_ItemRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Reply ID cursor — return replies created after it</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("after")]
+            public string? After { get; set; }
+#nullable restore
+#else
+            [QueryParameter("after")]
+            public string After { get; set; }
+#endif
+            #pragma warning disable CS1591
+            [QueryParameter("limit")]
+            public long? Limit { get; set; }
+            #pragma warning restore CS1591
         }
     }
 }

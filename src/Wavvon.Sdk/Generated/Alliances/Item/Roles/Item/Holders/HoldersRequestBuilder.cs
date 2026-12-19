@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using Wavvon.Sdk.Generated.Alliances.Item.Roles.Item.Holders.Item;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Alliances.Item.Roles.Item.Holders
 {
     /// <summary>
@@ -48,20 +49,20 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Roles.Item.Holders
         /// <summary>
         /// Needs `members.read` or the alliance&apos;s grant list. Never answered to a partner hub.
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Alliances.Item.Roles.Item.Holders.Holders&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.AllianceRoleHolder&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Alliances.Item.Roles.Item.Holders.Holders>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.AllianceRoleHolder>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Alliances.Item.Roles.Item.Holders.Holders>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.AllianceRoleHolder>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Alliances.Item.Roles.Item.Holders.Holders>(requestInfo, global::Wavvon.Sdk.Generated.Alliances.Item.Roles.Item.Holders.Holders.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.AllianceRoleHolder>(requestInfo, global::Wavvon.Sdk.Generated.Models.AllianceRoleHolder.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>

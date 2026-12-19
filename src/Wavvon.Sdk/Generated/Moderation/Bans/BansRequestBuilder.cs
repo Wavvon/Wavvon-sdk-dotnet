@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 using Wavvon.Sdk.Generated.Moderation.Bans.Item;
 namespace Wavvon.Sdk.Generated.Moderation.Bans
 {
@@ -48,40 +49,41 @@ namespace Wavvon.Sdk.Generated.Moderation.Bans
         /// <summary>
         /// Newest first, paged only on hubs advertising `list.cursor.lists`.Expired bans are still listed: the row is the record of what was decided, and `expires_at` in the past is how a client tells a lapsed ban from a live one. Admission stops being refused the moment it passes, with no sweep in between.
         /// </summary>
-        /// <returns>A <see cref="Stream"/></returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.Ban&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<Stream?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Moderation.Bans.BansRequestBuilder.BansRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.Ban>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Moderation.Bans.BansRequestBuilder.BansRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<Stream> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Moderation.Bans.BansRequestBuilder.BansRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.Ban>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Moderation.Bans.BansRequestBuilder.BansRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.Ban>(requestInfo, global::Wavvon.Sdk.Generated.Models.Ban.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return collectionResult?.AsList();
         }
         /// <summary>
         /// Which permission this needs is decided by the request, not the route. `duration_seconds` present needs `moderation.ban.temporary`; absent needs `moderation.ban.permanent`. They are split by irreversibility — an hour is a cooling-off period, forever ends a membership — so a moderator trusted with the first is not thereby trusted with the second.Both still require out-ranking the target.
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Moderation.Bans.BansPostResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.Ban"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Moderation.Bans.BansPostResponse?> PostAsync(global::Wavvon.Sdk.Generated.Moderation.Bans.BansPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.Ban?> PostAsync(global::Wavvon.Sdk.Generated.Moderation.Bans.BansPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Moderation.Bans.BansPostResponse> PostAsync(global::Wavvon.Sdk.Generated.Moderation.Bans.BansPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.Ban> PostAsync(global::Wavvon.Sdk.Generated.Moderation.Bans.BansPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Moderation.Bans.BansPostResponse>(requestInfo, global::Wavvon.Sdk.Generated.Moderation.Bans.BansPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.Ban>(requestInfo, global::Wavvon.Sdk.Generated.Models.Ban.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Newest first, paged only on hubs advertising `list.cursor.lists`.Expired bans are still listed: the row is the record of what was decided, and `expires_at` in the past is how a client tells a lapsed ban from a live one. Admission stops being refused the moment it passes, with no sweep in between.
@@ -99,6 +101,7 @@ namespace Wavvon.Sdk.Generated.Moderation.Bans
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>

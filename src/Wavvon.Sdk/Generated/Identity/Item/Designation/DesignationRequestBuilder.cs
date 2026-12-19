@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Identity.Item.Designation
 {
     /// <summary>
@@ -33,25 +34,25 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Designation
         {
         }
         /// <summary>
-        /// Get the home-hub list a master key has published here
+        /// Get the home-hub list an identity has published here
         /// </summary>
-        /// <returns>A <see cref="Stream"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.HomeHubList"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<Stream?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.HomeHubList?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<Stream> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.HomeHubList> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.HomeHubList>(requestInfo, global::Wavvon.Sdk.Generated.Models.HomeHubList.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Unauthenticated on purpose: a client publishes the same designation to every hub in the list it just signed, and holds a session with at most one of them. The signature is what makes it safe — you can only write your own designation, one row per master, and only forward (`sequence` must exceed the stored one).**403** when this hub has never met the identity behind `master`: no member carries it, and no device cert for it names a subkey that is a member here. Such a row could never be read — the lookup starts from a member — so it was only ever a way for a stranger to leave rows behind.
+        /// Unauthenticated on purpose: a client publishes the same designation to every hub in the list it just signed, and holds a session with at most one of them. The signature is what makes it safe — you can only write your own designation, one row per identity, and only forward (`sequence` must exceed the stored one). It is verified against the control chain this hub holds (**409** when it holds none). A hub never lists itself: every entry is the user&apos;s own choice.**403** when this hub has never met the identity: no member carries it. Such a row could never be read — the lookup starts from a member — so it was only ever a way for a stranger to leave rows behind.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="body">The request body</param>
@@ -71,7 +72,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Designation
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the home-hub list a master key has published here
+        /// Get the home-hub list an identity has published here
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -86,10 +87,11 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Designation
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>
-        /// Unauthenticated on purpose: a client publishes the same designation to every hub in the list it just signed, and holds a session with at most one of them. The signature is what makes it safe — you can only write your own designation, one row per master, and only forward (`sequence` must exceed the stored one).**403** when this hub has never met the identity behind `master`: no member carries it, and no device cert for it names a subkey that is a member here. Such a row could never be read — the lookup starts from a member — so it was only ever a way for a stranger to leave rows behind.
+        /// Unauthenticated on purpose: a client publishes the same designation to every hub in the list it just signed, and holds a session with at most one of them. The signature is what makes it safe — you can only write your own designation, one row per identity, and only forward (`sequence` must exceed the stored one). It is verified against the control chain this hub holds (**409** when it holds none). A hub never lists itself: every entry is the user&apos;s own choice.**403** when this hub has never met the identity: no member carries it. Such a row could never be read — the lookup starts from a member — so it was only ever a way for a stranger to leave rows behind.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -33,7 +33,7 @@ namespace Wavvon.Sdk.Generated.Hub
         public int? AttachmentsWarnPercent { get; set; }
         /// <summary>The birthdays_enabled property</summary>
         public bool? BirthdaysEnabled { get; set; }
-        /// <summary>The default_invite_role_id property</summary>
+        /// <summary>An empty string clears the setting; null leaves it as it is.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DefaultInviteRoleId { get; set; }
@@ -57,7 +57,7 @@ namespace Wavvon.Sdk.Generated.Hub
 #else
         public string Icon { get; set; }
 #endif
-        /// <summary>Two colours for the invite landing; an empty array clears them.</summary>
+        /// <summary>Two colours for the invite landing; an empty array clears them, absent or null keeps them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? LandingColors { get; set; }
@@ -103,7 +103,7 @@ namespace Wavvon.Sdk.Generated.Hub
 #endif
         /// <summary>The require_approval property</summary>
         public bool? RequireApproval { get; set; }
-        /// <summary>The spoken_languages property</summary>
+        /// <summary>An empty array clears them; absent or null keeps them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? SpokenLanguages { get; set; }

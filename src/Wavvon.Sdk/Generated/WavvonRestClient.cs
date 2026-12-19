@@ -30,6 +30,7 @@ using Wavvon.Sdk.Generated.Health;
 using Wavvon.Sdk.Generated.Hub;
 using Wavvon.Sdk.Generated.Identity;
 using Wavvon.Sdk.Generated.Info;
+using Wavvon.Sdk.Generated.InviteClients;
 using Wavvon.Sdk.Generated.Invites;
 using Wavvon.Sdk.Generated.Join;
 using Wavvon.Sdk.Generated.Lobby;
@@ -164,6 +165,11 @@ namespace Wavvon.Sdk.Generated
         public global::Wavvon.Sdk.Generated.Info.InfoRequestBuilder Info
         {
             get => new global::Wavvon.Sdk.Generated.Info.InfoRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The inviteClients property</summary>
+        public global::Wavvon.Sdk.Generated.InviteClients.InviteClientsRequestBuilder InviteClients
+        {
+            get => new global::Wavvon.Sdk.Generated.InviteClients.InviteClientsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The invites property</summary>
         public global::Wavvon.Sdk.Generated.Invites.InvitesRequestBuilder Invites

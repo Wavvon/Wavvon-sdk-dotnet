@@ -17,8 +17,9 @@ using Wavvon.Sdk.Generated.Admin.Certs;
 using Wavvon.Sdk.Generated.Admin.Crest;
 using Wavvon.Sdk.Generated.Admin.DirectorySign;
 using Wavvon.Sdk.Generated.Admin.Emojis;
+using Wavvon.Sdk.Generated.Admin.IdentityRecovery;
+using Wavvon.Sdk.Generated.Admin.InviteClients;
 using Wavvon.Sdk.Generated.Admin.OutgoingWebhooks;
-using Wavvon.Sdk.Generated.Admin.Recovery;
 using Wavvon.Sdk.Generated.Admin.Reports;
 using Wavvon.Sdk.Generated.Admin.Search;
 using Wavvon.Sdk.Generated.Admin.Settings;
@@ -89,15 +90,20 @@ namespace Wavvon.Sdk.Generated.Admin
         {
             get => new global::Wavvon.Sdk.Generated.Admin.Emojis.EmojisRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The identityRecovery property</summary>
+        public global::Wavvon.Sdk.Generated.Admin.IdentityRecovery.IdentityRecoveryRequestBuilder IdentityRecovery
+        {
+            get => new global::Wavvon.Sdk.Generated.Admin.IdentityRecovery.IdentityRecoveryRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The inviteClients property</summary>
+        public global::Wavvon.Sdk.Generated.Admin.InviteClients.InviteClientsRequestBuilder InviteClients
+        {
+            get => new global::Wavvon.Sdk.Generated.Admin.InviteClients.InviteClientsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The outgoingWebhooks property</summary>
         public global::Wavvon.Sdk.Generated.Admin.OutgoingWebhooks.OutgoingWebhooksRequestBuilder OutgoingWebhooks
         {
             get => new global::Wavvon.Sdk.Generated.Admin.OutgoingWebhooks.OutgoingWebhooksRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The recovery property</summary>
-        public global::Wavvon.Sdk.Generated.Admin.Recovery.RecoveryRequestBuilder Recovery
-        {
-            get => new global::Wavvon.Sdk.Generated.Admin.Recovery.RecoveryRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The reports property</summary>
         public global::Wavvon.Sdk.Generated.Admin.Reports.ReportsRequestBuilder Reports

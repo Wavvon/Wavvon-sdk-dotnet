@@ -14,7 +14,7 @@ namespace Wavvon.Sdk.Generated.Events.Item.SquadRooms
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The count property</summary>
+        /// <summary>1 to 20; the hub refuses others with 400.</summary>
         public long? Count { get; set; }
         /// <summary>The name_prefix property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

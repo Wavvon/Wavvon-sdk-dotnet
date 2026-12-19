@@ -35,7 +35,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PostsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/alliances/{alliance_id}/channels/{channel_id}/posts{?cursor*,limit*}", pathParameters)
+        public PostsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/alliances/{alliance_id}/channels/{channel_id}/posts{?cursor*,limit*,tag*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PostsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/alliances/{alliance_id}/channels/{channel_id}/posts{?cursor*,limit*}", rawUrl)
+        public PostsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/alliances/{alliance_id}/channels/{channel_id}/posts{?cursor*,limit*,tag*}", rawUrl)
         {
         }
         /// <summary>
@@ -158,6 +158,16 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts
             [QueryParameter("limit")]
             public long? Limit { get; set; }
             #pragma warning restore CS1591
+            /// <summary>Only posts carrying this tag id</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("tag")]
+            public string? Tag { get; set; }
+#nullable restore
+#else
+            [QueryParameter("tag")]
+            public string Tag { get; set; }
+#endif
         }
     }
 }

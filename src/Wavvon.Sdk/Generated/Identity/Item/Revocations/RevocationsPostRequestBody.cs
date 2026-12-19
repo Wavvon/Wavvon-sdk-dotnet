@@ -14,13 +14,15 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Revocations
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The master_pubkey property</summary>
+        /// <summary>The control_seq property</summary>
+        public long? ControlSeq { get; set; }
+        /// <summary>The identity_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? MasterPubkey { get; set; }
+        public string? IdentityId { get; set; }
 #nullable restore
 #else
-        public string MasterPubkey { get; set; }
+        public string IdentityId { get; set; }
 #endif
         /// <summary>The revoked_at property</summary>
         public long? RevokedAt { get; set; }
@@ -65,7 +67,8 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Revocations
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "master_pubkey", n => { MasterPubkey = n.GetStringValue(); } },
+                { "control_seq", n => { ControlSeq = n.GetLongValue(); } },
+                { "identity_id", n => { IdentityId = n.GetStringValue(); } },
                 { "revoked_at", n => { RevokedAt = n.GetLongValue(); } },
                 { "signature", n => { Signature = n.GetStringValue(); } },
                 { "subkey_pubkey", n => { SubkeyPubkey = n.GetStringValue(); } },
@@ -78,7 +81,8 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Revocations
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("master_pubkey", MasterPubkey);
+            writer.WriteLongValue("control_seq", ControlSeq);
+            writer.WriteStringValue("identity_id", IdentityId);
             writer.WriteLongValue("revoked_at", RevokedAt);
             writer.WriteStringValue("signature", Signature);
             writer.WriteStringValue("subkey_pubkey", SubkeyPubkey);
