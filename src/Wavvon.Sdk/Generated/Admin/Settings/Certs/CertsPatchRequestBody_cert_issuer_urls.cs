@@ -8,7 +8,7 @@ using System;
 namespace Wavvon.Sdk.Generated.Admin.Settings.Certs
 {
     /// <summary>
-    /// Replaces the whole map, like the trust list it accompanies.
+    /// Replaces the whole map, like the trust list it accompanies. Null is read as absent.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CertsPatchRequestBody_cert_issuer_urls : IAdditionalDataHolder, IParsable

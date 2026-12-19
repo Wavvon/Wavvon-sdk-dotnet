@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Admin.Settings.Tags
 {
     /// <summary>
@@ -35,40 +36,40 @@ namespace Wavvon.Sdk.Generated.Admin.Settings.Tags
         /// <summary>
         /// Get hub self-tags and NSFW flag (admin)
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsGetResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.HubSelfTags"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsGetResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.HubSelfTags?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsGetResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.HubSelfTags> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsGetResponse>(requestInfo, global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.HubSelfTags>(requestInfo, global::Wavvon.Sdk.Generated.Models.HubSelfTags.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Max 12 tags, each 1–32 chars of `a-z0-9-` after normalisation. Reserved words (verified, certified, official, partner, admin) are rejected. Returns the normalised tag list. `emoji` (`hub.tagemoji`), when present, replaces the per-tag emoji map: each key must be one of `tags`, each value a single emoji, and an empty value clears it; when absent, the emoji of every tag that stays is kept. The emoji is presentation only and never part of the tag.
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.HubSelfTags"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchResponse?> PatchAsync(global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.HubSelfTags?> PatchAsync(global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchResponse> PatchAsync(global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.HubSelfTags> PatchAsync(global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchResponse>(requestInfo, global::Wavvon.Sdk.Generated.Admin.Settings.Tags.TagsPatchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.HubSelfTags>(requestInfo, global::Wavvon.Sdk.Generated.Models.HubSelfTags.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get hub self-tags and NSFW flag (admin)

@@ -22,7 +22,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Posts.Item
 #else
         public string Body { get; set; }
 #endif
-        /// <summary>The tag_ids property</summary>
+        /// <summary>An empty list clears every tag; absent or null keeps them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? TagIds { get; set; }

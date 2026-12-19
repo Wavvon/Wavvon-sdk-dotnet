@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Events.Item.Assignments
 {
     /// <summary>
@@ -35,20 +36,20 @@ namespace Wavvon.Sdk.Generated.Events.Item.Assignments
         /// <summary>
         /// Requires `read_messages` on the event&apos;s anchor channel plus organizer or `move_members`. 404 (not 403) when the event does not exist or the caller cannot read its anchor — an id alone must not confirm a hidden channel exists. See events.md §7.4.
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Events.Item.Assignments.Assignments&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.EventMoveAssignment&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Events.Item.Assignments.Assignments>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.EventMoveAssignment>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Events.Item.Assignments.Assignments>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.EventMoveAssignment>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Events.Item.Assignments.Assignments>(requestInfo, global::Wavvon.Sdk.Generated.Events.Item.Assignments.Assignments.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.EventMoveAssignment>(requestInfo, global::Wavvon.Sdk.Generated.Models.EventMoveAssignment.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>

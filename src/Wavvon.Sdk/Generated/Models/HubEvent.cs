@@ -41,7 +41,7 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string Event { get; set; }
 #endif
-        /// <summary>The hub_url property</summary>
+        /// <summary>The hub&apos;s own public URL (its public address, else the `hub_url` setting), without a trailing slash. Empty when the hub knows neither; never a made-up host.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? HubUrl { get; set; }

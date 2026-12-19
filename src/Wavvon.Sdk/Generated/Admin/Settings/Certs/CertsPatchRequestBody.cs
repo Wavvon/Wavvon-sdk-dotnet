@@ -23,7 +23,7 @@ namespace Wavvon.Sdk.Generated.Admin.Settings.Certs
 #else
         public global::Wavvon.Sdk.Generated.Admin.Settings.Certs.CertsPatchRequestBody.CertsPatchRequestBody_cert_auto_issue CertAutoIssue { get; set; }
 #endif
-        /// <summary>Replaces the whole map, like the trust list it accompanies.</summary>
+        /// <summary>Replaces the whole map, like the trust list it accompanies. Null is read as absent.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Wavvon.Sdk.Generated.Admin.Settings.Certs.CertsPatchRequestBody_cert_issuer_urls? CertIssuerUrls { get; set; }
@@ -49,7 +49,7 @@ namespace Wavvon.Sdk.Generated.Admin.Settings.Certs
 #else
         public global::Wavvon.Sdk.Generated.Admin.Settings.Certs.CertsPatchRequestBody.CertsPatchRequestBody_cert_replaces_invite CertReplacesInvite { get; set; }
 #endif
-        /// <summary>The cert_trusted_issuers property</summary>
+        /// <summary>Replaces the whole list; empty trusts no hub. Null is read as absent.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? CertTrustedIssuers { get; set; }
@@ -57,7 +57,7 @@ namespace Wavvon.Sdk.Generated.Admin.Settings.Certs
 #else
         public List<string> CertTrustedIssuers { get; set; }
 #endif
-        /// <summary>The cert_trusted_types property</summary>
+        /// <summary>Replaces the whole list; empty trusts no type. Null is read as absent.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Wavvon.Sdk.Generated.Models.TrustedCertType>? CertTrustedTypes { get; set; }

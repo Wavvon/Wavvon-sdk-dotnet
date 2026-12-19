@@ -79,7 +79,7 @@ namespace Wavvon.Sdk.Generated.Me
 #else
         public string DisplayName { get; set; }
 #endif
-        /// <summary>The favorite_hubs property</summary>
+        /// <summary>Full replacement; `[]` lists none. `null` or absent leaves it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Wavvon.Sdk.Generated.Models.FavoriteHub>? FavoriteHubs { get; set; }

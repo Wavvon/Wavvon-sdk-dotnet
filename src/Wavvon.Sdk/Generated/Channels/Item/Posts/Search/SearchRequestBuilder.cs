@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Channels.Item.Posts.Search
 {
     /// <summary>
@@ -35,20 +36,20 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Posts.Search
         /// <summary>
         /// Full-text search within a forum channel
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Channels.Item.Posts.Search.Search&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.PostSearchHit&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Channels.Item.Posts.Search.Search>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Channels.Item.Posts.Search.SearchRequestBuilder.SearchRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.PostSearchHit>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Channels.Item.Posts.Search.SearchRequestBuilder.SearchRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Channels.Item.Posts.Search.Search>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Channels.Item.Posts.Search.SearchRequestBuilder.SearchRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.PostSearchHit>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Channels.Item.Posts.Search.SearchRequestBuilder.SearchRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Channels.Item.Posts.Search.Search>(requestInfo, global::Wavvon.Sdk.Generated.Channels.Item.Posts.Search.Search.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.PostSearchHit>(requestInfo, global::Wavvon.Sdk.Generated.Models.PostSearchHit.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>

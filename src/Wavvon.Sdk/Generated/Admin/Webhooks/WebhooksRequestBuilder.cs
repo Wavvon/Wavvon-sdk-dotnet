@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using Wavvon.Sdk.Generated.Admin.Webhooks.Item;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Admin.Webhooks
 {
     /// <summary>
@@ -48,41 +49,41 @@ namespace Wavvon.Sdk.Generated.Admin.Webhooks
         /// <summary>
         /// List incoming webhooks (webhooks.incoming.manage)
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Admin.Webhooks.Webhooks&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.Webhook&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Admin.Webhooks.Webhooks>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.Webhook>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Admin.Webhooks.Webhooks>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.Webhook>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Admin.Webhooks.Webhooks>(requestInfo, global::Wavvon.Sdk.Generated.Admin.Webhooks.Webhooks.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.Webhook>(requestInfo, global::Wavvon.Sdk.Generated.Models.Webhook.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>
         /// The returned `webhook_url` embeds the secret token and is shown **once** — only its hash is stored.
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Admin.Webhooks.WebhooksPostResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.WebhookSecretUrl"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Admin.Webhooks.WebhooksPostResponse?> PostAsync(global::Wavvon.Sdk.Generated.Admin.Webhooks.WebhooksPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.WebhookSecretUrl?> PostAsync(global::Wavvon.Sdk.Generated.Admin.Webhooks.WebhooksPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Admin.Webhooks.WebhooksPostResponse> PostAsync(global::Wavvon.Sdk.Generated.Admin.Webhooks.WebhooksPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.WebhookSecretUrl> PostAsync(global::Wavvon.Sdk.Generated.Admin.Webhooks.WebhooksPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Admin.Webhooks.WebhooksPostResponse>(requestInfo, global::Wavvon.Sdk.Generated.Admin.Webhooks.WebhooksPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.WebhookSecretUrl>(requestInfo, global::Wavvon.Sdk.Generated.Models.WebhookSecretUrl.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// List incoming webhooks (webhooks.incoming.manage)

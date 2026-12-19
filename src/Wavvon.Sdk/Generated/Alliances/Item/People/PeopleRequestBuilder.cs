@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Alliances.Item.People
 {
     /// <summary>
@@ -35,20 +36,20 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.People
         /// <summary>
         /// Alliance member discovery. Read-through: the owning hub answers from itsown members and nothing is copied. `hub` names the hub to ask (absentor this hub&apos;s own key = answer locally).- **Caller is a member of this hub** and `hub` is an allied hub: this  hub proxies the request to it. The viewer is deliberately not  forwarded.- **Caller is a peer hub** (or a member asking about this hub): answers  from `users`. A peer must belong to this alliance and may only ask  about this hub — never a third.A person is listed only when the alliance&apos;s `people_visible` switch ison, the member set `findable_by_allies`, they are not banned, and thehub holds their home-hub designation (so a DM to them can be routed).Entries carry only the four fields below; non-opted members are notcounted or hinted at.Paging is the server dialect: a bare array, `limit` (default 100, max500) and a keyset `cursor` (the `public_key` of the last entry) over`(display_name, public_key)`. `q` matches display name, capped at 64characters. Rate limited per caller (60 per minute).Advertised as the `alliance.people` capability.
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Alliances.Item.People.People&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.AlliancePerson&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Alliances.Item.People.People>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Alliances.Item.People.PeopleRequestBuilder.PeopleRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.AlliancePerson>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Alliances.Item.People.PeopleRequestBuilder.PeopleRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Alliances.Item.People.People>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Alliances.Item.People.PeopleRequestBuilder.PeopleRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.AlliancePerson>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Alliances.Item.People.PeopleRequestBuilder.PeopleRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Alliances.Item.People.People>(requestInfo, global::Wavvon.Sdk.Generated.Alliances.Item.People.People.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.AlliancePerson>(requestInfo, global::Wavvon.Sdk.Generated.Models.AlliancePerson.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>

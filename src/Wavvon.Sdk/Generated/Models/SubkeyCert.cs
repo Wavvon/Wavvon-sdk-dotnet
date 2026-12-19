@@ -7,13 +7,16 @@ using System.IO;
 using System;
 namespace Wavvon.Sdk.Generated.Models
 {
+    /// <summary>
+    /// Signed by the controller key of the identity&apos;s control chain (wire-format.md). Live when signed in the head&apos;s era or carried by the head.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class SubkeyCert : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The control record whose controller signed this.</summary>
+        public long? ControlSeq { get; set; }
         /// <summary>The device_label property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -30,16 +33,16 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public List<string> FallbackHubs { get; set; }
 #endif
-        /// <summary>The issued_at property</summary>
-        public long? IssuedAt { get; set; }
-        /// <summary>The master_pubkey property</summary>
+        /// <summary>The identity id: the public half of the genesis key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? MasterPubkey { get; set; }
+        public string? IdentityId { get; set; }
 #nullable restore
 #else
-        public string MasterPubkey { get; set; }
+        public string IdentityId { get; set; }
 #endif
+        /// <summary>The issued_at property</summary>
+        public long? IssuedAt { get; set; }
         /// <summary>The not_after property</summary>
         public long? NotAfter { get; set; }
         /// <summary>The signature property</summary>
@@ -83,10 +86,11 @@ namespace Wavvon.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "control_seq", n => { ControlSeq = n.GetLongValue(); } },
                 { "device_label", n => { DeviceLabel = n.GetStringValue(); } },
                 { "fallback_hubs", n => { FallbackHubs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "identity_id", n => { IdentityId = n.GetStringValue(); } },
                 { "issued_at", n => { IssuedAt = n.GetLongValue(); } },
-                { "master_pubkey", n => { MasterPubkey = n.GetStringValue(); } },
                 { "not_after", n => { NotAfter = n.GetLongValue(); } },
                 { "signature", n => { Signature = n.GetStringValue(); } },
                 { "subkey_pubkey", n => { SubkeyPubkey = n.GetStringValue(); } },
@@ -99,10 +103,11 @@ namespace Wavvon.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteLongValue("control_seq", ControlSeq);
             writer.WriteStringValue("device_label", DeviceLabel);
             writer.WriteCollectionOfPrimitiveValues<string>("fallback_hubs", FallbackHubs);
+            writer.WriteStringValue("identity_id", IdentityId);
             writer.WriteLongValue("issued_at", IssuedAt);
-            writer.WriteStringValue("master_pubkey", MasterPubkey);
             writer.WriteLongValue("not_after", NotAfter);
             writer.WriteStringValue("signature", Signature);
             writer.WriteStringValue("subkey_pubkey", SubkeyPubkey);

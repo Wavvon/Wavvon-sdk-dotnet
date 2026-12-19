@@ -23,9 +23,11 @@ namespace Wavvon.Sdk.Generated.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The align property</summary>
+        public global::Wavvon.Sdk.Generated.Models.WidgetInput_align? Align { get; set; }
         /// <summary>The avatars property</summary>
         public bool? Avatars { get; set; }
-        /// <summary>The button_label property</summary>
+        /// <summary>Trimmed; empty is none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ButtonLabel { get; set; }
@@ -33,6 +35,10 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string ButtonLabel { get; set; }
 #endif
+        /// <summary>The button_place property</summary>
+        public global::Wavvon.Sdk.Generated.Models.WidgetInput_button_place? ButtonPlace { get; set; }
+        /// <summary>The density property</summary>
+        public global::Wavvon.Sdk.Generated.Models.WidgetInput_density? Density { get; set; }
         /// <summary>The height property</summary>
         public int? Height { get; set; }
         /// <summary>Letters, digits, `-` and `_`, at most 64; empty is none.</summary>
@@ -43,19 +49,49 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string InviteCode { get; set; }
 #endif
-        /// <summary>The lang property</summary>
-        public global::Wavvon.Sdk.Generated.Models.WidgetInput_lang? Lang { get; set; }
         /// <summary>The max_names property</summary>
         public int? MaxNames { get; set; }
         /// <summary>The mode property</summary>
         public global::Wavvon.Sdk.Generated.Models.WidgetInput_mode? Mode { get; set; }
-        /// <summary>Required to save; a preview needs none.</summary>
+        /// <summary>Trimmed; empty is none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MoreLabel { get; set; }
+#nullable restore
+#else
+        public string MoreLabel { get; set; }
+#endif
+        /// <summary>1 to 64 characters to save (the hub refuses an empty name with 400); a preview takes an empty one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
 #nullable restore
 #else
         public string Name { get; set; }
+#endif
+        /// <summary>Trimmed; empty is none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Note { get; set; }
+#nullable restore
+#else
+        public string Note { get; set; }
+#endif
+        /// <summary>Trimmed; empty is none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OnlineLabel { get; set; }
+#nullable restore
+#else
+        public string OnlineLabel { get; set; }
+#endif
+        /// <summary>Capability `hub.widgets.layout`, as are the fields below and the two labels above.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Wavvon.Sdk.Generated.Models.WidgetInput_order?>? Order { get; set; }
+#nullable restore
+#else
+        public List<global::Wavvon.Sdk.Generated.Models.WidgetInput_order?> Order { get; set; }
 #endif
         /// <summary>The show_banner property</summary>
         public bool? ShowBanner { get; set; }
@@ -77,9 +113,11 @@ namespace Wavvon.Sdk.Generated.Models
         public WidgetInput()
         {
             AdditionalData = new Dictionary<string, object>();
+            Align = global::Wavvon.Sdk.Generated.Models.WidgetInput_align.Left;
             Avatars = false;
+            ButtonPlace = global::Wavvon.Sdk.Generated.Models.WidgetInput_button_place.Below_compact;
+            Density = global::Wavvon.Sdk.Generated.Models.WidgetInput_density.Normal;
             Height = 240;
-            Lang = global::Wavvon.Sdk.Generated.Models.WidgetInput_lang.En;
             MaxNames = 10;
             ShowBanner = false;
             Theme = global::Wavvon.Sdk.Generated.Models.WidgetInput_theme.Light;
@@ -104,14 +142,20 @@ namespace Wavvon.Sdk.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "accent", n => { Accent = n.GetStringValue(); } },
+                { "align", n => { Align = n.GetEnumValue<global::Wavvon.Sdk.Generated.Models.WidgetInput_align>(); } },
                 { "avatars", n => { Avatars = n.GetBoolValue(); } },
                 { "button_label", n => { ButtonLabel = n.GetStringValue(); } },
+                { "button_place", n => { ButtonPlace = n.GetEnumValue<global::Wavvon.Sdk.Generated.Models.WidgetInput_button_place>(); } },
+                { "density", n => { Density = n.GetEnumValue<global::Wavvon.Sdk.Generated.Models.WidgetInput_density>(); } },
                 { "height", n => { Height = n.GetIntValue(); } },
                 { "invite_code", n => { InviteCode = n.GetStringValue(); } },
-                { "lang", n => { Lang = n.GetEnumValue<global::Wavvon.Sdk.Generated.Models.WidgetInput_lang>(); } },
                 { "max_names", n => { MaxNames = n.GetIntValue(); } },
                 { "mode", n => { Mode = n.GetEnumValue<global::Wavvon.Sdk.Generated.Models.WidgetInput_mode>(); } },
+                { "more_label", n => { MoreLabel = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "note", n => { Note = n.GetStringValue(); } },
+                { "online_label", n => { OnlineLabel = n.GetStringValue(); } },
+                { "order", n => { Order = n.GetCollectionOfEnumValues<global::Wavvon.Sdk.Generated.Models.WidgetInput_order>()?.AsList(); } },
                 { "show_banner", n => { ShowBanner = n.GetBoolValue(); } },
                 { "theme", n => { Theme = n.GetEnumValue<global::Wavvon.Sdk.Generated.Models.WidgetInput_theme>(); } },
                 { "voice_rooms", n => { VoiceRooms = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -126,14 +170,20 @@ namespace Wavvon.Sdk.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("accent", Accent);
+            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Models.WidgetInput_align>("align", Align);
             writer.WriteBoolValue("avatars", Avatars);
             writer.WriteStringValue("button_label", ButtonLabel);
+            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Models.WidgetInput_button_place>("button_place", ButtonPlace);
+            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Models.WidgetInput_density>("density", Density);
             writer.WriteIntValue("height", Height);
             writer.WriteStringValue("invite_code", InviteCode);
-            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Models.WidgetInput_lang>("lang", Lang);
             writer.WriteIntValue("max_names", MaxNames);
             writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Models.WidgetInput_mode>("mode", Mode);
+            writer.WriteStringValue("more_label", MoreLabel);
             writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("note", Note);
+            writer.WriteStringValue("online_label", OnlineLabel);
+            writer.WriteCollectionOfEnumValues<global::Wavvon.Sdk.Generated.Models.WidgetInput_order>("order", Order);
             writer.WriteBoolValue("show_banner", ShowBanner);
             writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Models.WidgetInput_theme>("theme", Theme);
             writer.WriteCollectionOfPrimitiveValues<string>("voice_rooms", VoiceRooms);

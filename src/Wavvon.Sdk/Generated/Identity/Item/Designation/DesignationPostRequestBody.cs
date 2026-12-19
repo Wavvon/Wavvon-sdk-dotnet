@@ -14,6 +14,8 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Designation
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The control_seq property</summary>
+        public long? ControlSeq { get; set; }
         /// <summary>The hubs property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -22,16 +24,16 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Designation
 #else
         public List<string> Hubs { get; set; }
 #endif
-        /// <summary>The issued_at property</summary>
-        public long? IssuedAt { get; set; }
-        /// <summary>The master_pubkey property</summary>
+        /// <summary>The identity_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? MasterPubkey { get; set; }
+        public string? IdentityId { get; set; }
 #nullable restore
 #else
-        public string MasterPubkey { get; set; }
+        public string IdentityId { get; set; }
 #endif
+        /// <summary>The issued_at property</summary>
+        public long? IssuedAt { get; set; }
         /// <summary>The sequence property</summary>
         public long? Sequence { get; set; }
         /// <summary>The signature property</summary>
@@ -67,9 +69,10 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Designation
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "control_seq", n => { ControlSeq = n.GetLongValue(); } },
                 { "hubs", n => { Hubs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "identity_id", n => { IdentityId = n.GetStringValue(); } },
                 { "issued_at", n => { IssuedAt = n.GetLongValue(); } },
-                { "master_pubkey", n => { MasterPubkey = n.GetStringValue(); } },
                 { "sequence", n => { Sequence = n.GetLongValue(); } },
                 { "signature", n => { Signature = n.GetStringValue(); } },
             };
@@ -81,9 +84,10 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Designation
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteLongValue("control_seq", ControlSeq);
             writer.WriteCollectionOfPrimitiveValues<string>("hubs", Hubs);
+            writer.WriteStringValue("identity_id", IdentityId);
             writer.WriteLongValue("issued_at", IssuedAt);
-            writer.WriteStringValue("master_pubkey", MasterPubkey);
             writer.WriteLongValue("sequence", Sequence);
             writer.WriteStringValue("signature", Signature);
             writer.WriteAdditionalData(AdditionalData);

@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Identity.Item.Prefs
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
@@ -24,13 +25,13 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Prefs
 #else
         public string CiphertextHex { get; set; }
 #endif
-        /// <summary>The master_pubkey property</summary>
+        /// <summary>The identity_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? MasterPubkey { get; set; }
+        public string? IdentityId { get; set; }
 #nullable restore
 #else
-        public string MasterPubkey { get; set; }
+        public string IdentityId { get; set; }
 #endif
         /// <summary>The signature property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -39,6 +40,22 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Prefs
 #nullable restore
 #else
         public string Signature { get; set; }
+#endif
+        /// <summary>Signed by the controller key of the identity&apos;s control chain (wire-format.md). Live when signed in the head&apos;s era or carried by the head.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Wavvon.Sdk.Generated.Models.SubkeyCert? SignerCert { get; set; }
+#nullable restore
+#else
+        public global::Wavvon.Sdk.Generated.Models.SubkeyCert SignerCert { get; set; }
+#endif
+        /// <summary>The signer_pubkey property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SignerPubkey { get; set; }
+#nullable restore
+#else
+        public string SignerPubkey { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Identity.Item.Prefs.PrefsPutRequestBody"/> and sets the default values.
@@ -67,8 +84,10 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Prefs
             {
                 { "blob_version", n => { BlobVersion = n.GetLongValue(); } },
                 { "ciphertext_hex", n => { CiphertextHex = n.GetStringValue(); } },
-                { "master_pubkey", n => { MasterPubkey = n.GetStringValue(); } },
+                { "identity_id", n => { IdentityId = n.GetStringValue(); } },
                 { "signature", n => { Signature = n.GetStringValue(); } },
+                { "signer_cert", n => { SignerCert = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.SubkeyCert>(global::Wavvon.Sdk.Generated.Models.SubkeyCert.CreateFromDiscriminatorValue); } },
+                { "signer_pubkey", n => { SignerPubkey = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -80,8 +99,10 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Prefs
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("blob_version", BlobVersion);
             writer.WriteStringValue("ciphertext_hex", CiphertextHex);
-            writer.WriteStringValue("master_pubkey", MasterPubkey);
+            writer.WriteStringValue("identity_id", IdentityId);
             writer.WriteStringValue("signature", Signature);
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.SubkeyCert>("signer_cert", SignerCert);
+            writer.WriteStringValue("signer_pubkey", SignerPubkey);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

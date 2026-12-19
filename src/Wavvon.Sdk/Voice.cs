@@ -9,21 +9,37 @@ namespace Wavvon.Sdk;
 
 // A program in a voice channel (sdk-voice.md). It does what the desktop and web clients do:
 // signalling rides a WebSocket of the room's own, the audio a WebRTC data channel, and every
-// packet is sealed with a per-sender key wrapped to each listener's DH key.
+// packet is sealed with a per-sender key wrapped to the device key each listener joined with.
 //
 // The SDK owns the mechanisms (key distribution and rotation, 20 ms pacing, the replay watermark,
 // the proximity rate limit). It decides nothing for the program: mute, deafen, AFK moves and a
-// changed DH key are events and calls.
+// changed device key are events and calls.
 
-/// <summary>Voice crypto (wire-format.md, "Voice key wrap" and "Voice packet seal").</summary>
+/// <summary>Voice crypto (wire-format.md, "Voice key wrap" v2 and "Voice packet seal").</summary>
 internal static class VoiceCrypto
 {
     private const int HeaderLength = 16;
     private const int TagLength = 16;
-    private static readonly byte[] VoiceKeyInfo = "wavvon/voice-key/v1"u8.ToArray();
+    public static readonly byte[] WrapInfo = "wavvon/voice-key/v2"u8.ToArray();
 
-    private static byte[] WrapKey(Identity own, ReadOnlySpan<byte> peerDh, string channelId) =>
-        own.DhDerive(peerDh, Encoding.UTF8.GetBytes(channelId), VoiceKeyInfo, 32);
+    /// <summary>
+    /// HKDF-SHA256 over X25519(<paramref name="own"/>, <paramref name="peer"/>). The shared secret
+    /// itself never leaves NSec.
+    /// </summary>
+    /// <exception cref="CryptographicException">The peer key is malformed or of low order.</exception>
+    public static byte[] Derive(NSec.Cryptography.Key own, ReadOnlySpan<byte> peer, ReadOnlySpan<byte> salt, ReadOnlySpan<byte> info)
+    {
+        if (!NSec.Cryptography.PublicKey.TryImport(NSec.Cryptography.KeyAgreementAlgorithm.X25519, peer, NSec.Cryptography.KeyBlobFormat.RawPublicKey, out var key) || key is null)
+        {
+            throw new CryptographicException("not an X25519 public key");
+        }
+        using var shared = NSec.Cryptography.KeyAgreementAlgorithm.X25519.Agree(own, key) ?? throw new CryptographicException("low-order X25519 key");
+        return NSec.Cryptography.KeyDerivationAlgorithm.HkdfSha256.DeriveBytes(shared, salt, info, 32);
+    }
+
+    /// <summary>The wrap key between two devices for one channel: HKDF(X25519, salt = channel id, info voice-key/v2).</summary>
+    public static byte[] WrapKey(NSec.Cryptography.Key own, ReadOnlySpan<byte> peerDh, string channelId) =>
+        Derive(own, peerDh, Encoding.UTF8.GetBytes(channelId), WrapInfo);
 
     private static byte[] Seal(byte[] key, ReadOnlySpan<byte> nonce, ReadOnlySpan<byte> plaintext, ReadOnlySpan<byte> aad)
     {
@@ -45,18 +61,19 @@ internal static class VoiceCrypto
         return o;
     }
 
-    public static byte[] KeyWrap(Identity sender, ReadOnlySpan<byte> recipientDh, string channelId, byte[] senderKey, byte[] nonceSalt, uint keyId, byte[] nonce)
+    /// <summary>Seals <c>key[32] || salt[4] || key_id[4 BE]</c> under the wrap key.</summary>
+    public static byte[] KeyWrap(byte[] wrapKey, byte[] senderKey, byte[] nonceSalt, uint keyId, byte[] nonce)
     {
         var plain = new byte[40];
         senderKey.CopyTo(plain, 0);
         nonceSalt.CopyTo(plain, 32);
         BinaryPrimitives.WriteUInt32BigEndian(plain.AsSpan(36), keyId);
-        return Seal(WrapKey(sender, recipientDh, channelId), nonce, plain, default);
+        return Seal(wrapKey, nonce, plain, default);
     }
 
-    public static (byte[] SenderKey, byte[] NonceSalt, uint KeyId) KeyUnwrap(Identity recipient, ReadOnlySpan<byte> senderDh, string channelId, byte[] ciphertext, byte[] nonce)
+    public static (byte[] SenderKey, byte[] NonceSalt, uint KeyId) KeyUnwrap(byte[] wrapKey, byte[] ciphertext, byte[] nonce)
     {
-        var p = Open(WrapKey(recipient, senderDh, channelId), nonce, ciphertext, default);
+        var p = Open(wrapKey, nonce, ciphertext, default);
         if (p.Length != 40)
         {
             throw new CryptographicException($"wrapped voice key is {p.Length} bytes, not 40");
@@ -127,10 +144,11 @@ internal static class VoiceCrypto
 }
 
 /// <summary>One participant of a voice room.</summary>
-/// <param name="PublicKey">Their identity.</param>
+/// <param name="PublicKey">Their identity (the identity id of anyone who signed in with a cert).</param>
 /// <param name="SenderId">Their relay id in this room.</param>
 /// <param name="DisplayName">Their display name, when the hub sent one.</param>
-public sealed record VoiceParticipant(string PublicKey, ushort SenderId, string? DisplayName = null);
+/// <param name="DeviceId">The device they joined with; empty when they joined without a device record.</param>
+public sealed record VoiceParticipant(string PublicKey, ushort SenderId, string? DisplayName = null, string DeviceId = "");
 
 /// <summary>A proximity zone of the room.</summary>
 /// <param name="ZoneId">The zone's id.</param>
@@ -201,10 +219,15 @@ public sealed record VoiceKickedEvent : VoiceEvent;
 /// <summary>The socket dropped, which ended the room on the hub; the SDK is joining again with a fresh key.</summary>
 public sealed record VoiceRejoiningEvent : VoiceEvent;
 
-/// <summary>A participant could not be given this program's key (no DH key, or a changed one), so it cannot hear it.</summary>
+/// <summary>
+/// A participant could not be given this program's key (its device key changed since it was pinned,
+/// its record or control chain does not verify, or its identity is in conflict), so it cannot hear
+/// the program. Also reports a peer whose key could not be unwrapped for the same reason.
+/// </summary>
 /// <param name="PublicKey">The participant.</param>
 /// <param name="Reason">Why.</param>
-public sealed record VoiceKeySkippedEvent(string PublicKey, string Reason) : VoiceEvent;
+/// <param name="Error">The refusal behind it.</param>
+public sealed record VoiceKeySkippedEvent(string PublicKey, string Reason, Exception Error) : VoiceEvent;
 
 /// <summary>A <c>voice_*</c> message this SDK does not model.</summary>
 /// <param name="RawType">Its <c>type</c>.</param>
@@ -215,7 +238,7 @@ public sealed record VoiceUnknownEvent(string RawType, string Raw) : VoiceEvent;
 /// <param name="Error">What failed.</param>
 public sealed record VoiceErrorEvent(Exception Error) : VoiceEvent;
 
-internal sealed record VoiceJoinMessage(string ChannelId) : ClientMessage("voice_join");
+internal sealed record VoiceJoinMessage(string ChannelId, DeviceKeyRecord DeviceRecord, IReadOnlyList<ControlRecord> DeviceChain) : ClientMessage("voice_join");
 
 internal sealed record VoiceLeaveMessage(string ChannelId) : ClientMessage("voice_leave");
 
@@ -223,7 +246,7 @@ internal sealed record VoiceRtcOfferMessage(string Token, string Sdp) : ClientMe
 
 internal sealed record VoiceSpeakingMessage(string ChannelId, bool Speaking) : ClientMessage("voice_speaking");
 
-internal sealed record VoiceKeyBundle(string RecipientPubkey, string CiphertextHex, string NonceHex);
+internal sealed record VoiceKeyBundle(string RecipientPubkey, string RecipientDeviceId, string CiphertextHex, string NonceHex);
 
 internal sealed record VoiceKeyOfferMessage(string ChannelId, IReadOnlyList<VoiceKeyBundle> Bundles) : ClientMessage("voice_key_offer");
 
@@ -250,11 +273,17 @@ public sealed class Voice : IAsyncDisposable
 
     private readonly WavvonClient _client;
     private readonly EventConnection _conn;
-    private readonly IDhPinStore _pins;
+    private readonly DeviceKeyRecord _record;
     private readonly string _me;
     private readonly Channel<VoiceEvent> _out = Channel.CreateUnbounded<VoiceEvent>(new UnboundedChannelOptions { SingleReader = true });
     private readonly Channel<ClientMessage> _outbox = Channel.CreateUnbounded<ClientMessage>(new UnboundedChannelOptions { SingleReader = true });
-    private readonly Dictionary<string, byte[]> _dhCache = [];
+    // The record each participant joined with and the chain presented beside it, by pubkey.
+    private Dictionary<string, (DeviceKeyRecord Record, IReadOnlyList<ControlRecord>? Chain)> _records = [];
+    // Each checked record, by pubkey/device_id: the device's key, or why the peer is skipped.
+    private Dictionary<string, Task<(byte[]? Key, Exception? Skip)>> _checked = [];
+    // Bundles (and key requests, null) that came before the record they need.
+    private Dictionary<string, List<JsonElement?>> _waiting = [];
+    private const int MaxWaiting = 8;
     private readonly object _gate = new();
     private readonly Stopwatch _clock = Stopwatch.StartNew();
     private readonly CancellationTokenSource _stop = new();
@@ -292,12 +321,13 @@ public sealed class Voice : IAsyncDisposable
             new(RandomNumberGenerator.GetBytes(32), RandomNumberGenerator.GetBytes(4), previous.KeyId + 1);
     }
 
-    internal Voice(WavvonClient client, EventConnection conn, string channelId, IDhPinStore pins)
+    internal Voice(WavvonClient client, EventConnection conn, string channelId, DeviceKeyRecord record)
     {
         _client = client;
         _conn = conn;
-        _pins = pins;
-        _me = client.Identity.PublicKey;
+        _record = record;
+        // How the roster names this program: its identity id.
+        _me = record.IdentityId;
         _channelId = channelId;
     }
 
@@ -680,7 +710,8 @@ public sealed class Voice : IAsyncDisposable
     private async Task EstablishAsync(CancellationToken cancellationToken)
     {
         var requested = ChannelId;
-        await _conn.SendAsync(new VoiceJoinMessage(requested), cancellationToken).ConfigureAwait(false);
+        var ownChain = ((ProgramIdentity)_client.Identity).Chain.Records;
+        await _conn.SendAsync(new VoiceJoinMessage(requested, _record, ownChain), cancellationToken).ConfigureAwait(false);
         JsonElement joined;
         while (true)
         {
@@ -762,6 +793,16 @@ public sealed class Voice : IAsyncDisposable
             // A hub without voice.talk omits the field; absence is not "muted".
             _maySpeak = !(joined.TryGetProperty("may_speak", out var ms) && ms.ValueKind == JsonValueKind.False);
             _roster = participants.ToDictionary(p => p.SenderId);
+            _records = [];
+            _checked = [];
+            _waiting = [];
+            if (joined.TryGetProperty("participants", out var list) && list.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var x in list.EnumerateArray())
+                {
+                    TakeRecordLocked(x);
+                }
+            }
             _remote.Clear();
             _marks.Clear();
             _pacingNext = null;
@@ -777,28 +818,101 @@ public sealed class Voice : IAsyncDisposable
         }
     }
 
-    /// <summary>A peer's DH key, looked up once per room: it is pinned, so a second answer would be the same or a refusal.</summary>
-    private async Task<byte[]> DhForAsync(string pubkey)
+    /// <summary>Keeps the device record (and the chain beside it) of a roster entry, under the lock, and replays what waited for it.</summary>
+    private void TakeRecordLocked(JsonElement participant)
+    {
+        if (OptStr(participant, "public_key") is not { } pub || ReadRecord(participant) is not { } record)
+        {
+            return;
+        }
+        var chain = ReadChain(participant);
+        if (_records.TryGetValue(pub, out var had) && had.Record == record && chain is null)
+        {
+            return;
+        }
+        _records[pub] = (record, chain);
+        if (_waiting.Remove(pub, out var items))
+        {
+            foreach (var item in items)
+            {
+                if (item is { } bundle)
+                {
+                    _ = UnwrapAsync(bundle);
+                }
+                else
+                {
+                    _ = OfferToAsync([pub]);
+                }
+            }
+        }
+    }
+
+    private void WaitLocked(string pub, JsonElement? item)
+    {
+        if (!_waiting.TryGetValue(pub, out var q))
+        {
+            q = _waiting[pub] = [];
+        }
+        q.Add(item);
+        if (q.Count > MaxWaiting)
+        {
+            q.RemoveRange(0, q.Count - MaxWaiting);
+        }
+    }
+
+    /// <summary>
+    /// The key of the device <paramref name="pub"/> joined with, after its record is checked against
+    /// the control chain it presented (itself checked against the pin of <paramref name="pub"/>) and
+    /// the key pinned for that device; with why the peer is skipped, if it is. <see langword="null"/>
+    /// when it joined without a record (or its join is not seen yet). <paramref name="deviceId"/>, when
+    /// set, must be the device that joined.
+    /// </summary>
+    private (string DeviceId, Task<(byte[]? Key, Exception? Skip)> Check)? DeviceKey(string pub, string deviceId = "")
     {
         lock (_gate)
         {
-            if (_dhCache.TryGetValue(pubkey, out var cached))
+            if (!_records.TryGetValue(pub, out var p))
             {
-                return cached;
+                return null;
             }
+            var joinedWith = p.Record.DeviceId;
+            if (deviceId.Length > 0 && deviceId != joinedWith)
+            {
+                Exception other = new VoiceException(VoiceErrorKind.PeerKeyRefused, "the bundle names another device than the one that joined");
+                return (joinedWith, Task.FromResult<(byte[]?, Exception?)>((null, other)));
+            }
+            var tag = $"{pub}/{joinedWith}";
+            if (!_checked.TryGetValue(tag, out var check))
+            {
+                check = _checked[tag] = CheckDeviceAsync(pub, p.Record, p.Chain);
+            }
+            return (joinedWith, check);
         }
-        var k = await DhKeys.PeerAsync(_client, _pins, pubkey, _stop.Token).ConfigureAwait(false);
-        lock (_gate)
-        {
-            _dhCache[pubkey] = k;
-        }
-        return k;
     }
 
-    private static bool IsPerPeer(Exception e) =>
-        e is RecipientHasNoKeyException or DhKeyChangedException or DhKeyUnsignedException or CryptographicException;
+    private async Task<(byte[]? Key, Exception? Skip)> CheckDeviceAsync(string pub, DeviceKeyRecord record, IReadOnlyList<ControlRecord>? chain)
+    {
+        try
+        {
+            if (record.IdentityId != pub)
+            {
+                throw new InvalidDeviceRecordException(pub);
+            }
+            return await _client.Devices.CheckPresentedAsync(record, chain).ConfigureAwait(false)
+                ? (Hex.Decode(record.DhPubkeyHex, "the device key"), null)
+                : (null, new VoiceException(VoiceErrorKind.PeerKeyRefused, "the device's key changed since it was pinned"));
+        }
+        catch (Exception e) when (e is InvalidDeviceRecordException or IdentityConflictException or ControlRollbackException
+            or ControlChainException or RecipientHasNoDevicesException)
+        {
+            return (null, e);
+        }
+    }
 
-    /// <summary>Wraps the current sender key to each of <paramref name="to"/> and sends one offer. A peer without a usable DH key is skipped and reported.</summary>
+    /// <summary>
+    /// Wraps the current sender key to the device each of <paramref name="to"/> joined with and sends
+    /// one offer. A peer whose record is refused is skipped and reported; a keyless one gets nothing.
+    /// </summary>
     private async Task OfferToAsync(List<string> to)
     {
         if (to.Count == 0)
@@ -815,24 +929,34 @@ public sealed class Voice : IAsyncDisposable
         var bundles = new List<VoiceKeyBundle>();
         foreach (var pubkey in to)
         {
+            if (DeviceKey(pubkey) is not { } lookup)
+            {
+                continue;
+            }
             try
             {
-                var dh = await DhForAsync(pubkey).ConfigureAwait(false);
+                var (dh, skip) = await lookup.Check.ConfigureAwait(false);
+                if (skip is not null)
+                {
+                    Emit(new VoiceKeySkippedEvent(pubkey, skip.Message, skip));
+                    continue;
+                }
+                var wrapKey = await _client.Devices.DeriveAsync(dh!, Encoding.UTF8.GetBytes(channel), VoiceCrypto.WrapInfo).ConfigureAwait(false);
                 var nonce = RandomNumberGenerator.GetBytes(12);
-                var ct = VoiceCrypto.KeyWrap(_client.Identity, dh, channel, own.Key, own.Salt, own.KeyId, nonce);
-                bundles.Add(new VoiceKeyBundle(pubkey, Hex.Encode(ct), Hex.Encode(nonce)));
+                var ct = VoiceCrypto.KeyWrap(wrapKey, own.Key, own.Salt, own.KeyId, nonce);
+                bundles.Add(new VoiceKeyBundle(pubkey, lookup.DeviceId, Hex.Encode(ct), Hex.Encode(nonce)));
             }
-            catch (Exception e) when (IsPerPeer(e))
+            catch (CryptographicException e)
             {
-                Emit(new VoiceKeySkippedEvent(pubkey, e.Message));
+                Emit(new VoiceKeySkippedEvent(pubkey, e.Message, e));
+            }
+            catch (OperationCanceledException)
+            {
+                return;
             }
             catch (Exception e) when (!_stop.IsCancellationRequested)
             {
                 Fail(e);
-                return;
-            }
-            catch (OperationCanceledException)
-            {
                 return;
             }
         }
@@ -844,6 +968,11 @@ public sealed class Voice : IAsyncDisposable
 
     private async Task UnwrapAsync(JsonElement raw)
     {
+        // A bundle wrapped to another device of this identity is not this program's.
+        if (Str(raw, "recipient_device_id") != _record.DeviceId)
+        {
+            return;
+        }
         var from = Str(raw, "from_pubkey");
         var ct = Hex.TryDecode(Str(raw, "ciphertext_hex"));
         var nonce = Hex.TryDecode(Str(raw, "nonce_hex"));
@@ -856,33 +985,38 @@ public sealed class Voice : IAsyncDisposable
         {
             channel = _channelId;
         }
-        byte[] dh;
-        try
+        if (DeviceKey(from, Str(raw, "sender_device_id")) is not { } lookup)
         {
-            dh = await DhForAsync(from).ConfigureAwait(false);
-        }
-        catch (Exception e) when (IsPerPeer(e))
-        {
-            Emit(new VoiceKeySkippedEvent(from, e.Message));
+            lock (_gate)
+            {
+                WaitLocked(from, raw);
+            }
             return;
         }
-        catch (Exception e) when (!_stop.IsCancellationRequested)
+        (byte[] SenderKey, byte[] NonceSalt, uint KeyId) k;
+        try
         {
-            Fail(e);
+            var (dh, skip) = await lookup.Check.ConfigureAwait(false);
+            if (skip is not null)
+            {
+                Emit(new VoiceKeySkippedEvent(from, skip.Message, skip));
+                return;
+            }
+            var wrapKey = await _client.Devices.DeriveAsync(dh!, Encoding.UTF8.GetBytes(channel), VoiceCrypto.WrapInfo).ConfigureAwait(false);
+            k = VoiceCrypto.KeyUnwrap(wrapKey, ct, nonce);
+        }
+        catch (CryptographicException)
+        {
+            // A bundle that does not open is dropped: there is no key to use.
             return;
         }
         catch (OperationCanceledException)
         {
             return;
         }
-        (byte[] SenderKey, byte[] NonceSalt, uint KeyId) k;
-        try
+        catch (Exception e) when (!_stop.IsCancellationRequested)
         {
-            k = VoiceCrypto.KeyUnwrap(_client.Identity, dh, channel, ct, nonce);
-        }
-        catch (CryptographicException)
-        {
-            // A bundle that does not open is dropped: there is no key to use.
+            Fail(e);
             return;
         }
         lock (_gate)
@@ -927,12 +1061,20 @@ public sealed class Voice : IAsyncDisposable
                 case "voice_participant_joined":
                     if (raw.TryGetProperty("participant", out var pj) && Participant(pj) is { } joined)
                     {
+                        TakeRecordLocked(pj);
                         _roster[joined.SenderId] = joined;
                         Emit(new VoiceRosterEvent(RosterLocked()));
                     }
                     break;
                 case "voice_participant_left":
                     var left = Str(raw, "public_key");
+                    // The hub tells the actor too: this program's own leave changes nothing here.
+                    if (left == _me)
+                    {
+                        break;
+                    }
+                    _records.Remove(left);
+                    _waiting.Remove(left);
                     foreach (var p in _roster.Values.Where(p => p.PublicKey == left).ToList())
                     {
                         _roster.Remove(p.SenderId);
@@ -951,7 +1093,18 @@ public sealed class Voice : IAsyncDisposable
                     _ = OfferToAsync([.. _roster.Values.Select(p => p.PublicKey).Where(k => k != _me)]);
                     break;
                 case "voice_roster_update":
-                    _roster = Participants(raw, "participants").ToDictionary(p => p.SenderId);
+                    var old = _roster;
+                    _roster = Participants(raw, "participants")
+                        .Select(p => p.DeviceId.Length == 0 && old.TryGetValue(p.SenderId, out var o) && o.PublicKey == p.PublicKey ? p with { DeviceId = o.DeviceId } : p)
+                        .ToDictionary(p => p.SenderId);
+                    // An invisible joiner is announced to no one: the roster is where its record arrives.
+                    if (raw.TryGetProperty("participants", out var entries) && entries.ValueKind == JsonValueKind.Array)
+                    {
+                        foreach (var entry in entries.EnumerateArray())
+                        {
+                            TakeRecordLocked(entry);
+                        }
+                    }
                     Emit(new VoiceRosterEvent(RosterLocked()));
                     break;
                 case "voice_participant_speaking":
@@ -959,19 +1112,27 @@ public sealed class Voice : IAsyncDisposable
                     break;
                 case "voice_key_request":
                     var newcomer = Str(raw, "new_pubkey");
+                    var newDevice = Str(raw, "new_device_id");
                     if (U16(raw, "new_sender_id") is { } nid && !_roster.ContainsKey(nid))
                     {
-                        _roster[nid] = new VoiceParticipant(newcomer, nid);
+                        _roster[nid] = new VoiceParticipant(newcomer, nid, null, newDevice);
                     }
-                    if (newcomer != _me)
+                    if (newcomer.Length > 0 && newcomer != _me && newDevice.Length > 0)
                     {
-                        _ = OfferToAsync([newcomer]);
+                        if (_records.TryGetValue(newcomer, out var joinedWith) && joinedWith.Record.DeviceId == newDevice)
+                        {
+                            _ = OfferToAsync([newcomer]);
+                        }
+                        else
+                        {
+                            WaitLocked(newcomer, null);
+                        }
                     }
                     break;
                 case "voice_key_received":
                     if (U16(raw, "from_sender_id") is { } fid && !_roster.ContainsKey(fid))
                     {
-                        _roster[fid] = new VoiceParticipant(Str(raw, "from_pubkey"), fid);
+                        _roster[fid] = new VoiceParticipant(Str(raw, "from_pubkey"), fid, null, Str(raw, "sender_device_id"));
                     }
                     _ = UnwrapAsync(raw);
                     break;
@@ -1122,7 +1283,43 @@ public sealed class Voice : IAsyncDisposable
         e.ValueKind == JsonValueKind.Array ? [.. e.EnumerateArray().Where(x => x.ValueKind == JsonValueKind.Number).Select(x => x.GetDouble())] : [];
 
     private static VoiceParticipant? Participant(JsonElement e) =>
-        OptStr(e, "public_key") is { } key && U16(e, "sender_id") is { } id ? new VoiceParticipant(key, id, OptStr(e, "display_name")) : null;
+        OptStr(e, "public_key") is { } key && U16(e, "sender_id") is { } id
+            ? new VoiceParticipant(key, id, OptStr(e, "display_name"), ReadRecord(e)?.DeviceId ?? "")
+            : null;
+
+    /// <summary>The device record a participant joined with, as the hub relays it; <see langword="null"/> when absent or malformed.</summary>
+    private static DeviceKeyRecord? ReadRecord(JsonElement e)
+    {
+        if (e.ValueKind != JsonValueKind.Object || !e.TryGetProperty("device_record", out var r) || r.ValueKind != JsonValueKind.Object)
+        {
+            return null;
+        }
+        try
+        {
+            return r.Deserialize<DeviceKeyRecord>(WavvonJson.Options) is { DeviceId.Length: > 0 } record ? record : null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>The control chain a participant joined with; <see langword="null"/> when absent or malformed.</summary>
+    private static List<ControlRecord>? ReadChain(JsonElement e)
+    {
+        if (!e.TryGetProperty("device_chain", out var c) || c.ValueKind != JsonValueKind.Array)
+        {
+            return null;
+        }
+        try
+        {
+            return c.Deserialize<List<ControlRecord>>(WavvonJson.Options);
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
 
     private static List<VoiceParticipant> Participants(JsonElement e, string name) =>
         e.TryGetProperty(name, out var a) && a.ValueKind == JsonValueKind.Array ? [.. a.EnumerateArray().Select(Participant).OfType<VoiceParticipant>()] : [];

@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Channels.Item.Polls
 {
     /// <summary>
@@ -35,40 +36,41 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Polls
         /// <summary>
         /// Newest first. Paged only on hubs advertising `list.cursor.lists`.
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Channels.Item.Polls.Polls&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.PollListItem&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Channels.Item.Polls.Polls>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Channels.Item.Polls.PollsRequestBuilder.PollsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.PollListItem>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Channels.Item.Polls.PollsRequestBuilder.PollsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Channels.Item.Polls.Polls>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Channels.Item.Polls.PollsRequestBuilder.PollsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.PollListItem>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Channels.Item.Polls.PollsRequestBuilder.PollsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Channels.Item.Polls.Polls>(requestInfo, global::Wavvon.Sdk.Generated.Channels.Item.Polls.Polls.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.PollListItem>(requestInfo, global::Wavvon.Sdk.Generated.Models.PollListItem.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>
         /// Also posts a system card message into the channel. At least 2 options required.
         /// </summary>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.Poll"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task PostAsync(global::Wavvon.Sdk.Generated.Channels.Item.Polls.PollsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.Poll?> PostAsync(global::Wavvon.Sdk.Generated.Channels.Item.Polls.PollsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task PostAsync(global::Wavvon.Sdk.Generated.Channels.Item.Polls.PollsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.Poll> PostAsync(global::Wavvon.Sdk.Generated.Channels.Item.Polls.PollsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.Poll>(requestInfo, global::Wavvon.Sdk.Generated.Models.Poll.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Newest first. Paged only on hubs advertising `list.cursor.lists`.
@@ -107,6 +109,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Polls
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }

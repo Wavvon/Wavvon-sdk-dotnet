@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 using Wavvon.Sdk.Generated.Soundboard.Item.Audio;
 using Wavvon.Sdk.Generated.Soundboard.Item.Played;
 namespace Wavvon.Sdk.Generated.Soundboard.Item
@@ -64,22 +65,22 @@ namespace Wavvon.Sdk.Generated.Soundboard.Item
         /// <summary>
         /// Edits in place, so the id and audio stay. `emoji` null or empty clears the icon, as an upload without one. Publishes the hub event `soundboard.clip_updated`. Advertised by the `content.edit` capability.
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.SoundboardClip"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchResponse?> PatchAsync(global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.SoundboardClip?> PatchAsync(global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchResponse> PatchAsync(global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.SoundboardClip> PatchAsync(global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchResponse>(requestInfo, global::Wavvon.Sdk.Generated.Soundboard.Item.SoundboardPatchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.SoundboardClip>(requestInfo, global::Wavvon.Sdk.Generated.Models.SoundboardClip.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Delete a soundboard clip (manage_soundboard)

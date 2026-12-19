@@ -63,37 +63,101 @@ public sealed class AuthSchemeException(string message) : WavvonException(messag
 /// <summary>A webhook request failed verification; answer it with 401 and do nothing else.</summary>
 public sealed class WebhookVerificationException(string message) : WavvonException(message);
 
-/// <summary>The peer has published no DH key on this hub: nothing can be wrapped to it.</summary>
-public sealed class RecipientHasNoKeyException(string publicKey)
-    : WavvonException($"{publicKey} has published no DH key on this hub")
+/// <summary>A control chain that does not verify, or a record that does not extend it (identity-control.md §4-6).</summary>
+public sealed class ControlChainException : WavvonException
 {
-    /// <summary>The peer.</summary>
-    public string PublicKey { get; } = publicKey;
+    /// <summary>Creates the exception.</summary>
+    public ControlChainException(string message) : base($"control chain: {message}") => Detail = message;
+
+    /// <summary>Creates the exception with the exception that caused it.</summary>
+    public ControlChainException(string message, Exception? innerException) : base($"control chain: {message}", innerException) => Detail = message;
+
+    /// <summary>What does not verify.</summary>
+    public string Detail { get; }
 }
 
 /// <summary>
-/// The hub holds a DH key for a peer that differs from the one pinned on first use. It is not used;
-/// <see cref="WavvonClient.AcceptDhKeyAsync"/> re-pins once the program decides to.
+/// A hub served a control chain whose head is below the one already seen: it is behind, or hiding
+/// newer records. The chain is refused and the pin stays.
 /// </summary>
-public sealed class DhKeyChangedException(string publicKey, string pinned, string fetched)
-    : WavvonException($"the DH key of {publicKey} changed since it was pinned")
+public sealed class ControlRollbackException(string identityId, ulong pinnedSequence, ulong servedSequence, string hubUrl = "")
+    : WavvonException($"{(hubUrl.Length > 0 ? hubUrl : "a hub")} served control sequence {servedSequence} for {identityId}, below the {pinnedSequence} already seen")
 {
-    /// <summary>The peer.</summary>
-    public string PublicKey { get; } = publicKey;
+    /// <summary>The identity.</summary>
+    public string IdentityId { get; } = identityId;
 
-    /// <summary>The DH key pinned earlier, hex.</summary>
-    public string Pinned { get; } = pinned;
+    /// <summary>The sequence already seen.</summary>
+    public ulong PinnedSequence { get; } = pinnedSequence;
 
-    /// <summary>The DH key the hub serves now, hex.</summary>
-    public string Fetched { get; } = fetched;
+    /// <summary>The sequence the hub served.</summary>
+    public ulong ServedSequence { get; } = servedSequence;
+
+    /// <summary>The hub that served it; empty for this client's hub.</summary>
+    public string HubUrl { get; } = hubUrl;
 }
 
-/// <summary>The hub served a DH key record the peer did not sign. Never read as "no key".</summary>
-public sealed class DhKeyUnsignedException(string publicKey)
-    : WavvonException($"the DH key record of {publicKey} is not signed by it")
+/// <summary>
+/// Two transfers extend the same head of an identity, possible only with a stolen controller key.
+/// Its devices are refused until the program calls <see cref="Devices.AcceptIdentityHeadAsync"/>.
+/// </summary>
+public sealed class IdentityConflictException(string identityId, string pinnedHead, string fetchedHead)
+    : WavvonException($"two control records extend the same head of {identityId}: an identity conflict")
+{
+    /// <summary>The identity.</summary>
+    public string IdentityId { get; } = identityId;
+
+    /// <summary>The record hash pinned.</summary>
+    public string PinnedHead { get; } = pinnedHead;
+
+    /// <summary>The competing record hash.</summary>
+    public string FetchedHead { get; } = fetchedHead;
+}
+
+/// <summary>
+/// The call needs a program identity (<see cref="ProgramIdentity"/>) and the client signs in with a
+/// bare key (<see cref="Identity.FromSeed(string)"/>). Voice is one such call.
+/// </summary>
+public sealed class NoIdentityControlException()
+    : WavvonException("this needs a program identity (ProgramIdentity.Create or ProgramIdentity.Load), not a bare key");
+
+/// <summary>Only the master device signs the home hub list, and this device is not the master.</summary>
+public sealed class NotMasterException(string what) : WavvonException($"only the master device can {what}")
+{
+    /// <summary>What was asked.</summary>
+    public string What { get; } = what;
+}
+
+/// <summary>
+/// The identity has no home hub yet, so its device key cannot be published and voice waits. The
+/// program names one with <see cref="Devices.PublishHomeHubsAsync"/>; nothing is chosen for it.
+/// </summary>
+public sealed class NoHomeHubException()
+    : WavvonException("choose a home hub first (Devices.PublishHomeHubsAsync): this identity has none");
+
+/// <summary>
+/// The hubs say this device was detached or retired; its key record is refused. A program, which is
+/// its own master, publishes a new device key with <see cref="Devices.PublishDeviceKeyAsync"/>.
+/// </summary>
+public sealed class DeviceDetachedException(string deviceId) : WavvonException($"device {deviceId} was detached")
+{
+    /// <summary>The device.</summary>
+    public string DeviceId { get; } = deviceId;
+}
+
+/// <summary>A device record a peer presented (in a voice roster) does not verify: its chain, its signature or its cert's expiry.</summary>
+public sealed class InvalidDeviceRecordException(string publicKey)
+    : WavvonException($"the device record presented by {publicKey} does not verify")
 {
     /// <summary>The peer.</summary>
     public string PublicKey { get; } = publicKey;
+}
+
+/// <summary>No control chain is known for the identity, so none of its devices can be trusted.</summary>
+public sealed class RecipientHasNoDevicesException(string identityId)
+    : WavvonException($"no control chain is known for {identityId}")
+{
+    /// <summary>The identity.</summary>
+    public string IdentityId { get; } = identityId;
 }
 
 /// <summary>What went wrong in a voice room.</summary>
@@ -122,6 +186,9 @@ public enum VoiceErrorKind
 
     /// <summary>The position has the wrong number of coordinates for its zone.</summary>
     BadPosition,
+
+    /// <summary>A peer's device key cannot be used: it changed since it was pinned, or it names another device than the one that joined.</summary>
+    PeerKeyRefused,
 }
 
 /// <summary>A voice call failed; <see cref="Kind"/> says how.</summary>

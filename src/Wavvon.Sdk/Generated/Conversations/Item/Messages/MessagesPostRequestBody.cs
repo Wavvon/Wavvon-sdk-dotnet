@@ -33,13 +33,21 @@ namespace Wavvon.Sdk.Generated.Conversations.Item.Messages
 #endif
         /// <summary>With a v2 plaintext_signature: the unix time the client signed, within five minutes of the hub&apos;s clock. The hub adopts it.</summary>
         public long? CreatedAt { get; set; }
-        /// <summary>The encrypted_envelope property</summary>
+        /// <summary>One body sealed once, its key wrapped per device. `message_id` is a fresh UUID chosen by the sender and becomes the message id. The hub stores it verbatim and checks only its shape, the signature and the device set.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope? EncryptedEnvelope { get; set; }
+        public global::Wavvon.Sdk.Generated.Models.DmEnvelopeV3? EncryptedEnvelope { get; set; }
 #nullable restore
 #else
-        public global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope EncryptedEnvelope { get; set; }
+        public global::Wavvon.Sdk.Generated.Models.DmEnvelopeV3 EncryptedEnvelope { get; set; }
+#endif
+        /// <summary>With an encrypted_envelope: the device_ids the sender deliberately leaves out of the slots, outside the signed envelope. A device the sender blocked (a known device_id whose key changed, multi-device-dms.md §7) goes here, and the hub accepts the send without a slot for it. Each id must be a live device of a conversation member, as far as this hub knows the lists, must not also have a slot, and may appear once. Ignored without an encrypted_envelope.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? LeftOutDevices { get; set; }
+#nullable restore
+#else
+        public List<string> LeftOutDevices { get; set; }
 #endif
         /// <summary>With a v2 plaintext_signature: the id the client chose and signed. The hub adopts it. Required alongside a signature on a dms.plaintext.v2 hub.</summary>
         public Guid? MessageId { get; set; }
@@ -87,7 +95,8 @@ namespace Wavvon.Sdk.Generated.Conversations.Item.Messages
                 { "attachments", n => { Attachments = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.Attachment>(global::Wavvon.Sdk.Generated.Models.Attachment.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "content", n => { Content = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetLongValue(); } },
-                { "encrypted_envelope", n => { EncryptedEnvelope = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope>(global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope.CreateFromDiscriminatorValue); } },
+                { "encrypted_envelope", n => { EncryptedEnvelope = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.DmEnvelopeV3>(global::Wavvon.Sdk.Generated.Models.DmEnvelopeV3.CreateFromDiscriminatorValue); } },
+                { "left_out_devices", n => { LeftOutDevices = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "message_id", n => { MessageId = n.GetGuidValue(); } },
                 { "plaintext_signature", n => { PlaintextSignature = n.GetStringValue(); } },
                 { "plaintext_signer_cert", n => { PlaintextSignerCert = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.SubkeyCert>(global::Wavvon.Sdk.Generated.Models.SubkeyCert.CreateFromDiscriminatorValue); } },
@@ -103,7 +112,8 @@ namespace Wavvon.Sdk.Generated.Conversations.Item.Messages
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.Attachment>("attachments", Attachments);
             writer.WriteStringValue("content", Content);
             writer.WriteLongValue("created_at", CreatedAt);
-            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope>("encrypted_envelope", EncryptedEnvelope);
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.DmEnvelopeV3>("encrypted_envelope", EncryptedEnvelope);
+            writer.WriteCollectionOfPrimitiveValues<string>("left_out_devices", LeftOutDevices);
             writer.WriteGuidValue("message_id", MessageId);
             writer.WriteStringValue("plaintext_signature", PlaintextSignature);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.SubkeyCert>("plaintext_signer_cert", PlaintextSignerCert);

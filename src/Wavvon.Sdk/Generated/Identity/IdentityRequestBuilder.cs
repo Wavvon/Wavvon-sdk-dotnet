@@ -9,6 +9,7 @@ using System;
 using Wavvon.Sdk.Generated.Identity.DmBlocks;
 using Wavvon.Sdk.Generated.Identity.Item;
 using Wavvon.Sdk.Generated.Identity.Pairing;
+using Wavvon.Sdk.Generated.Identity.RecoveryLookup;
 namespace Wavvon.Sdk.Generated.Identity
 {
     /// <summary>
@@ -26,6 +27,11 @@ namespace Wavvon.Sdk.Generated.Identity
         public global::Wavvon.Sdk.Generated.Identity.Pairing.PairingRequestBuilder Pairing
         {
             get => new global::Wavvon.Sdk.Generated.Identity.Pairing.PairingRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The recoveryLookup property</summary>
+        public global::Wavvon.Sdk.Generated.Identity.RecoveryLookup.RecoveryLookupRequestBuilder RecoveryLookup
+        {
+            get => new global::Wavvon.Sdk.Generated.Identity.RecoveryLookup.RecoveryLookupRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Wavvon.Sdk.Generated.identity.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>

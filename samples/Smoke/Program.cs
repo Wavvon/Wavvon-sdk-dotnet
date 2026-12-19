@@ -12,7 +12,7 @@
 // default postgres://postgres:postgres@localhost:5432), and sets up a role, invite and channel as
 // its owner first.
 //
-// Authenticates as a fresh identity, posts a message, registers a slash command, invokes it, and
+// Authenticates as a fresh program identity, posts a message, registers a slash command, invokes it, and
 // checks that the verified invocation's reply lands in the channel, polls the message back from
 // GET /me/events, and (on a hub with apps.needs) declares permission needs and reads them back.
 // The command name has a random suffix, so the smoke can run again against the same hub.
@@ -50,7 +50,8 @@ internal static class Smoke
     {
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
         var ct = timeout.Token;
-        using var identity = Identity.FromSeed(RandomNumberGenerator.GetBytes(32));
+        // A program identity, as a program would run; REST, webhooks and the socket also accept a bare key.
+        using var identity = ProgramIdentity.Create("sdk smoke");
         using var client = new WavvonClient(new WavvonClientOptions
         {
             HubUrl = hubUrl,

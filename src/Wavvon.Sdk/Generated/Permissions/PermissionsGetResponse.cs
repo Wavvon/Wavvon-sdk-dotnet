@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Permissions
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
@@ -17,10 +18,10 @@ namespace Wavvon.Sdk.Generated.Permissions
         /// <summary>The permissions property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Wavvon.Sdk.Generated.Permissions.PermissionsGetResponse_permissions>? Permissions { get; set; }
+        public List<global::Wavvon.Sdk.Generated.Models.PermissionCatalogueEntry>? Permissions { get; set; }
 #nullable restore
 #else
-        public List<global::Wavvon.Sdk.Generated.Permissions.PermissionsGetResponse_permissions> Permissions { get; set; }
+        public List<global::Wavvon.Sdk.Generated.Models.PermissionCatalogueEntry> Permissions { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Permissions.PermissionsGetResponse"/> and sets the default values.
@@ -47,7 +48,7 @@ namespace Wavvon.Sdk.Generated.Permissions
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "permissions", n => { Permissions = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Permissions.PermissionsGetResponse_permissions>(global::Wavvon.Sdk.Generated.Permissions.PermissionsGetResponse_permissions.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "permissions", n => { Permissions = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.PermissionCatalogueEntry>(global::Wavvon.Sdk.Generated.Models.PermissionCatalogueEntry.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -57,7 +58,7 @@ namespace Wavvon.Sdk.Generated.Permissions
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Permissions.PermissionsGetResponse_permissions>("permissions", Permissions);
+            writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.PermissionCatalogueEntry>("permissions", Permissions);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

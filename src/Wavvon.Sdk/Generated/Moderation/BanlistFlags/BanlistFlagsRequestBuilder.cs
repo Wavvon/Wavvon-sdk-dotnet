@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 using Wavvon.Sdk.Generated.Moderation.BanlistFlags.Item;
 namespace Wavvon.Sdk.Generated.Moderation.BanlistFlags
 {
@@ -48,20 +49,20 @@ namespace Wavvon.Sdk.Generated.Moderation.BanlistFlags
         /// <summary>
         /// Raised by the hub when someone a `soft-flag` source lists is admitted, or when a sync finds a member newly listed. One item per member and source; a dismissed one is not raised again. Advisory: nothing happens to the member. Newest first. Requires the same permission as `/moderation/history/{pubkey}`. Behind `moderation.banlistflags`.
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlags&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.BanlistFlag&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlags>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlagsRequestBuilder.BanlistFlagsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.BanlistFlag>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlagsRequestBuilder.BanlistFlagsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlags>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlagsRequestBuilder.BanlistFlagsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.BanlistFlag>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlagsRequestBuilder.BanlistFlagsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlags>(requestInfo, global::Wavvon.Sdk.Generated.Moderation.BanlistFlags.BanlistFlags.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.BanlistFlag>(requestInfo, global::Wavvon.Sdk.Generated.Models.BanlistFlag.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>

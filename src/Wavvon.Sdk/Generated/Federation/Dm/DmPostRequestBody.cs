@@ -49,13 +49,13 @@ namespace Wavvon.Sdk.Generated.Federation.Dm
 #endif
         /// <summary>The created_at property</summary>
         public long? CreatedAt { get; set; }
-        /// <summary>The encrypted_envelope property</summary>
+        /// <summary>One body sealed once, its key wrapped per device. `message_id` is a fresh UUID chosen by the sender and becomes the message id. The hub stores it verbatim and checks only its shape, the signature and the device set.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope? EncryptedEnvelope { get; set; }
+        public global::Wavvon.Sdk.Generated.Models.DmEnvelopeV3? EncryptedEnvelope { get; set; }
 #nullable restore
 #else
-        public global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope EncryptedEnvelope { get; set; }
+        public global::Wavvon.Sdk.Generated.Models.DmEnvelopeV3 EncryptedEnvelope { get; set; }
 #endif
         /// <summary>The members property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -99,7 +99,7 @@ namespace Wavvon.Sdk.Generated.Federation.Dm
 #else
         public string Signature { get; set; }
 #endif
-        /// <summary>The signer_cert property</summary>
+        /// <summary>Signed by the controller key of the identity&apos;s control chain (wire-format.md). Live when signed in the head&apos;s era or carried by the head.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Wavvon.Sdk.Generated.Models.SubkeyCert? SignerCert { get; set; }
@@ -137,7 +137,7 @@ namespace Wavvon.Sdk.Generated.Federation.Dm
                 { "conv_type", n => { ConvType = n.GetStringValue(); } },
                 { "conversation_id", n => { ConversationId = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetLongValue(); } },
-                { "encrypted_envelope", n => { EncryptedEnvelope = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope>(global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope.CreateFromDiscriminatorValue); } },
+                { "encrypted_envelope", n => { EncryptedEnvelope = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.DmEnvelopeV3>(global::Wavvon.Sdk.Generated.Models.DmEnvelopeV3.CreateFromDiscriminatorValue); } },
                 { "members", n => { Members = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "message_id", n => { MessageId = n.GetStringValue(); } },
                 { "mirror", n => { Mirror = n.GetBoolValue(); } },
@@ -159,7 +159,7 @@ namespace Wavvon.Sdk.Generated.Federation.Dm
             writer.WriteStringValue("conversation_id", ConversationId);
             writer.WriteStringValue("conv_type", ConvType);
             writer.WriteLongValue("created_at", CreatedAt);
-            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.EncryptedDmEnvelope>("encrypted_envelope", EncryptedEnvelope);
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.DmEnvelopeV3>("encrypted_envelope", EncryptedEnvelope);
             writer.WriteCollectionOfPrimitiveValues<string>("members", Members);
             writer.WriteStringValue("message_id", MessageId);
             writer.WriteBoolValue("mirror", Mirror);

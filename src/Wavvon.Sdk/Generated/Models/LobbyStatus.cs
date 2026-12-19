@@ -20,7 +20,7 @@ namespace Wavvon.Sdk.Generated.Models
         public long? EnteredAt { get; set; }
         /// <summary>The required_level property</summary>
         public int? RequiredLevel { get; set; }
-        /// <summary>The status property</summary>
+        /// <summary>`lobby` while the session is confined to the lobby and the level is unmet; `member` otherwise. It follows the session&apos;s scope: asking with the level met (or the floor lowered) releases a confined session, so a client never sees `member` while member routes still answer 403 `lobby_scope_confined`.</summary>
         public global::Wavvon.Sdk.Generated.Models.LobbyStatus_status? Status { get; set; }
         /// <summary>The welcome_md property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
