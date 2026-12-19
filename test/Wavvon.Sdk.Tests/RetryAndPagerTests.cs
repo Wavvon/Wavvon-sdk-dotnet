@@ -79,6 +79,58 @@ public sealed class RetryTests
     }
 
     [Fact]
+    public void RepeatsOnlyIdempotentMethodsAfterALostAnswer()
+    {
+        Assert.False(RetryPolicy.RepeatsAfterLoss(HttpMethod.Post));
+        Assert.False(RetryPolicy.RepeatsAfterLoss(HttpMethod.Patch));
+        Assert.All([HttpMethod.Get, HttpMethod.Head, HttpMethod.Put, HttpMethod.Delete, HttpMethod.Options], m => Assert.True(RetryPolicy.RepeatsAfterLoss(m)));
+    }
+
+    private static Task<HttpResponseMessage> SendOnce(Func<CancellationToken, Task<HttpResponseMessage>> attempt, RetryOptions? options = null) =>
+        RetryPolicy.SendAsync(attempt, options ?? Fast.Retry, () => 1, repeatAfterLoss: false, TestContext.Current.CancellationToken);
+
+    [Fact]
+    public async Task ANonIdempotentRequestIsRetriedAfter429()
+    {
+        var statuses = new Queue<HttpStatusCode>([HttpStatusCode.TooManyRequests, HttpStatusCode.Created]);
+        using var response = await SendOnce(_ => Task.FromResult(new HttpResponseMessage(statuses.Dequeue())));
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task ANonIdempotentRequestIsNotRepeatedAfter5xx()
+    {
+        var calls = 0;
+        var e = await Assert.ThrowsAsync<HubUnavailableException>(() => SendOnce(_ =>
+        {
+            calls++;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadGateway));
+        }));
+        Assert.Equal(HttpStatusCode.BadGateway, e.LastStatus);
+        Assert.Equal(1, calls);
+    }
+
+    [Fact]
+    public async Task ANonIdempotentRequestIsNotRepeatedAfterANetworkErrorOrTimeout()
+    {
+        var calls = 0;
+        await Assert.ThrowsAsync<HubUnavailableException>(() => SendOnce(_ =>
+        {
+            calls++;
+            throw new HttpRequestException("connection reset");
+        }));
+        Assert.Equal(1, calls);
+        calls = 0;
+        await Assert.ThrowsAsync<HubUnavailableException>(() => SendOnce(async ct =>
+        {
+            calls++;
+            await Task.Delay(Timeout.Infinite, ct);
+            return new HttpResponseMessage(HttpStatusCode.OK);
+        }, Fast.Retry with { Timeout = TimeSpan.FromMilliseconds(20) }));
+        Assert.Equal(1, calls);
+    }
+
+    [Fact]
     public async Task CallerCancellationIsNotRetried()
     {
         using var cts = new CancellationTokenSource();
