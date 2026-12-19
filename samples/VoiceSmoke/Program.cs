@@ -3,13 +3,16 @@
 // row. Nothing is played. Without an Opus encoder the frames are fixed 20 ms TOC bytes with a
 // numbered payload; the hub relays them sealed and never decodes them.
 //
-//   WAVVON_SMOKE_HUB=http://localhost:3400 [WAVVON_SMOKE_SEED=<64 hex>] dotnet run --project samples/VoiceSmoke
+//   WAVVON_SMOKE_HUB=http://localhost:3400 WAVVON_SMOKE_KEYS=<key file> dotnet run --project samples/VoiceSmoke
 //
-// The seed identity (default 5a repeated) must be a hub owner, so it can create the channel and
-// mint the invite the second identity joins with.
+// Voice needs program identities (a control chain and a device key), never a bare key. The key
+// file (wavvon.identity-keys, as ProgramIdentity.KeyFileJson writes it) holds the owner: its
+// identity id must be the hub's WAVVON_OWNER_PUBKEY, so it can create the channel and mint the
+// invite the second identity joins with. Without the file one is created and the smoke stops
+// after printing the identity id to start the hub with. Each side names this hub as its home hub
+// before joining, which publishes its device key.
 
 using System.Buffers.Binary;
-using System.Security.Cryptography;
 using Wavvon.Sdk;
 using Wavvon.Sdk.Generated.Channels;
 using Wavvon.Sdk.Generated.Invites;
@@ -22,15 +25,31 @@ if (string.IsNullOrEmpty(hub))
 }
 var hubUrl = new Uri(hub);
 
-using var aId = Identity.FromSeed(Environment.GetEnvironmentVariable("WAVVON_SMOKE_SEED") ?? string.Concat(Enumerable.Repeat("5a", 32)));
+var keys = Environment.GetEnvironmentVariable("WAVVON_SMOKE_KEYS");
+if (string.IsNullOrEmpty(keys))
+{
+    Console.Error.WriteLine("set WAVVON_SMOKE_KEYS to the owner's key file");
+    return 2;
+}
+if (!File.Exists(keys))
+{
+    using var created = ProgramIdentity.Create("voice smoke owner");
+    await File.WriteAllTextAsync(keys, created.KeyFileJson());
+    Console.WriteLine($"wrote {keys}: start the hub with WAVVON_OWNER_PUBKEY={created.IdentityId} and run again");
+    return 2;
+}
+using var aId = ProgramIdentity.Load(await File.ReadAllTextAsync(keys));
 using var a = new WavvonClient(new WavvonClientOptions { HubUrl = hubUrl, Identity = aId });
 await a.LoginAsync();
-using var bId = Identity.FromSeed(RandomNumberGenerator.GetBytes(32));
-var invite = await a.Rest.Invites.PostAsync(new InvitesPostRequestBody { BoundPubkey = bId.PublicKey });
+using var bId = ProgramIdentity.Create("voice smoke guest");
+var invite = await a.Rest.Invites.PostAsync(new InvitesPostRequestBody { BoundPubkey = bId.IdentityId });
 using var b = new WavvonClient(new WavvonClientOptions { HubUrl = hubUrl, Identity = bId, InviteCode = invite!.Code });
 await b.LoginAsync();
-var aKey = aId.PublicKey;
-var bKey = bId.PublicKey;
+// The roster and the frames name identities, not subkeys.
+var aKey = aId.IdentityId;
+var bKey = bId.IdentityId;
+await a.Devices.PublishHomeHubsAsync([hubUrl.AbsoluteUri]);
+await b.Devices.PublishHomeHubsAsync([hubUrl.AbsoluteUri]);
 
 var channel = await a.Rest.Channels.PostAsync(new ChannelsPostRequestBody { Name = $"voice-smoke-{bKey[..6]}", ChannelType = "voice" });
 var channelId = channel!.Id!;

@@ -96,7 +96,9 @@ A fuller one is [samples/EchoBot](samples/EchoBot/Program.cs).
 | Outgoing webhook receiver | `WebhookVerifier.VerifyOutgoingWebhook` |
 | Mini-app host | `EventConnection.AnnounceAppAsync`, `DismissAppAsync`, `SendMiniAppMessageAsync` |
 | Voice: join a room, send and receive end-to-end encrypted Opus, proximity zones | `client.JoinVoiceAsync(channelId)` -> `Voice.SendOpusAsync`, `ReadAllAsync`, `SetPosition` |
-| DH key for voice: publish, fetch, verify, pin on first use | `PublishDhKeyAsync`, `PeerDhKeyAsync`, `AcceptDhKeyAsync`, `IDhPinStore` |
+| Program identity: a control chain with this program as its only device, saved as a `wavvon.identity-keys` file | `ProgramIdentity.Create`, `Load`, `KeyFileJson` |
+| Home hubs and the device key voice uses, published only when you call | `client.Devices.PublishHomeHubsAsync`, `PublishDeviceKeyAsync` |
+| Peers' chains and device keys checked and pinned (rollback refused, changes announced) | `client.Devices.Changed`, `AcceptIdentityHeadAsync`, `AcceptDeviceKeyAsync`, `IStateStore` |
 
 Request and response bodies of `client.Rest` are Kiota's generated classes,
 named after the spec (`ProfilePutRequestBody`, `AppCommandDef`).
@@ -106,6 +108,31 @@ day it is regenerated.
 The verifiers take headers as a `Func<string, string?>` and the body as raw
 bytes, so they work with any web framework: in ASP.NET Core,
 `name => request.Headers[name]`.
+
+## Voice needs a program identity
+
+A bare key (`Identity.FromSeed`) signs in for REST, webhooks and the socket.
+Voice needs more: the hub wraps voice keys to a device key certified by the
+identity's control chain, so `JoinVoiceAsync` throws
+`NoIdentityControlException` for a bare key.
+
+```csharp
+// First run: create the identity and keep the file. It holds private keys.
+using var identity = ProgramIdentity.Create("my bot");
+File.WriteAllText("bot.keys.json", identity.KeyFileJson());
+// Later runs: ProgramIdentity.Load(File.ReadAllText("bot.keys.json"))
+
+using var client = new WavvonClient(new WavvonClientOptions { HubUrl = hubUrl, Identity = identity });
+await client.Devices.PublishHomeHubsAsync([hubUrl.AbsoluteUri]); // once, before voice
+await using var voice = await client.JoinVoiceAsync(channelId);
+```
+
+The identity a hub sees is `identity.IdentityId`; `identity.PublicKey` is
+this device's subkey. The program is the only device and holds its own
+controller key, with no recovery set up. Pins (peers' chains and device keys)
+and this device's DH secret live in an `IStateStore` (`StateStore` option;
+in memory by default, so give it a persistent one to keep the device key and
+the pins across restarts).
 
 ## Capabilities each feature needs
 
@@ -121,7 +148,8 @@ advertise throws `UnsupportedByHubException`.
 | Paging `GET /users`, `/conversations/{id}/messages`, `/admin/reports` | `list.cursor` |
 | Paging bans, mutes, invites, pending, conversations, pins, polls | `list.cursor.lists` |
 | `PingMessage` / `PongEvent` over the socket | `ws.ping` |
-| `JoinVoiceAsync` | `channels.voice` and `voice.webrtc` |
+| `JoinVoiceAsync` | `channels.voice`, `voice.webrtc` and `voice.devicekeys` |
+| `PublishDeviceKeyAsync` (and so the first `JoinVoiceAsync`) | `identity.control` and `dms.devices` |
 
 Login, REST, the socket and polling need no capability.
 
@@ -145,15 +173,20 @@ Login, REST, the socket and polling need no capability.
   profile before `Connect()`: the hub only pushes and replays events on a
   socket opened by a registered app.
 - **The seed stays with you.** No call sends a seed or private key anywhere.
+- **Nothing about your identity is published behind your back.** Home hubs and
+  the device key are written only by `PublishHomeHubsAsync` and
+  `PublishDeviceKeyAsync` (or the first `JoinVoiceAsync` after you named home
+  hubs).
 
 ## Conformance
 
 Every signed byte sequence is checked against the shared wire vectors in
 Wavvon-server (`crates/identity/wire-vectors.json`, format 1): the auth
 challenge, the Ed25519 dispatch signature, the outgoing-webhook HKDF +
-HMAC, the DH key derivation and record, and the voice key wrap and packet
-seal. CI reads them from Wavvon-server at commit
-`78ff4aab3ba905ef4480d02d47f24d63762cc697`.
+HMAC, the control chain (genesis, transfer, recovery with its evidence), the
+subkey cert, the home hub list, the device DH key record, and the voice key
+wrap (v2, device to device) and packet seal. CI reads them from Wavvon-server
+at commit `e079a4bcd31cb0a13e2631899c6a719dcb27c126`.
 
 The REST client was generated from Wavvon-docs at the commit in
 [src/Wavvon.Sdk/Generated/SPEC_COMMIT](src/Wavvon.Sdk/Generated/SPEC_COMMIT).
