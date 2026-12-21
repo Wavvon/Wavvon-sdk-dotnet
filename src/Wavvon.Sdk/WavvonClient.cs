@@ -336,13 +336,11 @@ public sealed class WavvonClient : IDisposable
     /// <summary>
     /// Joins the channel's voice room on a socket of its own with this device's key record and control
     /// chain, and opens the audio session. One room per client: the hub allows one per identity. Voice
-    /// keys are wrapped to device keys, so this needs a <see cref="ProgramIdentity"/> whose home hub is
-    /// named (<see cref="Devices.PublishHomeHubsAsync"/>); the device key is published here if it was
-    /// not yet (<see cref="Devices.EnsurePublishedAsync"/>). Needs the hub capabilities
+    /// keys are wrapped to device keys, so this needs a <see cref="ProgramIdentity"/>; no home hub is
+    /// needed, the record travels inline (<see cref="Devices.VoiceRecordAsync"/>). Needs the hub capabilities
     /// <c>channels.voice</c>, <c>voice.webrtc</c> and <c>voice.devicekeys</c>.
     /// </summary>
     /// <exception cref="NoIdentityControlException">The client signs in with a bare key.</exception>
-    /// <exception cref="NoHomeHubException">The identity has no home hub yet.</exception>
     /// <exception cref="UnsupportedByHubException">The hub lacks one of them.</exception>
     /// <exception cref="VoiceException">The hub refused the join, or the audio session did not open.</exception>
     public async Task<Voice> JoinVoiceAsync(string channelId, CancellationToken cancellationToken = default)
@@ -357,8 +355,8 @@ public sealed class WavvonClient : IDisposable
             throw new NoIdentityControlException();
         }
         // Without a record nobody wraps a voice key to this program and it cannot unwrap theirs: it
-        // would be deaf and mute.
-        var record = await Devices.EnsurePublishedAsync(cancellationToken).ConfigureAwait(false);
+        // would be deaf and mute. No home hub is needed for it.
+        var record = await Devices.VoiceRecordAsync(cancellationToken).ConfigureAwait(false);
         // A socket of its own: the hub ties the room to the connection.
         var voice = new Voice(this, Connect(), channelId, record);
         try

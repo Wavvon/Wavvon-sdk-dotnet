@@ -128,7 +128,7 @@ public sealed class NotMasterException(string what) : WavvonException($"only the
 }
 
 /// <summary>
-/// The identity has no home hub yet, so its device key cannot be published and voice waits. The
+/// The identity has no home hub yet, so its device key cannot be published and DMs wait. The
 /// program names one with <see cref="Devices.PublishHomeHubsAsync"/>; nothing is chosen for it.
 /// </summary>
 public sealed class NoHomeHubException()

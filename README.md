@@ -97,7 +97,7 @@ A fuller one is [samples/EchoBot](samples/EchoBot/Program.cs).
 | Mini-app host | `EventConnection.AnnounceAppAsync`, `DismissAppAsync`, `SendMiniAppMessageAsync` |
 | Voice: join a room, send and receive end-to-end encrypted Opus, proximity zones | `client.JoinVoiceAsync(channelId)` -> `Voice.SendOpusAsync`, `ReadAllAsync`, `SetPosition` |
 | Program identity: a control chain with this program as its only device, saved as a `wavvon.identity-keys` file | `ProgramIdentity.Create`, `Load`, `KeyFileJson` |
-| Home hubs and the device key voice uses, published only when you call | `client.Devices.PublishHomeHubsAsync`, `PublishDeviceKeyAsync` |
+| Home hubs and the device key, published only when you call (voice needs neither: its record travels in the join) | `client.Devices.PublishHomeHubsAsync`, `PublishDeviceKeyAsync` |
 | Peers' chains and device keys checked and pinned (rollback refused, changes announced) | `client.Devices.Changed`, `AcceptIdentityHeadAsync`, `AcceptDeviceKeyAsync`, `IStateStore` |
 
 Request and response bodies of `client.Rest` are Kiota's generated classes,

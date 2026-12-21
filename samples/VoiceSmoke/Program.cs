@@ -49,7 +49,7 @@ await b.LoginAsync();
 var aKey = aId.IdentityId;
 var bKey = bId.IdentityId;
 await a.Devices.PublishHomeHubsAsync([hubUrl.AbsoluteUri]);
-await b.Devices.PublishHomeHubsAsync([hubUrl.AbsoluteUri]);
+// B names no home hub: voice needs none.
 
 var channel = await a.Rest.Channels.PostAsync(new ChannelsPostRequestBody { Name = $"voice-smoke-{bKey[..6]}", ChannelType = "voice" });
 var channelId = channel!.Id!;
