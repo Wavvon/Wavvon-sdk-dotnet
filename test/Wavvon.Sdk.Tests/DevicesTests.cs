@@ -81,7 +81,10 @@ public sealed class DevicesTests
         using var identity = ProgramIdentity.Create("bot");
         using var client = Client(hub, identity);
         await Assert.ThrowsAsync<NoHomeHubException>(() => client.Devices.EnsurePublishedAsync(TestContext.Current.CancellationToken));
-        await Assert.ThrowsAsync<NoHomeHubException>(() => client.JoinVoiceAsync("c", TestContext.Current.CancellationToken));
+        // Voice needs no home hub: its record is signed and checked against the own chain, never published.
+        var record = await client.Devices.VoiceRecordAsync(TestContext.Current.CancellationToken);
+        Assert.Equal(identity.IdentityId, record.IdentityId);
+        Assert.True(Wire.VerifyDeviceKeyRecord(record, identity.Chain));
         Assert.DoesNotContain(hub.Calls, c => c.Method != "GET" && c.Path.StartsWith("/identity/", StringComparison.Ordinal));
     }
 

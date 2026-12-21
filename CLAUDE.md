@@ -90,8 +90,9 @@ Actions workflow files: explain choices in the commit message.
   a server-side change first. Never model a bot as an account or send
   `is_bot`. Tier 1 is community-axis only (no DMs E2E, pairing, recovery calls).
   Home hubs and the device key are published only by an explicit call (or
-  the first voice join after the program named its home hubs), never on
-  their own.
+  a voice join once the program named its home hubs), never on their own.
+  Voice never needs a home hub: the device record travels inline in
+  `voice_join` (`Devices.VoiceRecordAsync`).
 
 Code is authoritative over docs. When they disagree, follow the hub code and
 report the doc bug to Wavvon-docs.

@@ -99,8 +99,8 @@ public sealed record DeviceKeyChangedEvent(string IdentityId, string DeviceId, s
 /// <remarks>
 /// Nothing here runs on its own. The program names its home hubs with
 /// <see cref="PublishHomeHubsAsync"/> and publishes its device key with
-/// <see cref="PublishDeviceKeyAsync"/> (voice calls <see cref="EnsurePublishedAsync"/>, which
-/// throws <see cref="NoHomeHubException"/> until a home hub is named).
+/// <see cref="PublishDeviceKeyAsync"/>, which throws <see cref="NoHomeHubException"/> until a home
+/// hub is named. Voice needs no home hub (<see cref="VoiceRecordAsync"/>).
 /// </remarks>
 public sealed class Devices : IDisposable
 {
@@ -380,6 +380,31 @@ public sealed class Devices : IDisposable
     /// <exception cref="DeviceDetachedException">The hubs say this device was detached or retired.</exception>
     /// <exception cref="UnsupportedByHubException">The hub lacks <c>identity.control</c> or <c>dms.devices</c>.</exception>
     public Task<DeviceKeyRecord> PublishDeviceKeyAsync(CancellationToken cancellationToken = default) => PublishAsync(true, cancellationToken);
+
+    /// <summary>
+    /// The record a voice join carries. Voice needs no home hub: the record travels inline in
+    /// <c>voice_join</c>, and the hub and every peer check it against the chain sent with it. With a
+    /// home hub it is also published, as for DMs; without one it is only checked against the own chain.
+    /// </summary>
+    /// <exception cref="NoIdentityControlException">The client signs in with a bare key.</exception>
+    /// <exception cref="DeviceDetachedException">This device's cert is no longer live, or the hubs say it was detached or retired.</exception>
+    /// <exception cref="UnsupportedByHubException">The hub lacks <c>identity.control</c> or <c>dms.devices</c>.</exception>
+    public async Task<DeviceKeyRecord> VoiceRecordAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            return await EnsurePublishedAsync(cancellationToken).ConfigureAwait(false);
+        }
+        catch (NoHomeHubException)
+        {
+        }
+        var ident = Ident;
+        if (!ident.Chain.CertIsLive(ident.Cert))
+        {
+            throw new DeviceDetachedException((await OwnKeyAsync().ConfigureAwait(false)).DeviceId);
+        }
+        return await OwnRecordAsync().ConfigureAwait(false);
+    }
 
     private async Task<DeviceKeyRecord> PublishAsync(bool refresh, CancellationToken ct)
     {
