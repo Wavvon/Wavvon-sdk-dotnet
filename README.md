@@ -123,7 +123,6 @@ File.WriteAllText("bot.keys.json", identity.KeyFileJson());
 // Later runs: ProgramIdentity.Load(File.ReadAllText("bot.keys.json"))
 
 using var client = new WavvonClient(new WavvonClientOptions { HubUrl = hubUrl, Identity = identity });
-await client.Devices.PublishHomeHubsAsync([hubUrl.AbsoluteUri]); // once, before voice
 await using var voice = await client.JoinVoiceAsync(channelId);
 ```
 
