@@ -54,8 +54,14 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string RequestHash { get; set; }
 #endif
-        /// <summary>The state property</summary>
-        public global::Wavvon.Sdk.Generated.Models.RecoveryRequestView_state? State { get; set; }
+        /// <summary>Known values: `open`, `cancelled`, `void`, `completed`, `expired`. A newer hub may add a value: read an unknown one as not open.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? State { get; set; }
+#nullable restore
+#else
+        public string State { get; set; }
+#endif
         /// <summary>The threshold property</summary>
         public int? Threshold { get; set; }
         /// <summary>The vouch property</summary>
@@ -111,7 +117,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "proven_factor_ids", n => { ProvenFactorIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "request", n => { Request = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.RecoveryRequest>(global::Wavvon.Sdk.Generated.Models.RecoveryRequest.CreateFromDiscriminatorValue); } },
                 { "request_hash", n => { RequestHash = n.GetStringValue(); } },
-                { "state", n => { State = n.GetEnumValue<global::Wavvon.Sdk.Generated.Models.RecoveryRequestView_state>(); } },
+                { "state", n => { State = n.GetStringValue(); } },
                 { "threshold", n => { Threshold = n.GetIntValue(); } },
                 { "vouch", n => { Vouch = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.RecoveryVouch>(global::Wavvon.Sdk.Generated.Models.RecoveryVouch.CreateFromDiscriminatorValue); } },
                 { "wait_ends_at", n => { WaitEndsAt = n.GetLongValue(); } },
@@ -134,7 +140,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteCollectionOfPrimitiveValues<string>("proven_factor_ids", ProvenFactorIds);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.RecoveryRequest>("request", Request);
             writer.WriteStringValue("request_hash", RequestHash);
-            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Models.RecoveryRequestView_state>("state", State);
+            writer.WriteStringValue("state", State);
             writer.WriteIntValue("threshold", Threshold);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.RecoveryVouch>("vouch", Vouch);
             writer.WriteLongValue("wait_ends_at", WaitEndsAt);

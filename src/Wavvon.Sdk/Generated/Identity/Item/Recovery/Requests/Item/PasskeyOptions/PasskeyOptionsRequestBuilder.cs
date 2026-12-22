@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Identity.Item.Recovery.Requests.Item.PasskeyOptions
 {
     /// <summary>
@@ -35,20 +36,20 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Recovery.Requests.Item.PasskeyOptio
         /// <summary>
         /// The credentials the policy registers at this hub and the request&apos;s challenge (base64url).
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Requests.Item.PasskeyOptions.PasskeyOptionsGetResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyOptions"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Requests.Item.PasskeyOptions.PasskeyOptionsGetResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyOptions?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Requests.Item.PasskeyOptions.PasskeyOptionsGetResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyOptions> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Requests.Item.PasskeyOptions.PasskeyOptionsGetResponse>(requestInfo, global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Requests.Item.PasskeyOptions.PasskeyOptionsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyOptions>(requestInfo, global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyOptions.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// The credentials the policy registers at this hub and the request&apos;s challenge (base64url).

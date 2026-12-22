@@ -47,6 +47,14 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Messages
 #else
         public string ReplyTo { get; set; }
 #endif
+        /// <summary>A sticker the owning hub holds, from `POST /alliances/{alliance_id}/channels/{channel_id}/stickers` (`alliance.stickers`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? StickerId { get; set; }
+#nullable restore
+#else
+        public string StickerId { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Messages.MessagesPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -76,6 +84,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Messages
                 { "content", n => { Content = n.GetStringValue(); } },
                 { "game", n => { Game = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.GameLaunchCard>(global::Wavvon.Sdk.Generated.Models.GameLaunchCard.CreateFromDiscriminatorValue); } },
                 { "reply_to", n => { ReplyTo = n.GetStringValue(); } },
+                { "sticker_id", n => { StickerId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -89,6 +98,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Messages
             writer.WriteStringValue("content", Content);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.GameLaunchCard>("game", Game);
             writer.WriteStringValue("reply_to", ReplyTo);
+            writer.WriteStringValue("sticker_id", StickerId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

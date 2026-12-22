@@ -20,10 +20,10 @@ namespace Wavvon.Sdk.Generated.Models
         /// <summary>The factors property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Wavvon.Sdk.Generated.Models.RecoveryPolicy_factors>? Factors { get; set; }
+        public List<global::Wavvon.Sdk.Generated.Models.RecoveryFactor>? Factors { get; set; }
 #nullable restore
 #else
-        public List<global::Wavvon.Sdk.Generated.Models.RecoveryPolicy_factors> Factors { get; set; }
+        public List<global::Wavvon.Sdk.Generated.Models.RecoveryFactor> Factors { get; set; }
 #endif
         /// <summary>The home_hubs property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -83,7 +83,7 @@ namespace Wavvon.Sdk.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "control_seq", n => { ControlSeq = n.GetLongValue(); } },
-                { "factors", n => { Factors = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryPolicy_factors>(global::Wavvon.Sdk.Generated.Models.RecoveryPolicy_factors.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "factors", n => { Factors = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryFactor>(global::Wavvon.Sdk.Generated.Models.RecoveryFactor.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "home_hubs", n => { HomeHubs = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryPolicy_home_hubs>(global::Wavvon.Sdk.Generated.Models.RecoveryPolicy_home_hubs.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "identity_id", n => { IdentityId = n.GetStringValue(); } },
                 { "issued_at", n => { IssuedAt = n.GetLongValue(); } },
@@ -101,7 +101,7 @@ namespace Wavvon.Sdk.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("control_seq", ControlSeq);
-            writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryPolicy_factors>("factors", Factors);
+            writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryFactor>("factors", Factors);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryPolicy_home_hubs>("home_hubs", HomeHubs);
             writer.WriteStringValue("identity_id", IdentityId);
             writer.WriteLongValue("issued_at", IssuedAt);

@@ -25,8 +25,14 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string By { get; set; }
 #endif
-        /// <summary>The kind property</summary>
-        public global::Wavvon.Sdk.Generated.Models.MemberExit_kind? Kind { get; set; }
+        /// <summary>Known values: `left`, `kicked`, `banned`. A newer hub may add a value: read an unknown one as the member is gone.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Kind { get; set; }
+#nullable restore
+#else
+        public string Kind { get; set; }
+#endif
         /// <summary>The ban reason, while the ban stands</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -62,7 +68,7 @@ namespace Wavvon.Sdk.Generated.Models
             {
                 { "at", n => { At = n.GetLongValue(); } },
                 { "by", n => { By = n.GetStringValue(); } },
-                { "kind", n => { Kind = n.GetEnumValue<global::Wavvon.Sdk.Generated.Models.MemberExit_kind>(); } },
+                { "kind", n => { Kind = n.GetStringValue(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
             };
         }
@@ -75,7 +81,7 @@ namespace Wavvon.Sdk.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("at", At);
             writer.WriteStringValue("by", By);
-            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Models.MemberExit_kind>("kind", Kind);
+            writer.WriteStringValue("kind", Kind);
             writer.WriteStringValue("reason", Reason);
             writer.WriteAdditionalData(AdditionalData);
         }

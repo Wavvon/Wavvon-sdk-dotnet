@@ -35,7 +35,7 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string Signature { get; set; }
 #endif
-        /// <summary>The subkey_pubkey property</summary>
+        /// <summary>The revoked device key, 64 lowercase hex.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SubkeyPubkey { get; set; }

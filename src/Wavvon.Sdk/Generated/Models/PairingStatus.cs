@@ -39,8 +39,14 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string HistorySha256 { get; set; }
 #endif
-        /// <summary>The state property</summary>
-        public global::Wavvon.Sdk.Generated.Models.PairingStatus_state? State { get; set; }
+        /// <summary>Known values: `pending`, `claimed`, `complete`, `expired`. A newer hub may add a value: read an unknown one as not complete.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? State { get; set; }
+#nullable restore
+#else
+        public string State { get; set; }
+#endif
         /// <summary>The subkey_pubkey property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,7 +99,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "cert", n => { Cert = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.SubkeyCert>(global::Wavvon.Sdk.Generated.Models.SubkeyCert.CreateFromDiscriminatorValue); } },
                 { "device_label", n => { DeviceLabel = n.GetStringValue(); } },
                 { "history_sha256", n => { HistorySha256 = n.GetStringValue(); } },
-                { "state", n => { State = n.GetEnumValue<global::Wavvon.Sdk.Generated.Models.PairingStatus_state>(); } },
+                { "state", n => { State = n.GetStringValue(); } },
                 { "subkey_pubkey", n => { SubkeyPubkey = n.GetStringValue(); } },
                 { "wrapped_blob_key_hex", n => { WrappedBlobKeyHex = n.GetStringValue(); } },
                 { "wrapped_history_key_hex", n => { WrappedHistoryKeyHex = n.GetStringValue(); } },
@@ -109,7 +115,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.SubkeyCert>("cert", Cert);
             writer.WriteStringValue("device_label", DeviceLabel);
             writer.WriteStringValue("history_sha256", HistorySha256);
-            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Models.PairingStatus_state>("state", State);
+            writer.WriteStringValue("state", State);
             writer.WriteStringValue("subkey_pubkey", SubkeyPubkey);
             writer.WriteStringValue("wrapped_blob_key_hex", WrappedBlobKeyHex);
             writer.WriteStringValue("wrapped_history_key_hex", WrappedHistoryKeyHex);

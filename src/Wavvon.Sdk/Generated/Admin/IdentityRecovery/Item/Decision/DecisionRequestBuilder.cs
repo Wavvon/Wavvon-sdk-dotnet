@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Admin.IdentityRecovery.Item.Decision
 {
     /// <summary>
@@ -35,22 +36,22 @@ namespace Wavvon.Sdk.Generated.Admin.IdentityRecovery.Item.Decision
         /// <summary>
         /// Needs `identity.recovery.approve`. An approval is a hub-signed attestation kept here and forwarded to the other home hubs; a decline is only recorded.
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Admin.IdentityRecovery.Item.Decision.DecisionPostResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.AdminRecoveryDecision"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Admin.IdentityRecovery.Item.Decision.DecisionPostResponse?> PostAsync(global::Wavvon.Sdk.Generated.Admin.IdentityRecovery.Item.Decision.DecisionPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.AdminRecoveryDecision?> PostAsync(global::Wavvon.Sdk.Generated.Admin.IdentityRecovery.Item.Decision.DecisionPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Admin.IdentityRecovery.Item.Decision.DecisionPostResponse> PostAsync(global::Wavvon.Sdk.Generated.Admin.IdentityRecovery.Item.Decision.DecisionPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.AdminRecoveryDecision> PostAsync(global::Wavvon.Sdk.Generated.Admin.IdentityRecovery.Item.Decision.DecisionPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Admin.IdentityRecovery.Item.Decision.DecisionPostResponse>(requestInfo, global::Wavvon.Sdk.Generated.Admin.IdentityRecovery.Item.Decision.DecisionPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.AdminRecoveryDecision>(requestInfo, global::Wavvon.Sdk.Generated.Models.AdminRecoveryDecision.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Needs `identity.recovery.approve`. An approval is a hub-signed attestation kept here and forwarded to the other home hubs; a decline is only recorded.

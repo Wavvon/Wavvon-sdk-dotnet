@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Wavvon.Sdk.Generated.Models
 {
+    /// <summary>
+    /// `GET /me`. Required lists only what v0.2.0 already sent; the profile fields added since(pronouns, status, activities, colours, cover, favourite hubs and the privacy switches,birthday) are absent on an older hub, which a client reads as unset.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MeInfo : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>The accent_color property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

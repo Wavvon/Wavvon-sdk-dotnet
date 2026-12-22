@@ -17,6 +17,7 @@ using Wavvon.Sdk.Generated.Alliances.Item.People;
 using Wavvon.Sdk.Generated.Alliances.Item.PeopleVisibility;
 using Wavvon.Sdk.Generated.Alliances.Item.PushInvite;
 using Wavvon.Sdk.Generated.Alliances.Item.Roles;
+using Wavvon.Sdk.Generated.Alliances.Item.Stickers;
 using Wavvon.Sdk.Generated.Alliances.Item.Uploads;
 using Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant;
 using Wavvon.Sdk.Generated.Models;
@@ -72,6 +73,11 @@ namespace Wavvon.Sdk.Generated.Alliances.Item
         public global::Wavvon.Sdk.Generated.Alliances.Item.Roles.RolesRequestBuilder Roles
         {
             get => new global::Wavvon.Sdk.Generated.Alliances.Item.Roles.RolesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The stickers property</summary>
+        public global::Wavvon.Sdk.Generated.Alliances.Item.Stickers.StickersRequestBuilder Stickers
+        {
+            get => new global::Wavvon.Sdk.Generated.Alliances.Item.Stickers.StickersRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The uploads property</summary>
         public global::Wavvon.Sdk.Generated.Alliances.Item.Uploads.UploadsRequestBuilder Uploads

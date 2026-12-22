@@ -20,8 +20,14 @@ namespace Wavvon.Sdk.Generated.Models
         public long? EnteredAt { get; set; }
         /// <summary>The required_level property</summary>
         public int? RequiredLevel { get; set; }
-        /// <summary>`lobby` while the session is confined to the lobby and the level is unmet; `member` otherwise. It follows the session&apos;s scope: asking with the level met (or the floor lowered) releases a confined session, so a client never sees `member` while member routes still answer 403 `lobby_scope_confined`.</summary>
-        public global::Wavvon.Sdk.Generated.Models.LobbyStatus_status? Status { get; set; }
+        /// <summary>`lobby` while the session is confined to the lobby and the level is unmet; `member` otherwise. It follows the session&apos;s scope: asking with the level met (or the floor lowered) releases a confined session, so a client never sees `member` while member routes still answer 403 `lobby_scope_confined`. Known values: `lobby`, `member`. A newer hub may add a value: read an unknown one as not yet a member.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Status { get; set; }
+#nullable restore
+#else
+        public string Status { get; set; }
+#endif
         /// <summary>The welcome_md property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -58,7 +64,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "current_level", n => { CurrentLevel = n.GetIntValue(); } },
                 { "entered_at", n => { EnteredAt = n.GetLongValue(); } },
                 { "required_level", n => { RequiredLevel = n.GetIntValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Wavvon.Sdk.Generated.Models.LobbyStatus_status>(); } },
+                { "status", n => { Status = n.GetStringValue(); } },
                 { "welcome_md", n => { WelcomeMd = n.GetStringValue(); } },
             };
         }
@@ -72,7 +78,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteIntValue("current_level", CurrentLevel);
             writer.WriteLongValue("entered_at", EnteredAt);
             writer.WriteIntValue("required_level", RequiredLevel);
-            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Models.LobbyStatus_status>("status", Status);
+            writer.WriteStringValue("status", Status);
             writer.WriteStringValue("welcome_md", WelcomeMd);
             writer.WriteAdditionalData(AdditionalData);
         }

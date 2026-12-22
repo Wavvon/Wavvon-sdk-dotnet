@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Recovery.Passkey.Lookups;
 using Wavvon.Sdk.Generated.Recovery.Passkey.Registrations;
 namespace Wavvon.Sdk.Generated.Recovery.Passkey
 {
@@ -17,6 +18,11 @@ namespace Wavvon.Sdk.Generated.Recovery.Passkey
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PasskeyRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The lookups property</summary>
+        public global::Wavvon.Sdk.Generated.Recovery.Passkey.Lookups.LookupsRequestBuilder Lookups
+        {
+            get => new global::Wavvon.Sdk.Generated.Recovery.Passkey.Lookups.LookupsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The registrations property</summary>
         public global::Wavvon.Sdk.Generated.Recovery.Passkey.Registrations.RegistrationsRequestBuilder Registrations
         {

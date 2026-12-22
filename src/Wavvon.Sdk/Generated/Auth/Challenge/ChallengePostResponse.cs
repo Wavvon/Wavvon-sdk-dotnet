@@ -22,8 +22,14 @@ namespace Wavvon.Sdk.Generated.Auth.Challenge
 #else
         public string Challenge { get; set; }
 #endif
-        /// <summary>tagged-v2 from a current hub or farm: the answer must be bound to the server&apos;s public key (wire-format.md), and no other answer is accepted. tagged-v1 from an older one.</summary>
-        public global::Wavvon.Sdk.Generated.Auth.Challenge.ChallengePostResponse_scheme? Scheme { get; set; }
+        /// <summary>tagged-v2 from a current hub or farm: the answer must be bound to the server&apos;s public key (wire-format.md), and no other answer is accepted. tagged-v1 from an older one.Known values: `tagged-v2`, `tagged-v1`. A newer hub may add a value: read an unknown one as a scheme this client cannot sign (refuse, never send a raw signature).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Scheme { get; set; }
+#nullable restore
+#else
+        public string Scheme { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Auth.Challenge.ChallengePostResponse"/> and sets the default values.
         /// </summary>
@@ -50,7 +56,7 @@ namespace Wavvon.Sdk.Generated.Auth.Challenge
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "challenge", n => { Challenge = n.GetStringValue(); } },
-                { "scheme", n => { Scheme = n.GetEnumValue<global::Wavvon.Sdk.Generated.Auth.Challenge.ChallengePostResponse_scheme>(); } },
+                { "scheme", n => { Scheme = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -61,7 +67,7 @@ namespace Wavvon.Sdk.Generated.Auth.Challenge
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("challenge", Challenge);
-            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Auth.Challenge.ChallengePostResponse_scheme>("scheme", Scheme);
+            writer.WriteStringValue("scheme", Scheme);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

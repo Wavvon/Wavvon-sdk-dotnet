@@ -12,13 +12,13 @@ namespace Wavvon.Sdk.Generated.Models
     public partial class RecoveryFriendsBody_friends : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The acceptance property</summary>
+        /// <summary>A friend&apos;s consent to be a recovery guardian, signed by one of their devices (wire-format.md, `wavvon/guardian-acceptance/v1`), with the cert and chain a peer checks.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Wavvon.Sdk.Generated.Models.RecoveryFriendsBody_friends_acceptance? Acceptance { get; set; }
+        public global::Wavvon.Sdk.Generated.Models.GuardianAcceptance? Acceptance { get; set; }
 #nullable restore
 #else
-        public global::Wavvon.Sdk.Generated.Models.RecoveryFriendsBody_friends_acceptance Acceptance { get; set; }
+        public global::Wavvon.Sdk.Generated.Models.GuardianAcceptance Acceptance { get; set; }
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -71,7 +71,7 @@ namespace Wavvon.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "acceptance", n => { Acceptance = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.RecoveryFriendsBody_friends_acceptance>(global::Wavvon.Sdk.Generated.Models.RecoveryFriendsBody_friends_acceptance.CreateFromDiscriminatorValue); } },
+                { "acceptance", n => { Acceptance = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.GuardianAcceptance>(global::Wavvon.Sdk.Generated.Models.GuardianAcceptance.CreateFromDiscriminatorValue); } },
                 { "friend_hubs", n => { FriendHubs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "friend_id", n => { FriendId = n.GetStringValue(); } },
                 { "salt", n => { Salt = n.GetStringValue(); } },
@@ -84,7 +84,7 @@ namespace Wavvon.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.RecoveryFriendsBody_friends_acceptance>("acceptance", Acceptance);
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.GuardianAcceptance>("acceptance", Acceptance);
             writer.WriteCollectionOfPrimitiveValues<string>("friend_hubs", FriendHubs);
             writer.WriteStringValue("friend_id", FriendId);
             writer.WriteStringValue("salt", Salt);

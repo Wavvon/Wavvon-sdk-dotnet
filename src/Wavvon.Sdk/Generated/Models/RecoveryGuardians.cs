@@ -14,13 +14,21 @@ namespace Wavvon.Sdk.Generated.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The admins&apos; own words on how they decide as a guardian (`recovery_admin_text`); null when unset. Capability `recovery.admin.guardiantext`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AdminGuardianText { get; set; }
+#nullable restore
+#else
+        public string AdminGuardianText { get; set; }
+#endif
         /// <summary>The friends property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Wavvon.Sdk.Generated.Models.RecoveryGuardians_friends>? Friends { get; set; }
+        public List<global::Wavvon.Sdk.Generated.Models.RecoveryFriendRow>? Friends { get; set; }
 #nullable restore
 #else
-        public List<global::Wavvon.Sdk.Generated.Models.RecoveryGuardians_friends> Friends { get; set; }
+        public List<global::Wavvon.Sdk.Generated.Models.RecoveryFriendRow> Friends { get; set; }
 #endif
         /// <summary>The hub_pubkey property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -30,23 +38,23 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string HubPubkey { get; set; }
 #endif
-        /// <summary>The offers_admin_guardian property</summary>
+        /// <summary>This hub offers the admin guardian (capability `recovery.admin.guardian`).</summary>
         public bool? OffersAdminGuardian { get; set; }
         /// <summary>The passkeys property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Wavvon.Sdk.Generated.Models.RecoveryGuardians_passkeys>? Passkeys { get; set; }
+        public List<global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyHere>? Passkeys { get; set; }
 #nullable restore
 #else
-        public List<global::Wavvon.Sdk.Generated.Models.RecoveryGuardians_passkeys> Passkeys { get; set; }
+        public List<global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyHere> Passkeys { get; set; }
 #endif
         /// <summary>The policy property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Wavvon.Sdk.Generated.Models.RecoveryGuardians_policy? Policy { get; set; }
+        public global::Wavvon.Sdk.Generated.Models.RecoveryPolicy? Policy { get; set; }
 #nullable restore
 #else
-        public global::Wavvon.Sdk.Generated.Models.RecoveryGuardians_policy Policy { get; set; }
+        public global::Wavvon.Sdk.Generated.Models.RecoveryPolicy Policy { get; set; }
 #endif
         /// <summary>The totp property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -81,11 +89,12 @@ namespace Wavvon.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "friends", n => { Friends = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryGuardians_friends>(global::Wavvon.Sdk.Generated.Models.RecoveryGuardians_friends.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "admin_guardian_text", n => { AdminGuardianText = n.GetStringValue(); } },
+                { "friends", n => { Friends = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryFriendRow>(global::Wavvon.Sdk.Generated.Models.RecoveryFriendRow.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "hub_pubkey", n => { HubPubkey = n.GetStringValue(); } },
                 { "offers_admin_guardian", n => { OffersAdminGuardian = n.GetBoolValue(); } },
-                { "passkeys", n => { Passkeys = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryGuardians_passkeys>(global::Wavvon.Sdk.Generated.Models.RecoveryGuardians_passkeys.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "policy", n => { Policy = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.RecoveryGuardians_policy>(global::Wavvon.Sdk.Generated.Models.RecoveryGuardians_policy.CreateFromDiscriminatorValue); } },
+                { "passkeys", n => { Passkeys = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyHere>(global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyHere.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "policy", n => { Policy = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.RecoveryPolicy>(global::Wavvon.Sdk.Generated.Models.RecoveryPolicy.CreateFromDiscriminatorValue); } },
                 { "totp", n => { Totp = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryTotpStatus>(global::Wavvon.Sdk.Generated.Models.RecoveryTotpStatus.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -96,11 +105,12 @@ namespace Wavvon.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryGuardians_friends>("friends", Friends);
+            writer.WriteStringValue("admin_guardian_text", AdminGuardianText);
+            writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryFriendRow>("friends", Friends);
             writer.WriteStringValue("hub_pubkey", HubPubkey);
             writer.WriteBoolValue("offers_admin_guardian", OffersAdminGuardian);
-            writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryGuardians_passkeys>("passkeys", Passkeys);
-            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.RecoveryGuardians_policy>("policy", Policy);
+            writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyHere>("passkeys", Passkeys);
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.RecoveryPolicy>("policy", Policy);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RecoveryTotpStatus>("totp", Totp);
             writer.WriteAdditionalData(AdditionalData);
         }

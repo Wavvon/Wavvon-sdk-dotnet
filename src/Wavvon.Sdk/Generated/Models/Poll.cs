@@ -44,13 +44,13 @@ namespace Wavvon.Sdk.Generated.Models
 #endif
         /// <summary>The max_choices property</summary>
         public long? MaxChoices { get; set; }
-        /// <summary>JSON-encoded array of {id, text}</summary>
+        /// <summary>A poll&apos;s options as a list. A hub before 0.13 sends the same list JSON-encoded as a string; read both (Wavvon-server#718).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Options { get; set; }
+        public global::Wavvon.Sdk.Generated.Models.PollOptions? Options { get; set; }
 #nullable restore
 #else
-        public string Options { get; set; }
+        public global::Wavvon.Sdk.Generated.Models.PollOptions Options { get; set; }
 #endif
         /// <summary>The question property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -91,7 +91,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "ends_at", n => { EndsAt = n.GetLongValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "max_choices", n => { MaxChoices = n.GetLongValue(); } },
-                { "options", n => { Options = n.GetStringValue(); } },
+                { "options", n => { Options = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.PollOptions>(global::Wavvon.Sdk.Generated.Models.PollOptions.CreateFromDiscriminatorValue); } },
                 { "question", n => { Question = n.GetStringValue(); } },
             };
         }
@@ -108,7 +108,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteLongValue("ends_at", EndsAt);
             writer.WriteStringValue("id", Id);
             writer.WriteLongValue("max_choices", MaxChoices);
-            writer.WriteStringValue("options", Options);
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.PollOptions>("options", Options);
             writer.WriteStringValue("question", Question);
             writer.WriteAdditionalData(AdditionalData);
         }

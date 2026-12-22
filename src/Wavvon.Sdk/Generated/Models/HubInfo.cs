@@ -8,7 +8,7 @@ using System;
 namespace Wavvon.Sdk.Generated.Models
 {
     /// <summary>
-    /// `GET /info`. Additive by rule: ignore fields you do not recognise.
+    /// `GET /info`. Additive by rule: ignore fields you do not recognise. A field is `required`only if every published hub release sends it (v0.2.0 on): `capabilities` and `birthdays_enabled`arrived in v0.5.0, `emoji_count` in v0.2.1, `lan_mode` in v0.3.0, `max_attachment_bytes` inv0.6.0, so a client reads their absence as empty, false or unknown.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class HubInfo : IAdditionalDataHolder, IParsable
@@ -49,8 +49,14 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public global::Wavvon.Sdk.Generated.Models.HubInfo_cert_requirement CertRequirement { get; set; }
 #endif
-        /// <summary>The challenge_mode property</summary>
-        public global::Wavvon.Sdk.Generated.Models.HubInfo_challenge_mode? ChallengeMode { get; set; }
+        /// <summary>Known values: `off`, `click`, `puzzle`, `both`. Open: a newer hub may add one; treat an unknown value as a challenge you cannot answer.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ChallengeMode { get; set; }
+#nullable restore
+#else
+        public string ChallengeMode { get; set; }
+#endif
         /// <summary>When the hub was created, unix seconds. Recorded once; for a hub that predates the field it is the earliest timestamp the database holds. Omitted when unknown (capability `hub.createdat`).</summary>
         public long? CreatedAt { get; set; }
         /// <summary>The description property</summary>
@@ -117,6 +123,8 @@ namespace Wavvon.Sdk.Generated.Models
 #endif
         /// <summary>The max_attachment_bytes property</summary>
         public long? MaxAttachmentBytes { get; set; }
+        /// <summary>The most one upload to a channel may carry (banners excepted). A file past it is refused while it is still uploading, which a browser may report as an aborted connection, so a client checks it first. Absent from older hubs.</summary>
+        public long? MaxUploadBytes { get; set; }
         /// <summary>Capability `webhooks.disclosure`. One entry per active outgoing webhook subscribed to a `message.*` event: where message content leaves the hub. Derived from the subscriptions, never a setting, so an admin cannot switch it off. Webhooks that receive no message content are not listed. Omitted while the list is empty.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -247,7 +255,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "canonical_url", n => { CanonicalUrl = n.GetStringValue(); } },
                 { "capabilities", n => { Capabilities = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "cert_requirement", n => { CertRequirement = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.HubInfo_cert_requirement>(global::Wavvon.Sdk.Generated.Models.HubInfo_cert_requirement.CreateFromDiscriminatorValue); } },
-                { "challenge_mode", n => { ChallengeMode = n.GetEnumValue<global::Wavvon.Sdk.Generated.Models.HubInfo_challenge_mode>(); } },
+                { "challenge_mode", n => { ChallengeMode = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetLongValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "emoji_count", n => { EmojiCount = n.GetLongValue(); } },
@@ -260,6 +268,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "landing", n => { Landing = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.Landing>(global::Wavvon.Sdk.Generated.Models.Landing.CreateFromDiscriminatorValue); } },
                 { "languages", n => { Languages = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.HubLanguages>(global::Wavvon.Sdk.Generated.Models.HubLanguages.CreateFromDiscriminatorValue); } },
                 { "max_attachment_bytes", n => { MaxAttachmentBytes = n.GetLongValue(); } },
+                { "max_upload_bytes", n => { MaxUploadBytes = n.GetLongValue(); } },
                 { "message_disclosures", n => { MessageDisclosures = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.HubInfo_message_disclosures>(global::Wavvon.Sdk.Generated.Models.HubInfo_message_disclosures.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "min_security_level", n => { MinSecurityLevel = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -288,7 +297,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteStringValue("canonical_url", CanonicalUrl);
             writer.WriteCollectionOfPrimitiveValues<string>("capabilities", Capabilities);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.HubInfo_cert_requirement>("cert_requirement", CertRequirement);
-            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Models.HubInfo_challenge_mode>("challenge_mode", ChallengeMode);
+            writer.WriteStringValue("challenge_mode", ChallengeMode);
             writer.WriteLongValue("created_at", CreatedAt);
             writer.WriteStringValue("description", Description);
             writer.WriteLongValue("emoji_count", EmojiCount);
@@ -301,6 +310,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteBoolValue("lan_mode", LanMode);
             writer.WriteStringValue("lan_tls", LanTls);
             writer.WriteLongValue("max_attachment_bytes", MaxAttachmentBytes);
+            writer.WriteLongValue("max_upload_bytes", MaxUploadBytes);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.HubInfo_message_disclosures>("message_disclosures", MessageDisclosures);
             writer.WriteIntValue("min_security_level", MinSecurityLevel);
             writer.WriteStringValue("name", Name);
