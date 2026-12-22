@@ -34,8 +34,14 @@ namespace Wavvon.Sdk.Generated.Models
 #endif
         /// <summary>The shared_with_every_home_hub property</summary>
         public bool? SharedWithEveryHomeHub { get; set; }
-        /// <summary>The state property</summary>
-        public global::Wavvon.Sdk.Generated.Models.RecoveryTotpStatus_state? State { get; set; }
+        /// <summary>Known values: `pending`, `active`. A newer hub may add a value: read an unknown one as not active.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? State { get; set; }
+#nullable restore
+#else
+        public string State { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Models.RecoveryTotpStatus"/> and sets the default values.
         /// </summary>
@@ -65,7 +71,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "factor_id", n => { FactorId = n.GetStringValue(); } },
                 { "holders", n => { Holders = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "shared_with_every_home_hub", n => { SharedWithEveryHomeHub = n.GetBoolValue(); } },
-                { "state", n => { State = n.GetEnumValue<global::Wavvon.Sdk.Generated.Models.RecoveryTotpStatus_state>(); } },
+                { "state", n => { State = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -79,7 +85,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteStringValue("factor_id", FactorId);
             writer.WriteCollectionOfPrimitiveValues<string>("holders", Holders);
             writer.WriteBoolValue("shared_with_every_home_hub", SharedWithEveryHomeHub);
-            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Models.RecoveryTotpStatus_state>("state", State);
+            writer.WriteStringValue("state", State);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

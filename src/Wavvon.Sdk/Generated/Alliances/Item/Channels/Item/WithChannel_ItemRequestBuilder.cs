@@ -8,8 +8,12 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Attachments;
+using Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Events;
 using Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Messages;
+using Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Polls;
 using Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts;
+using Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Stickers;
 namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item
 {
     /// <summary>
@@ -18,15 +22,35 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithChannel_ItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The attachments property</summary>
+        public global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Attachments.AttachmentsRequestBuilder Attachments
+        {
+            get => new global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Attachments.AttachmentsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The events property</summary>
+        public global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Events.EventsRequestBuilder Events
+        {
+            get => new global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Events.EventsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The messages property</summary>
         public global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Messages.MessagesRequestBuilder Messages
         {
             get => new global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Messages.MessagesRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The polls property</summary>
+        public global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Polls.PollsRequestBuilder Polls
+        {
+            get => new global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Polls.PollsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The posts property</summary>
         public global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts.PostsRequestBuilder Posts
         {
             get => new global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Posts.PostsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The stickers property</summary>
+        public global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Stickers.StickersRequestBuilder Stickers
+        {
+            get => new global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.Stickers.StickersRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Alliances.Item.Channels.Item.WithChannel_ItemRequestBuilder"/> and sets the default values.

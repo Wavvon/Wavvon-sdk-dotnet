@@ -82,6 +82,14 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string NameColorMode { get; set; }
 #endif
+        /// <summary>How the admins decide when a recovery names them as guardian, shown to users in the setup wizard. Capability `recovery.admin.guardiantext`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RecoveryAdminText { get; set; }
+#nullable restore
+#else
+        public string RecoveryAdminText { get; set; }
+#endif
         /// <summary>The require_approval property</summary>
         public bool? RequireApproval { get; set; }
         /// <summary>The sticker_packs_per_hub property</summary>
@@ -160,6 +168,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "max_upload_bytes", n => { MaxUploadBytes = n.GetLongValue(); } },
                 { "min_security_level", n => { MinSecurityLevel = n.GetIntValue(); } },
                 { "name_color_mode", n => { NameColorMode = n.GetStringValue(); } },
+                { "recovery_admin_text", n => { RecoveryAdminText = n.GetStringValue(); } },
                 { "require_approval", n => { RequireApproval = n.GetBoolValue(); } },
                 { "sticker_packs_per_hub", n => { StickerPacksPerHub = n.GetLongValue(); } },
                 { "stickers_copies_cap_bytes", n => { StickersCopiesCapBytes = n.GetLongValue(); } },
@@ -199,6 +208,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteLongValue("max_upload_bytes", MaxUploadBytes);
             writer.WriteIntValue("min_security_level", MinSecurityLevel);
             writer.WriteStringValue("name_color_mode", NameColorMode);
+            writer.WriteStringValue("recovery_admin_text", RecoveryAdminText);
             writer.WriteBoolValue("require_approval", RequireApproval);
             writer.WriteLongValue("sticker_packs_per_hub", StickerPacksPerHub);
             writer.WriteLongValue("stickers_copies_cap_bytes", StickersCopiesCapBytes);

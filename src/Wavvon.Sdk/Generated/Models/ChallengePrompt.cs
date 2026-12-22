@@ -24,8 +24,14 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The mode property</summary>
-        public global::Wavvon.Sdk.Generated.Models.ChallengePrompt_mode? Mode { get; set; }
+        /// <summary>Known values: `click`, `puzzle`, `both`. A newer hub may add a value: read an unknown one as a challenge this client cannot answer.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Mode { get; set; }
+#nullable restore
+#else
+        public string Mode { get; set; }
+#endif
         /// <summary>SVG puzzle image, present when mode includes puzzle</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -61,7 +67,7 @@ namespace Wavvon.Sdk.Generated.Models
             {
                 { "expires_at", n => { ExpiresAt = n.GetLongValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "mode", n => { Mode = n.GetEnumValue<global::Wavvon.Sdk.Generated.Models.ChallengePrompt_mode>(); } },
+                { "mode", n => { Mode = n.GetStringValue(); } },
                 { "prompt_svg", n => { PromptSvg = n.GetStringValue(); } },
             };
         }
@@ -74,7 +80,7 @@ namespace Wavvon.Sdk.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("expires_at", ExpiresAt);
             writer.WriteStringValue("id", Id);
-            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Models.ChallengePrompt_mode>("mode", Mode);
+            writer.WriteStringValue("mode", Mode);
             writer.WriteStringValue("prompt_svg", PromptSvg);
             writer.WriteAdditionalData(AdditionalData);
         }

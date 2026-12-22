@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys.Registrations;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys
 {
     /// <summary>
@@ -41,20 +42,20 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys
         /// <summary>
         /// Master device only.
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys.Passkeys&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyHere&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys.Passkeys>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyHere>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys.Passkeys>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyHere>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys.Passkeys>(requestInfo, global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys.Passkeys.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyHere>(requestInfo, global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyHere.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>

@@ -44,13 +44,13 @@ namespace Wavvon.Sdk.Generated.Models
 #endif
         /// <summary>The max_choices property</summary>
         public long? MaxChoices { get; set; }
-        /// <summary>JSON-encoded array of {id, text}</summary>
+        /// <summary>The options as a list. A hub before 0.13 sends the same list JSON-encoded as a string; read both (Wavvon-server#718).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Options { get; set; }
+        public global::Wavvon.Sdk.Generated.Models.PollDetail.PollDetail_options? Options { get; set; }
 #nullable restore
 #else
-        public string Options { get; set; }
+        public global::Wavvon.Sdk.Generated.Models.PollDetail.PollDetail_options Options { get; set; }
 #endif
         /// <summary>The question property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -107,7 +107,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "ends_at", n => { EndsAt = n.GetLongValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "max_choices", n => { MaxChoices = n.GetLongValue(); } },
-                { "options", n => { Options = n.GetStringValue(); } },
+                { "options", n => { Options = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.PollDetail.PollDetail_options>(global::Wavvon.Sdk.Generated.Models.PollDetail.PollDetail_options.CreateFromDiscriminatorValue); } },
                 { "question", n => { Question = n.GetStringValue(); } },
                 { "totals", n => { Totals = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.PollDetail_totals>(global::Wavvon.Sdk.Generated.Models.PollDetail_totals.CreateFromDiscriminatorValue); } },
                 { "your_vote", n => { YourVote = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -126,11 +126,78 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteLongValue("ends_at", EndsAt);
             writer.WriteStringValue("id", Id);
             writer.WriteLongValue("max_choices", MaxChoices);
-            writer.WriteStringValue("options", Options);
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.PollDetail.PollDetail_options>("options", Options);
             writer.WriteStringValue("question", Question);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.PollDetail_totals>("totals", Totals);
             writer.WriteCollectionOfPrimitiveValues<string>("your_vote", YourVote);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="string"/>, List&lt;global::Wavvon.Sdk.Generated.Models.PollOption&gt;
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PollDetail_options : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type List&lt;global::Wavvon.Sdk.Generated.Models.PollOption&gt;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public List<global::Wavvon.Sdk.Generated.Models.PollOption>? PollOption { get; set; }
+#nullable restore
+#else
+            public List<global::Wavvon.Sdk.Generated.Models.PollOption> PollOption { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.PollDetail.PollDetail_options"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Wavvon.Sdk.Generated.Models.PollDetail.PollDetail_options CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Wavvon.Sdk.Generated.Models.PollDetail.PollDetail_options();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else if(parseNode.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.PollOption>(global::Wavvon.Sdk.Generated.Models.PollOption.CreateFromDiscriminatorValue)?.AsList() is List<global::Wavvon.Sdk.Generated.Models.PollOption> pollOptionValue)
+                {
+                    result.PollOption = pollOptionValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else if(PollOption != null)
+                {
+                    writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.PollOption>(null, PollOption);
+                }
+            }
         }
     }
 }

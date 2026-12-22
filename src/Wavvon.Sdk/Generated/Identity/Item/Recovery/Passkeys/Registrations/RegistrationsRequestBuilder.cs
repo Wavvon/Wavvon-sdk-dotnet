@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys.Registrations
 {
     /// <summary>
@@ -35,20 +36,20 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys.Registrations
         /// <summary>
         /// Master device only. Returns a token and the page of this hub to open in a browser (`/recovery/passkey?registration=&lt;token&gt;`), valid ten minutes. The relying party id is the host of the hub&apos;s public address.
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys.Registrations.RegistrationsPostResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyRegistrationStart"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys.Registrations.RegistrationsPostResponse?> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyRegistrationStart?> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys.Registrations.RegistrationsPostResponse> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyRegistrationStart> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys.Registrations.RegistrationsPostResponse>(requestInfo, global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys.Registrations.RegistrationsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyRegistrationStart>(requestInfo, global::Wavvon.Sdk.Generated.Models.RecoveryPasskeyRegistrationStart.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Master device only. Returns a token and the page of this hub to open in a browser (`/recovery/passkey?registration=&lt;token&gt;`), valid ten minutes. The relying party id is the host of the hub&apos;s public address.

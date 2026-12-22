@@ -14,9 +14,11 @@ using Wavvon.Sdk.Generated.Federation.BadgeRevocations;
 using Wavvon.Sdk.Generated.Federation.Banlist;
 using Wavvon.Sdk.Generated.Federation.DeviceSeen;
 using Wavvon.Sdk.Generated.Federation.Dm;
+using Wavvon.Sdk.Generated.Federation.Events;
 using Wavvon.Sdk.Generated.Federation.Forum;
 using Wavvon.Sdk.Generated.Federation.IdentityControl;
 using Wavvon.Sdk.Generated.Federation.Listing;
+using Wavvon.Sdk.Generated.Federation.Polls;
 using Wavvon.Sdk.Generated.Federation.Recovery;
 using Wavvon.Sdk.Generated.Federation.RecoveryApprovalRequest;
 using Wavvon.Sdk.Generated.Federation.RecoveryTotp;
@@ -69,6 +71,11 @@ namespace Wavvon.Sdk.Generated.Federation
         {
             get => new global::Wavvon.Sdk.Generated.Federation.Dm.DmRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The events property</summary>
+        public global::Wavvon.Sdk.Generated.Federation.Events.EventsRequestBuilder Events
+        {
+            get => new global::Wavvon.Sdk.Generated.Federation.Events.EventsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The forum property</summary>
         public global::Wavvon.Sdk.Generated.Federation.Forum.ForumRequestBuilder Forum
         {
@@ -83,6 +90,11 @@ namespace Wavvon.Sdk.Generated.Federation
         public global::Wavvon.Sdk.Generated.Federation.Listing.ListingRequestBuilder Listing
         {
             get => new global::Wavvon.Sdk.Generated.Federation.Listing.ListingRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The polls property</summary>
+        public global::Wavvon.Sdk.Generated.Federation.Polls.PollsRequestBuilder Polls
+        {
+            get => new global::Wavvon.Sdk.Generated.Federation.Polls.PollsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The recovery property</summary>
         public global::Wavvon.Sdk.Generated.Federation.Recovery.RecoveryRequestBuilder Recovery

@@ -34,7 +34,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Revocations
 #else
         public string Signature { get; set; }
 #endif
-        /// <summary>The subkey_pubkey property</summary>
+        /// <summary>The revoked device key: 64 lowercase hex. Any other shape is refused (400). A key no cert here names is accepted: a device unlinked everywhere must be refused by every home hub, including those that never saw its cert.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SubkeyPubkey { get; set; }
