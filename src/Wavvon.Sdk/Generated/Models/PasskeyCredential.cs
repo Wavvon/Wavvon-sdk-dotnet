@@ -33,7 +33,7 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string HubPubkey { get; set; }
 #endif
-        /// <summary>SubjectPublicKeyInfo DER</summary>
+        /// <summary>SubjectPublicKeyInfo DER, hex.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PublicKeyHex { get; set; }
