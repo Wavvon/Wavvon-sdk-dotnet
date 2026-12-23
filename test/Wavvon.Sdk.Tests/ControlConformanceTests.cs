@@ -215,6 +215,7 @@ public sealed class ControlConformanceTests
     [Theory]
     [InlineData("control_genesis")]
     [InlineData("control_transfer")]
+    [InlineData("control_transfer_fork")]
     [InlineData("control_recovery")]
     public void ControlRecordSigningBytesSignatureAndHash(string name)
     {
@@ -361,6 +362,36 @@ public sealed class ControlConformanceTests
         var forked = ControlChain.Verify(genesis.IdentityId, [genesis, other]);
         Assert.Throws<IdentityConflictException>(() => ControlChain.Compare(chains[1], forked));
         Assert.Equal(ForkOutcome.Conflict, ControlChain.ForkWinner(chains[1].Records[1], other));
+    }
+
+    [Fact]
+    public void ARecoveryWinsOverATransferWithALowerHash()
+    {
+        var chains = Chains();
+        var full = chains[2];
+        var fork = Record("control_transfer_fork");
+        Assert.True(string.CompareOrdinal(ControlChain.RecordHash(fork), full.HeadHash) < 0);
+        Assert.Equal("control_recovery", S(Vector("control_transfer_fork"), "winner"));
+        Assert.Equal(ForkOutcome.KeepFirst, ControlChain.ForkWinner(full.Head, fork));
+        Assert.Equal(ForkOutcome.KeepSecond, ControlChain.ForkWinner(fork, full.Head));
+        var transferred = ControlChain.Verify(full.IdentityId, [.. chains[1].Records, fork]);
+        Assert.Equal(ChainVerdict.Replaced, ControlChain.Compare(transferred, full).Verdict);
+        Assert.Equal(ChainVerdict.Loses, ControlChain.Compare(full, transferred).Verdict);
+    }
+
+    [Fact]
+    public void ARecoveryNeedsAPolicyTheChainCarries()
+    {
+        var records = Chains()[2].Records;
+        ControlRecord Signed(ControlRecord r, string key)
+        {
+            using var signer = Identity.FromSeed(S(Vector(key), "inputs.seed"));
+            return r with { Signature = Hex(signer.Sign(ControlChain.SigningBytes(r))) };
+        }
+        var bare = Signed(records[1] with { CarriedRecords = [] }, "controller_pubkey");
+        var recovery = Signed(records[2] with { PrevHash = ControlChain.RecordHash(bare) }, "new_key_pubkey");
+        var e = Assert.Throws<ControlChainException>(() => ControlChain.Verify(bare.IdentityId, [records[0], bare, recovery]));
+        Assert.Contains("does not carry that policy", e.Message, StringComparison.Ordinal);
     }
 
     [Fact]
