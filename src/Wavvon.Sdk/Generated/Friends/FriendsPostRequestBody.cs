@@ -22,7 +22,7 @@ namespace Wavvon.Sdk.Generated.Friends
 #else
         public string DisplayName { get; set; }
 #endif
-        /// <summary>Required for federated (cross-hub) friends</summary>
+        /// <summary>A hub where the person was met: their home hub list is read from it when this hub does not hold it, and it is kept as their address.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? HubUrl { get; set; }
