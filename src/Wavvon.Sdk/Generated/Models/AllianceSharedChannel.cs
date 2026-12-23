@@ -64,6 +64,8 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string ParentId { get; set; }
 #endif
+        /// <summary>True when the owning hub did not answer: the entry is the last list it gave, and the channel cannot be used until it answers again (a relayed call for it answers 502 `alliance_owner_unreachable`). Absent means false; hubs before 0.13 never send it (Wavvon-server#729).</summary>
+        public bool? Unreachable { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Models.AllianceSharedChannel"/> and sets the default values.
         /// </summary>
@@ -96,6 +98,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "hub_public_key", n => { HubPublicKey = n.GetStringValue(); } },
                 { "is_category", n => { IsCategory = n.GetBoolValue(); } },
                 { "parent_id", n => { ParentId = n.GetStringValue(); } },
+                { "unreachable", n => { Unreachable = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -112,6 +115,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteStringValue("hub_public_key", HubPublicKey);
             writer.WriteBoolValue("is_category", IsCategory);
             writer.WriteStringValue("parent_id", ParentId);
+            writer.WriteBoolValue("unreachable", Unreachable);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
