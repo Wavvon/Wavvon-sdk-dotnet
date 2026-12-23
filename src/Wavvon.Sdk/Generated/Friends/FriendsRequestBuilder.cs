@@ -72,7 +72,7 @@ namespace Wavvon.Sdk.Generated.Friends
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Send a friend request
+        /// Stored here as pending and queued to the home hubs of both people (`POST /federation/friends`): the recipient sees it on their own home hubs. Asking someone whose request to you is pending accepts it. When this hub holds no home hub list for the person and no `hub_url` is given, the request stays on this hub. Asking again refreshes the stored `hub_url` and name. Hubs before 0.13 record a request with a `hub_url` as accepted at once, on the sender&apos;s side only (Wavvon-server#733).
         /// </summary>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -110,7 +110,7 @@ namespace Wavvon.Sdk.Generated.Friends
             return requestInfo;
         }
         /// <summary>
-        /// Send a friend request
+        /// Stored here as pending and queued to the home hubs of both people (`POST /federation/friends`): the recipient sees it on their own home hubs. Asking someone whose request to you is pending accepts it. When this hub holds no home hub list for the person and no `hub_url` is given, the request stays on this hub. Asking again refreshes the stored `hub_url` and name. Hubs before 0.13 record a request with a `hub_url` as accepted at once, on the sender&apos;s side only (Wavvon-server#733).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

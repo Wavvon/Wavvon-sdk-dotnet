@@ -16,6 +16,7 @@ using Wavvon.Sdk.Generated.Federation.DeviceSeen;
 using Wavvon.Sdk.Generated.Federation.Dm;
 using Wavvon.Sdk.Generated.Federation.Events;
 using Wavvon.Sdk.Generated.Federation.Forum;
+using Wavvon.Sdk.Generated.Federation.Friends;
 using Wavvon.Sdk.Generated.Federation.IdentityControl;
 using Wavvon.Sdk.Generated.Federation.Listing;
 using Wavvon.Sdk.Generated.Federation.Polls;
@@ -80,6 +81,11 @@ namespace Wavvon.Sdk.Generated.Federation
         public global::Wavvon.Sdk.Generated.Federation.Forum.ForumRequestBuilder Forum
         {
             get => new global::Wavvon.Sdk.Generated.Federation.Forum.ForumRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The friends property</summary>
+        public global::Wavvon.Sdk.Generated.Federation.Friends.FriendsRequestBuilder Friends
+        {
+            get => new global::Wavvon.Sdk.Generated.Federation.Friends.FriendsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The identityControl property</summary>
         public global::Wavvon.Sdk.Generated.Federation.IdentityControl.IdentityControlRequestBuilder IdentityControl

@@ -22,7 +22,7 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string DisplayName { get; set; }
 #endif
-        /// <summary>The hub_url property</summary>
+        /// <summary>Where the person can be reached, when known: for a request received from another hub, the home hub it came from.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? HubUrl { get; set; }
