@@ -30,6 +30,14 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Recovery.Requests.Item.Totp
 #else
         public string FactorId { get; set; }
 #endif
+        /// <summary>Hex Ed25519 signature by the request&apos;s new controller key.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Signature { get; set; }
+#nullable restore
+#else
+        public string Signature { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Requests.Item.Totp.TotpPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -57,6 +65,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Recovery.Requests.Item.Totp
             {
                 { "code", n => { Code = n.GetStringValue(); } },
                 { "factor_id", n => { FactorId = n.GetStringValue(); } },
+                { "signature", n => { Signature = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -68,6 +77,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Recovery.Requests.Item.Totp
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("code", Code);
             writer.WriteStringValue("factor_id", FactorId);
+            writer.WriteStringValue("signature", Signature);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

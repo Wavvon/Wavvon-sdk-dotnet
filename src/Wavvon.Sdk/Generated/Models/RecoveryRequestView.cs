@@ -16,6 +16,8 @@ namespace Wavvon.Sdk.Generated.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Null until the running hub has announced the request.</summary>
         public long? ClockStartedAt { get; set; }
+        /// <summary>The request starts from a policy that was replaced since (capability `recovery.anchored`): every guardian is needed. Absent on older hubs.</summary>
+        public bool? Earlier { get; set; }
         /// <summary>Fourteen days after the wait ends.</summary>
         public long? ExpiresAt { get; set; }
         /// <summary>The factor_count property</summary>
@@ -62,7 +64,7 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string State { get; set; }
 #endif
-        /// <summary>The threshold property</summary>
+        /// <summary>How many guardians this request needs: the policy&apos;s K, or all of them when `earlier`.</summary>
         public int? Threshold { get; set; }
         /// <summary>The vouch property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -110,6 +112,7 @@ namespace Wavvon.Sdk.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "clock_started_at", n => { ClockStartedAt = n.GetLongValue(); } },
+                { "earlier", n => { Earlier = n.GetBoolValue(); } },
                 { "expires_at", n => { ExpiresAt = n.GetLongValue(); } },
                 { "factor_count", n => { FactorCount = n.GetIntValue(); } },
                 { "locked", n => { Locked = n.GetBoolValue(); } },
@@ -133,6 +136,7 @@ namespace Wavvon.Sdk.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("clock_started_at", ClockStartedAt);
+            writer.WriteBoolValue("earlier", Earlier);
             writer.WriteLongValue("expires_at", ExpiresAt);
             writer.WriteIntValue("factor_count", FactorCount);
             writer.WriteBoolValue("locked", Locked);

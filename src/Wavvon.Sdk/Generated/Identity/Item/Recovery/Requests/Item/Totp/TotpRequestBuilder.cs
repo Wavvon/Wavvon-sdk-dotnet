@@ -34,7 +34,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Recovery.Requests.Item.Totp
         {
         }
         /// <summary>
-        /// Sent to the hub running the request. A good code becomes an attestation signed with the hub key, stored and forwarded like any proof. A time step that was used is refused; five wrong codes for one request and factor close it (**429**).
+        /// Sent to the hub running the request, signed by the request&apos;s new controller key (wire-format.md, &quot;Authenticator code&quot;). A good code becomes an attestation signed with the hub key, stored and forwarded like any proof. A time step that was used is refused; five wrong codes for one request and factor close it (**429**).
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.RecoveryRequestView"/></returns>
         /// <param name="body">The request body</param>
@@ -54,7 +54,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Recovery.Requests.Item.Totp
             return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.RecoveryRequestView>(requestInfo, global::Wavvon.Sdk.Generated.Models.RecoveryRequestView.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sent to the hub running the request. A good code becomes an attestation signed with the hub key, stored and forwarded like any proof. A time step that was used is refused; five wrong codes for one request and factor close it (**429**).
+        /// Sent to the hub running the request, signed by the request&apos;s new controller key (wire-format.md, &quot;Authenticator code&quot;). A good code becomes an attestation signed with the hub key, stored and forwarded like any proof. A time step that was used is refused; five wrong codes for one request and factor close it (**429**).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

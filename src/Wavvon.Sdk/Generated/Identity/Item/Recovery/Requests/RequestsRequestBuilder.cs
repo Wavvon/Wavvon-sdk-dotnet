@@ -66,7 +66,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Recovery.Requests
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Called by the recovering device, which has no session: the request is signed by its new controller key. The hub announces the request to the other home hubs before it starts its clock. **404** without a policy, **409** when the request was made against another head, policy or home hub list, **400** for a bad signature, a clock more than ten minutes off, a controller key the identity already used, or `running_hub` not this hub, **409** when three requests that passed a proof are open (unproven requests hold no place), **429** from the per-IP limiter. A cancel that arrived first makes the request `cancelled` from the start.
+        /// Called by the recovering device, which has no session: the request is signed by its new controller key. The hub announces the request to the other home hubs before it starts its clock. It names the live policy, or one from `GET /identity/{pubkey}/recovery/earlier`. **404** without a policy, **409** when the request was made against another head, policy or home hub list, **400** for a bad signature, a clock more than ten minutes off, a controller key the identity already used, or `running_hub` not this hub, **409** when three requests that passed a proof are open (unproven requests hold no place), **429** from the per-IP limiter. A cancel that arrived first makes the request `cancelled` from the start.
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.RecoveryRequestView"/></returns>
         /// <param name="body">Signed by the new controller key (wire-format.md, `wavvon/recovery-request/v2`).</param>
@@ -105,7 +105,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Recovery.Requests
             return requestInfo;
         }
         /// <summary>
-        /// Called by the recovering device, which has no session: the request is signed by its new controller key. The hub announces the request to the other home hubs before it starts its clock. **404** without a policy, **409** when the request was made against another head, policy or home hub list, **400** for a bad signature, a clock more than ten minutes off, a controller key the identity already used, or `running_hub` not this hub, **409** when three requests that passed a proof are open (unproven requests hold no place), **429** from the per-IP limiter. A cancel that arrived first makes the request `cancelled` from the start.
+        /// Called by the recovering device, which has no session: the request is signed by its new controller key. The hub announces the request to the other home hubs before it starts its clock. It names the live policy, or one from `GET /identity/{pubkey}/recovery/earlier`. **404** without a policy, **409** when the request was made against another head, policy or home hub list, **400** for a bad signature, a clock more than ten minutes off, a controller key the identity already used, or `running_hub` not this hub, **409** when three requests that passed a proof are open (unproven requests hold no place), **429** from the per-IP limiter. A cancel that arrived first makes the request `cancelled` from the start.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Signed by the new controller key (wire-format.md, `wavvon/recovery-request/v2`).</param>
