@@ -34,7 +34,7 @@ namespace Wavvon.Sdk.Generated.Identity.RecoveryLookup
         {
         }
         /// <summary>
-        /// For a device that holds only the words (identity-recovery-flow.md §1, step 1). The policy is public already. Capability `recovery.guardians`.
+        /// For a device that holds only the words (identity-recovery-flow.md §1, step 1). The policy is public already. It also finds an identity by a policy a recovery may still start from (`GET /identity/{pubkey}/recovery/earlier`). Capability `recovery.guardians`.
         /// </summary>
         /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.RecoveryLookupHit&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,7 +53,7 @@ namespace Wavvon.Sdk.Generated.Identity.RecoveryLookup
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// For a device that holds only the words (identity-recovery-flow.md §1, step 1). The policy is public already. Capability `recovery.guardians`.
+        /// For a device that holds only the words (identity-recovery-flow.md §1, step 1). The policy is public already. It also finds an identity by a policy a recovery may still start from (`GET /identity/{pubkey}/recovery/earlier`). Capability `recovery.guardians`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -81,7 +81,7 @@ namespace Wavvon.Sdk.Generated.Identity.RecoveryLookup
             return new global::Wavvon.Sdk.Generated.Identity.RecoveryLookup.RecoveryLookupRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// For a device that holds only the words (identity-recovery-flow.md §1, step 1). The policy is public already. Capability `recovery.guardians`.
+        /// For a device that holds only the words (identity-recovery-flow.md §1, step 1). The policy is public already. It also finds an identity by a policy a recovery may still start from (`GET /identity/{pubkey}/recovery/earlier`). Capability `recovery.guardians`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class RecoveryLookupRequestBuilderGetQueryParameters 

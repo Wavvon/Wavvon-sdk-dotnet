@@ -154,6 +154,9 @@ public sealed class ControlChain
 
     internal bool IsLiveSubkey(ulong controlSeq, string subkey) => controlSeq == Sequence || Head.CarriedSubkeys.Contains(subkey);
 
+    /// <summary>Whether the head carries this policy: only then can a recovery that extends it use it.</summary>
+    internal bool AnchorsPolicy(string policyHash) => Head.CarriedRecords.Contains(policyHash);
+
     /// <summary>A record signed by the controller of <paramref name="controlSeq"/> that is live at the head.</summary>
     internal bool SignedRecordIsLive(ulong controlSeq, byte[] signingBytes, string? signatureHex)
     {
@@ -335,8 +338,9 @@ public sealed class ControlChain
     }
 
     /// <summary>
-    /// The fork rule (identity-control.md §6): when either record is a recovery the lower record
-    /// hash wins everywhere; two transfers are an identity conflict. Both must extend the same head.
+    /// The fork rule (identity-control.md §6): a recovery wins over a transfer, the lower
+    /// record hash decides between two recoveries, and two transfers are an identity conflict. Both
+    /// must extend the same head.
     /// </summary>
     internal static ForkOutcome ForkWinner(ControlRecord a, ControlRecord b)
     {
@@ -353,6 +357,10 @@ public sealed class ControlChain
         if (a.Kind != ControlKind.Recovery && b.Kind != ControlKind.Recovery)
         {
             return ForkOutcome.Conflict;
+        }
+        if (a.Kind != b.Kind)
+        {
+            return a.Kind == ControlKind.Recovery ? ForkOutcome.KeepFirst : ForkOutcome.KeepSecond;
         }
         return string.CompareOrdinal(ha, hb) < 0 ? ForkOutcome.KeepFirst : ForkOutcome.KeepSecond;
     }

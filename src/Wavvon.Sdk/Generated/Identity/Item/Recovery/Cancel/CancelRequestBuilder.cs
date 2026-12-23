@@ -34,7 +34,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Recovery.Cancel
         {
         }
         /// <summary>
-        /// Signed by the head&apos;s controller key: only the master cancels. Any home hub takes it and forwards it to the others, the running hub included. A cancel for a request this hub has not heard of yet is kept, so the request is born cancelled. **409** when the request is locked (every guardian proven): &quot;This recovery used all your guardians and cannot be cancelled.&quot;
+        /// Signed by the head&apos;s controller key: only the master cancels. Any home hub takes it and forwards it to the others, the running hub included. A cancel for a request this hub has not heard of yet is kept, so the request is born cancelled. **409** when the request is locked (every guardian proven): &quot;This recovery used all your guardians and cannot be cancelled.&quot; Also **409** for a request that starts from a policy replaced since, which needs every guardian.
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.RecoveryCancelAnswer"/></returns>
         /// <param name="body">Signed by the head&apos;s controller key (`wavvon/recovery-cancel/v1`).</param>
@@ -54,7 +54,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Recovery.Cancel
             return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.RecoveryCancelAnswer>(requestInfo, global::Wavvon.Sdk.Generated.Models.RecoveryCancelAnswer.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Signed by the head&apos;s controller key: only the master cancels. Any home hub takes it and forwards it to the others, the running hub included. A cancel for a request this hub has not heard of yet is kept, so the request is born cancelled. **409** when the request is locked (every guardian proven): &quot;This recovery used all your guardians and cannot be cancelled.&quot;
+        /// Signed by the head&apos;s controller key: only the master cancels. Any home hub takes it and forwards it to the others, the running hub included. A cancel for a request this hub has not heard of yet is kept, so the request is born cancelled. **409** when the request is locked (every guardian proven): &quot;This recovery used all your guardians and cannot be cancelled.&quot; Also **409** for a request that starts from a policy replaced since, which needs every guardian.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Signed by the head&apos;s controller key (`wavvon/recovery-cancel/v1`).</param>

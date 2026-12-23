@@ -455,6 +455,10 @@ internal sealed record RecoveryEvidence
             throw new ControlChainException("a recovery carries exactly the home hub list and the policy it used");
         }
         ValidatePolicy(Policy);
+        if (!prev.AnchorsPolicy(policyHash))
+        {
+            throw new ControlChainException("the record it extends does not carry that policy");
+        }
         if (!prev.SignedRecordIsLive(Policy.ControlSeq, PolicySigningBytes(Policy), Policy.Signature))
         {
             throw new ControlChainException("the recovery policy is not live in the previous era");

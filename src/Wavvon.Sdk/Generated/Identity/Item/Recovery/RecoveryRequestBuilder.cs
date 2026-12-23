@@ -7,6 +7,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System;
 using Wavvon.Sdk.Generated.Identity.Item.Recovery.Cancel;
+using Wavvon.Sdk.Generated.Identity.Item.Recovery.Earlier;
 using Wavvon.Sdk.Generated.Identity.Item.Recovery.Friends;
 using Wavvon.Sdk.Generated.Identity.Item.Recovery.Guardians;
 using Wavvon.Sdk.Generated.Identity.Item.Recovery.Passkeys;
@@ -24,6 +25,11 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Recovery
         public global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Cancel.CancelRequestBuilder Cancel
         {
             get => new global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Cancel.CancelRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The earlier property</summary>
+        public global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Earlier.EarlierRequestBuilder Earlier
+        {
+            get => new global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Earlier.EarlierRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The friends property</summary>
         public global::Wavvon.Sdk.Generated.Identity.Item.Recovery.Friends.FriendsRequestBuilder Friends

@@ -52,7 +52,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Designation
             return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.HomeHubList>(requestInfo, global::Wavvon.Sdk.Generated.Models.HomeHubList.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Unauthenticated on purpose: a client publishes the same designation to every hub in the list it just signed, and holds a session with at most one of them. The signature is what makes it safe — you can only write your own designation, one row per identity, and only forward (`sequence` must exceed the stored one). It is verified against the control chain this hub holds (**409** when it holds none). A hub never lists itself: every entry is the user&apos;s own choice.**403** when this hub has never met the identity: no member carries it. Such a row could never be read — the lookup starts from a member — so it was only ever a way for a stranger to leave rows behind.
+        /// Unauthenticated on purpose: a client publishes the same designation to every hub in the list it just signed, and holds a session with at most one of them. The list has at most 16 hubs. The signature is what makes it safe — you can only write your own designation, one row per identity, and only forward (`sequence` must exceed the stored one). It is verified against the control chain this hub holds (**409** when it holds none). A hub never lists itself: every entry is the user&apos;s own choice.**403** when this hub has never met the identity: no member carries it. Such a row could never be read — the lookup starts from a member — so it was only ever a way for a stranger to leave rows behind.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="body">The request body</param>
@@ -91,7 +91,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.Designation
             return requestInfo;
         }
         /// <summary>
-        /// Unauthenticated on purpose: a client publishes the same designation to every hub in the list it just signed, and holds a session with at most one of them. The signature is what makes it safe — you can only write your own designation, one row per identity, and only forward (`sequence` must exceed the stored one). It is verified against the control chain this hub holds (**409** when it holds none). A hub never lists itself: every entry is the user&apos;s own choice.**403** when this hub has never met the identity: no member carries it. Such a row could never be read — the lookup starts from a member — so it was only ever a way for a stranger to leave rows behind.
+        /// Unauthenticated on purpose: a client publishes the same designation to every hub in the list it just signed, and holds a session with at most one of them. The list has at most 16 hubs. The signature is what makes it safe — you can only write your own designation, one row per identity, and only forward (`sequence` must exceed the stored one). It is verified against the control chain this hub holds (**409** when it holds none). A hub never lists itself: every entry is the user&apos;s own choice.**403** when this hub has never met the identity: no member carries it. Such a row could never be read — the lookup starts from a member — so it was only ever a way for a stranger to leave rows behind.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

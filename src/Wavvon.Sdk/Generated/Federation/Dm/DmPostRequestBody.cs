@@ -91,6 +91,14 @@ namespace Wavvon.Sdk.Generated.Federation.Dm
 #else
         public string SenderHubUrl { get; set; }
 #endif
+        /// <summary>The sender&apos;s name on the sending hub, shown where the sender has none on the receiving one. A claim of the sending hub, not signed by the sender.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SenderName { get; set; }
+#nullable restore
+#else
+        public string SenderName { get; set; }
+#endif
         /// <summary>The signature property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -143,6 +151,7 @@ namespace Wavvon.Sdk.Generated.Federation.Dm
                 { "mirror", n => { Mirror = n.GetBoolValue(); } },
                 { "sender", n => { Sender = n.GetStringValue(); } },
                 { "sender_hub_url", n => { SenderHubUrl = n.GetStringValue(); } },
+                { "sender_name", n => { SenderName = n.GetStringValue(); } },
                 { "signature", n => { Signature = n.GetStringValue(); } },
                 { "signer_cert", n => { SignerCert = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.SubkeyCert>(global::Wavvon.Sdk.Generated.Models.SubkeyCert.CreateFromDiscriminatorValue); } },
             };
@@ -165,6 +174,7 @@ namespace Wavvon.Sdk.Generated.Federation.Dm
             writer.WriteBoolValue("mirror", Mirror);
             writer.WriteStringValue("sender", Sender);
             writer.WriteStringValue("sender_hub_url", SenderHubUrl);
+            writer.WriteStringValue("sender_name", SenderName);
             writer.WriteStringValue("signature", Signature);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.SubkeyCert>("signer_cert", SignerCert);
             writer.WriteAdditionalData(AdditionalData);
