@@ -50,6 +50,7 @@ public abstract record WsEvent
                 "reactions_updated" => Read<ReactionsUpdatedEvent>(root),
                 "typing" => Read<TypingEvent>(root),
                 "dm" => Read<DmEvent>(root),
+                "dm_delivery_failed" => Read<DmDeliveryFailedEvent>(root),
                 "hub_event" => Read<HubEvent>(root),
                 "replay_complete" => Read<ReplayCompleteEvent>(root),
                 "replay_unavailable" => Read<ReplayUnavailableEvent>(root),
@@ -152,7 +153,13 @@ public sealed record TypingEvent(
 /// <param name="SenderName">The sender's display name, if any.</param>
 /// <param name="Content">The text.</param>
 /// <param name="Timestamp">When it was sent.</param>
-public sealed record DmEvent(string ConversationId, string Sender, string? SenderName, string Content, long Timestamp) : WsEvent;
+/// <param name="MessageId">The message; <c>null</c> from a hub before 0.13.</param>
+public sealed record DmEvent(string ConversationId, string Sender, string? SenderName, string Content, long Timestamp, string? MessageId = null) : WsEvent;
+
+/// <summary>No home hub of the recipient took a direct message of yours, after about 35 minutes of tries.</summary>
+/// <param name="ConversationId">The conversation.</param>
+/// <param name="MessageId">The message that did not arrive.</param>
+public sealed record DmDeliveryFailedEvent(string ConversationId, string MessageId) : WsEvent;
 
 /// <summary>
 /// One envelope for live push, replay and outgoing webhooks (apps.md §5). The event connection tracks

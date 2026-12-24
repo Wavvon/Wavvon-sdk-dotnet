@@ -35,6 +35,17 @@ public sealed class ParseTests
     }
 
     [Fact]
+    public void ADmNamesItsMessageWhenTheHubDoes()
+    {
+        var dm = Assert.IsType<DmEvent>(WsEvent.Parse("""{"type":"dm","conversation_id":"c","message_id":"m","sender":"s","sender_name":null,"content":"hi","timestamp":4}"""));
+        Assert.Equal("m", dm.MessageId);
+        var old = Assert.IsType<DmEvent>(WsEvent.Parse("""{"type":"dm","conversation_id":"c","sender":"s","sender_name":null,"content":"hi","timestamp":4}"""));
+        Assert.Null(old.MessageId);
+        var failed = Assert.IsType<DmDeliveryFailedEvent>(WsEvent.Parse("""{"type":"dm_delivery_failed","conversation_id":"c","message_id":"m"}"""));
+        Assert.Equal("m", failed.MessageId);
+    }
+
+    [Fact]
     public void ParsesAMessageIntoTheGeneratedModel()
     {
         var e = Assert.IsType<MessageEvent>(WsEvent.Parse(
