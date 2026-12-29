@@ -34,6 +34,14 @@ namespace Wavvon.Sdk.Generated.Models
 #endif
         /// <summary>The last_activity_at property</summary>
         public long? LastActivityAt { get; set; }
+        /// <summary>Name of each member this hub knows one for, by key: their name here, else the one their own hub delivered with a message. Absent on older hubs.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Wavvon.Sdk.Generated.Models.Conversation_member_names? MemberNames { get; set; }
+#nullable restore
+#else
+        public global::Wavvon.Sdk.Generated.Models.Conversation_member_names MemberNames { get; set; }
+#endif
         /// <summary>The members property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,6 +79,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "created_at", n => { CreatedAt = n.GetLongValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "last_activity_at", n => { LastActivityAt = n.GetLongValue(); } },
+                { "member_names", n => { MemberNames = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.Conversation_member_names>(global::Wavvon.Sdk.Generated.Models.Conversation_member_names.CreateFromDiscriminatorValue); } },
                 { "members", n => { Members = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
@@ -85,6 +94,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteLongValue("created_at", CreatedAt);
             writer.WriteStringValue("id", Id);
             writer.WriteLongValue("last_activity_at", LastActivityAt);
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.Conversation_member_names>("member_names", MemberNames);
             writer.WriteCollectionOfPrimitiveValues<string>("members", Members);
             writer.WriteAdditionalData(AdditionalData);
         }

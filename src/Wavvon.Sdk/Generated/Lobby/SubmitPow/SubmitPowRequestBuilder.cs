@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Lobby.SubmitPow
 {
     /// <summary>
@@ -35,22 +36,22 @@ namespace Wavvon.Sdk.Generated.Lobby.SubmitPow
         /// <summary>
         /// Compute `SHA256(utf8(public_key_hex) || little_endian_u64(nonce))` andfind a nonce whose hash has ≥ N leading zero bits, then submit here.On promotion, the session scope changes to &quot;member&quot;.
         /// </summary>
-        /// <returns>A <see cref="Stream"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.LobbyPowResult"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<Stream?> PostAsync(global::Wavvon.Sdk.Generated.Lobby.SubmitPow.SubmitPowPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.LobbyPowResult?> PostAsync(global::Wavvon.Sdk.Generated.Lobby.SubmitPow.SubmitPowPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<Stream> PostAsync(global::Wavvon.Sdk.Generated.Lobby.SubmitPow.SubmitPowPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.LobbyPowResult> PostAsync(global::Wavvon.Sdk.Generated.Lobby.SubmitPow.SubmitPowPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.LobbyPowResult>(requestInfo, global::Wavvon.Sdk.Generated.Models.LobbyPowResult.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Compute `SHA256(utf8(public_key_hex) || little_endian_u64(nonce))` andfind a nonce whose hash has ≥ N leading zero bits, then submit here.On promotion, the session scope changes to &quot;member&quot;.
@@ -70,6 +71,7 @@ namespace Wavvon.Sdk.Generated.Lobby.SubmitPow
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }

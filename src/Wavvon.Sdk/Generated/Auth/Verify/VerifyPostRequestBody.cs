@@ -47,6 +47,14 @@ namespace Wavvon.Sdk.Generated.Auth.Verify
 #else
         public string ChallengeToken { get; set; }
 #endif
+        /// <summary>The control chain the cert was issued under, genesis first.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Wavvon.Sdk.Generated.Models.ControlRecord>? ControlChain { get; set; }
+#nullable restore
+#else
+        public List<global::Wavvon.Sdk.Generated.Models.ControlRecord> ControlChain { get; set; }
+#endif
         /// <summary>Required for invite-only hubs. An invite bound to the caller&apos;s key (`bound_pubkey`, answering to the presented key, its canonical identity or its master) also stands in for the admission challenge and seats the caller `approved`, skipping `require_approval` and the join application; the member may then declare an app profile without `apps.register` (capability `apps.boundinvite`). A ban-evasion match is still held pending.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -77,7 +85,7 @@ namespace Wavvon.Sdk.Generated.Auth.Verify
 #else
         public string Signature { get; set; }
 #endif
-        /// <summary>Multi-device: links a device subkey to a master key</summary>
+        /// <summary>Multi-device: links a device subkey to an identity. Needs `control_chain` unless the hub already holds the chain (401 otherwise). The hub judges the cert against the higher of the two chains.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Wavvon.Sdk.Generated.Models.SubkeyCert? SubkeyCert { get; set; }
@@ -114,6 +122,7 @@ namespace Wavvon.Sdk.Generated.Auth.Verify
                 { "certifications", n => { Certifications = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.Certification>(global::Wavvon.Sdk.Generated.Models.Certification.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "challenge", n => { Challenge = n.GetStringValue(); } },
                 { "challenge_token", n => { ChallengeToken = n.GetStringValue(); } },
+                { "control_chain", n => { ControlChain = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.ControlRecord>(global::Wavvon.Sdk.Generated.Models.ControlRecord.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "invite_code", n => { InviteCode = n.GetStringValue(); } },
                 { "is_hub", n => { IsHub = n.GetBoolValue(); } },
                 { "public_key", n => { PublicKey = n.GetStringValue(); } },
@@ -134,6 +143,7 @@ namespace Wavvon.Sdk.Generated.Auth.Verify
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.Certification>("certifications", Certifications);
             writer.WriteStringValue("challenge", Challenge);
             writer.WriteStringValue("challenge_token", ChallengeToken);
+            writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.ControlRecord>("control_chain", ControlChain);
             writer.WriteStringValue("invite_code", InviteCode);
             writer.WriteBoolValue("is_hub", IsHub);
             writer.WriteStringValue("public_key", PublicKey);

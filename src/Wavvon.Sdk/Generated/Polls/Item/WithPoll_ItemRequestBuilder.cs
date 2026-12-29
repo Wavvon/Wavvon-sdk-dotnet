@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 using Wavvon.Sdk.Generated.Polls.Item.Vote;
 namespace Wavvon.Sdk.Generated.Polls.Item
 {
@@ -27,7 +28,7 @@ namespace Wavvon.Sdk.Generated.Polls.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithPoll_ItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/polls/{poll_id}", pathParameters)
+        public WithPoll_ItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/polls/{poll_id}{?channel_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -35,7 +36,7 @@ namespace Wavvon.Sdk.Generated.Polls.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithPoll_ItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/polls/{poll_id}", rawUrl)
+        public WithPoll_ItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/polls/{poll_id}{?channel_id*}", rawUrl)
         {
         }
         /// <summary>
@@ -45,11 +46,11 @@ namespace Wavvon.Sdk.Generated.Polls.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task DeleteAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Polls.Item.WithPoll_ItemRequestBuilder.WithPoll_ItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task DeleteAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Polls.Item.WithPoll_ItemRequestBuilder.WithPoll_ItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
@@ -58,20 +59,20 @@ namespace Wavvon.Sdk.Generated.Polls.Item
         /// <summary>
         /// Get a poll with vote totals and the caller&apos;s vote
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Polls.Item.WithPoll_GetResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.PollDetail"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Polls.Item.WithPoll_GetResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.PollDetail?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Polls.Item.WithPoll_ItemRequestBuilder.WithPoll_ItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Polls.Item.WithPoll_GetResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.PollDetail> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Polls.Item.WithPoll_ItemRequestBuilder.WithPoll_ItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Polls.Item.WithPoll_GetResponse>(requestInfo, global::Wavvon.Sdk.Generated.Polls.Item.WithPoll_GetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.PollDetail>(requestInfo, global::Wavvon.Sdk.Generated.Models.PollDetail.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Delete a poll (creator or admin)
@@ -80,11 +81,11 @@ namespace Wavvon.Sdk.Generated.Polls.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Polls.Item.WithPoll_ItemRequestBuilder.WithPoll_ItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Polls.Item.WithPoll_ItemRequestBuilder.WithPoll_ItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
@@ -98,11 +99,11 @@ namespace Wavvon.Sdk.Generated.Polls.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Polls.Item.WithPoll_ItemRequestBuilder.WithPoll_ItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Polls.Item.WithPoll_ItemRequestBuilder.WithPoll_ItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -118,6 +119,40 @@ namespace Wavvon.Sdk.Generated.Polls.Item
         public global::Wavvon.Sdk.Generated.Polls.Item.WithPoll_ItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Wavvon.Sdk.Generated.Polls.Item.WithPoll_ItemRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Delete a poll (creator or admin)
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithPoll_ItemRequestBuilderDeleteQueryParameters 
+        {
+            /// <summary>The channel it is in. Needed when an allied hub owns that channel (alliance-channels.md); ignored otherwise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("channel_id")]
+            public string? ChannelId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("channel_id")]
+            public string ChannelId { get; set; }
+#endif
+        }
+        /// <summary>
+        /// Get a poll with vote totals and the caller&apos;s vote
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithPoll_ItemRequestBuilderGetQueryParameters 
+        {
+            /// <summary>The channel it is in. Needed when an allied hub owns that channel (alliance-channels.md); ignored otherwise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("channel_id")]
+            public string? ChannelId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("channel_id")]
+            public string ChannelId { get; set; }
+#endif
         }
     }
 }

@@ -168,4 +168,37 @@ public sealed class AuthTests
         await WavvonAuth.AuthenticateAsync(http, Hub, identity, "x", cancellationToken: TestContext.Current.CancellationToken);
         Assert.DoesNotContain(hub.Bodies, b => b.Contains(Seed, StringComparison.OrdinalIgnoreCase));
     }
+
+    [Fact]
+    public async Task AProgramIdentityPresentsItsCertAndChainAndNoPrivateKey()
+    {
+        var hub = new ChallengeHub(scheme: "tagged-v2");
+        using var http = new HttpClient(hub.Handler);
+        using var identity = ProgramIdentity.Create("bot");
+        var session = await WavvonAuth.AuthenticateAsync(http, Hub, identity, cancellationToken: TestContext.Current.CancellationToken);
+        var verify = hub.Verifies[0];
+        Assert.Equal(identity.PublicKey, verify.GetProperty("public_key").GetString());
+        Assert.Equal(identity.PublicKey, verify.GetProperty("subkey_cert").GetProperty("subkey_pubkey").GetString());
+        var chain = verify.GetProperty("control_chain");
+        Assert.Equal(1, chain.GetArrayLength());
+        Assert.Equal(identity.IdentityId, chain[0].GetProperty("identity_id").GetString());
+        Assert.Equal("tok", session.Token);
+        using var doc = JsonDocument.Parse(identity.KeyFileJson());
+        foreach (var secret in new[] { "subkey_seed_hex", "controller_seed_hex" })
+        {
+            var hex = doc.RootElement.GetProperty(secret).GetString()!;
+            Assert.DoesNotContain(hub.Bodies, b => b.Contains(hex, StringComparison.OrdinalIgnoreCase));
+        }
+    }
+
+    [Fact]
+    public async Task ABareKeyPresentsNoCertAndNoChain()
+    {
+        var hub = new ChallengeHub();
+        using var http = new HttpClient(hub.Handler);
+        using var identity = Identity.FromSeed(Seed);
+        await WavvonAuth.AuthenticateAsync(http, Hub, identity, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.False(hub.Verifies[0].TryGetProperty("subkey_cert", out _));
+        Assert.False(hub.Verifies[0].TryGetProperty("control_chain", out _));
+    }
 }

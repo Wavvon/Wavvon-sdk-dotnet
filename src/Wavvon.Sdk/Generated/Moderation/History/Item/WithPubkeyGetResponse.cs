@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Moderation.History.Item
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
@@ -17,10 +18,10 @@ namespace Wavvon.Sdk.Generated.Moderation.History.Item
         /// <summary>The entries property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Wavvon.Sdk.Generated.Moderation.History.Item.WithPubkeyGetResponse_entries>? Entries { get; set; }
+        public List<global::Wavvon.Sdk.Generated.Models.ModerationHistoryEntry>? Entries { get; set; }
 #nullable restore
 #else
-        public List<global::Wavvon.Sdk.Generated.Moderation.History.Item.WithPubkeyGetResponse_entries> Entries { get; set; }
+        public List<global::Wavvon.Sdk.Generated.Models.ModerationHistoryEntry> Entries { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Moderation.History.Item.WithPubkeyGetResponse"/> and sets the default values.
@@ -47,7 +48,7 @@ namespace Wavvon.Sdk.Generated.Moderation.History.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "entries", n => { Entries = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Moderation.History.Item.WithPubkeyGetResponse_entries>(global::Wavvon.Sdk.Generated.Moderation.History.Item.WithPubkeyGetResponse_entries.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "entries", n => { Entries = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.ModerationHistoryEntry>(global::Wavvon.Sdk.Generated.Models.ModerationHistoryEntry.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -57,7 +58,7 @@ namespace Wavvon.Sdk.Generated.Moderation.History.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Moderation.History.Item.WithPubkeyGetResponse_entries>("entries", Entries);
+            writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.ModerationHistoryEntry>("entries", Entries);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

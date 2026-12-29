@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Nodes;
+using NSec.Cryptography;
 using Xunit;
 
 namespace Wavvon.Sdk.Tests;
@@ -36,7 +37,7 @@ public sealed class ConformanceTests
     }
 
     /// <summary>The named vector with every "@name" string replaced by fixtures[name].</summary>
-    private static JsonNode Vector(string name)
+    internal static JsonNode Vector(string name)
     {
         var (path, file) = Vectors.Value;
         if (file is null)
@@ -50,10 +51,10 @@ public sealed class ConformanceTests
         }
         var fixtures = file["fixtures"]!.AsObject();
         var vector = file["vectors"]![name] ?? throw new InvalidOperationException($"vector {name} missing from {path}");
-        return Resolve(vector.DeepClone(), fixtures);
+        return Resolve(vector.DeepClone(), fixtures)!;
     }
 
-    private static JsonNode Resolve(JsonNode node, JsonObject fixtures)
+    private static JsonNode? Resolve(JsonNode? node, JsonObject fixtures)
     {
         switch (node)
         {
@@ -62,13 +63,13 @@ public sealed class ConformanceTests
             case JsonObject o:
                 foreach (var key in o.Select(p => p.Key).ToList())
                 {
-                    o[key] = Resolve(o[key]!.DeepClone(), fixtures);
+                    o[key] = Resolve(o[key]?.DeepClone(), fixtures);
                 }
                 return o;
             case JsonArray a:
                 for (var i = 0; i < a.Count; i++)
                 {
-                    a[i] = Resolve(a[i]!.DeepClone(), fixtures);
+                    a[i] = Resolve(a[i]?.DeepClone(), fixtures);
                 }
                 return a;
             default:
@@ -76,9 +77,9 @@ public sealed class ConformanceTests
         }
     }
 
-    private static string Hex(byte[] bytes) => Convert.ToHexString(bytes).ToLowerInvariant();
+    internal static string Hex(byte[] bytes) => Convert.ToHexString(bytes).ToLowerInvariant();
 
-    private static string S(JsonNode node, string path) =>
+    internal static string S(JsonNode node, string path) =>
         path.Split('.').Aggregate(node, (n, key) => n[key]!).GetValue<string>();
 
     private static Func<string, string?> HeadersOf(JsonNode v, params (string Header, string Value)[] values) =>
@@ -157,46 +158,28 @@ public sealed class ConformanceTests
     }
 
     [Fact]
-    public void MasterDhPubkeySeedToX25519()
+    public void VoiceKeyWrapV2BetweenTwoDeviceKeys()
     {
-        var v = Vector("master_dh_pubkey");
-        using var identity = Identity.FromSeed(S(v, "inputs.seed"));
-        Assert.Equal(S(v, "dh_pubkey"), identity.DhPublicKey);
-    }
-
-    [Fact]
-    public void DhKeyRecordSigningBytesSignatureAndVerification()
-    {
-        var v = Vector("dh_key_record");
-        var bytes = DhKeys.SigningBytes(S(v, "inputs.pubkey"), S(v, "inputs.dh_pubkey"));
-        Assert.Equal(S(v, "signing_bytes"), Hex(bytes));
-        using var signer = Identity.FromSeed(S(v, "inputs.signer_seed"));
-        Assert.Equal(S(v, "signature"), Hex(signer.Sign(bytes)));
-        Assert.True(DhKeys.VerifyRecord(S(v, "inputs.pubkey"), S(v, "inputs.dh_pubkey"), S(v, "signature")));
-        Assert.False(DhKeys.VerifyRecord(S(v, "inputs.pubkey"), S(v, "inputs.pubkey"), S(v, "signature")));
-    }
-
-    [Fact]
-    public void VoiceKeyWrapAndUnwrapOnTheRecipientSide()
-    {
-        var v = Vector("voice_key_wrap");
-        using var sender = Identity.FromSeed(S(v, "inputs.sender_seed"));
-        using var recipient = Identity.FromSeed(S(v, "inputs.recipient_seed"));
+        var v = Vector("voice_key_wrap_v2");
+        using var sender = Key.Import(KeyAgreementAlgorithm.X25519, Convert.FromHexString(S(v, "inputs.sender_device_scalar")), KeyBlobFormat.RawPrivateKey);
+        using var recipient = Key.Import(KeyAgreementAlgorithm.X25519, Convert.FromHexString(S(v, "inputs.recipient_device_scalar")), KeyBlobFormat.RawPrivateKey);
+        var senderPub = sender.PublicKey.Export(KeyBlobFormat.RawPublicKey);
+        var recipientPub = recipient.PublicKey.Export(KeyBlobFormat.RawPublicKey);
+        var channel = S(v, "inputs.channel_id");
         var keyId = v["inputs"]!["key_id"]!.GetValue<uint>();
         var nonce = Convert.FromHexString(S(v, "inputs.wrap_nonce"));
         var ct = VoiceCrypto.KeyWrap(
-            sender,
-            Convert.FromHexString(recipient.DhPublicKey),
-            S(v, "inputs.channel_id"),
+            VoiceCrypto.WrapKey(sender, recipientPub, channel),
             Convert.FromHexString(S(v, "inputs.sender_key")),
             Convert.FromHexString(S(v, "inputs.nonce_salt")),
             keyId,
             nonce);
         Assert.Equal(S(v, "ciphertext"), Hex(ct));
-        var k = VoiceCrypto.KeyUnwrap(recipient, Convert.FromHexString(sender.DhPublicKey), S(v, "inputs.channel_id"), ct, nonce);
+        var k = VoiceCrypto.KeyUnwrap(VoiceCrypto.WrapKey(recipient, senderPub, channel), ct, nonce);
         Assert.Equal(S(v, "inputs.sender_key"), Hex(k.SenderKey));
         Assert.Equal(S(v, "inputs.nonce_salt"), Hex(k.NonceSalt));
         Assert.Equal(keyId, k.KeyId);
+        Assert.ThrowsAny<CryptographicException>(() => VoiceCrypto.KeyUnwrap(VoiceCrypto.WrapKey(recipient, senderPub, "another-channel"), ct, nonce));
     }
 
     [Theory]

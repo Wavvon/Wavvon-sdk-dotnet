@@ -12,9 +12,16 @@ using Wavvon.Sdk.Generated.Federation.AllianceRoles;
 using Wavvon.Sdk.Generated.Federation.BadgeOffer;
 using Wavvon.Sdk.Generated.Federation.BadgeRevocations;
 using Wavvon.Sdk.Generated.Federation.Banlist;
+using Wavvon.Sdk.Generated.Federation.DeviceSeen;
 using Wavvon.Sdk.Generated.Federation.Dm;
-using Wavvon.Sdk.Generated.Federation.Forum;
+using Wavvon.Sdk.Generated.Federation.Friends;
+using Wavvon.Sdk.Generated.Federation.IdentityControl;
+using Wavvon.Sdk.Generated.Federation.Link;
 using Wavvon.Sdk.Generated.Federation.Listing;
+using Wavvon.Sdk.Generated.Federation.Members;
+using Wavvon.Sdk.Generated.Federation.Recovery;
+using Wavvon.Sdk.Generated.Federation.RecoveryApprovalRequest;
+using Wavvon.Sdk.Generated.Federation.RecoveryTotp;
 using Wavvon.Sdk.Generated.Federation.Stickers;
 namespace Wavvon.Sdk.Generated.Federation
 {
@@ -54,20 +61,55 @@ namespace Wavvon.Sdk.Generated.Federation
         {
             get => new global::Wavvon.Sdk.Generated.Federation.Banlist.BanlistRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The deviceSeen property</summary>
+        public global::Wavvon.Sdk.Generated.Federation.DeviceSeen.DeviceSeenRequestBuilder DeviceSeen
+        {
+            get => new global::Wavvon.Sdk.Generated.Federation.DeviceSeen.DeviceSeenRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The dm property</summary>
         public global::Wavvon.Sdk.Generated.Federation.Dm.DmRequestBuilder Dm
         {
             get => new global::Wavvon.Sdk.Generated.Federation.Dm.DmRequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>The forum property</summary>
-        public global::Wavvon.Sdk.Generated.Federation.Forum.ForumRequestBuilder Forum
+        /// <summary>The friends property</summary>
+        public global::Wavvon.Sdk.Generated.Federation.Friends.FriendsRequestBuilder Friends
         {
-            get => new global::Wavvon.Sdk.Generated.Federation.Forum.ForumRequestBuilder(PathParameters, RequestAdapter);
+            get => new global::Wavvon.Sdk.Generated.Federation.Friends.FriendsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The identityControl property</summary>
+        public global::Wavvon.Sdk.Generated.Federation.IdentityControl.IdentityControlRequestBuilder IdentityControl
+        {
+            get => new global::Wavvon.Sdk.Generated.Federation.IdentityControl.IdentityControlRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The link property</summary>
+        public global::Wavvon.Sdk.Generated.Federation.Link.LinkRequestBuilder Link
+        {
+            get => new global::Wavvon.Sdk.Generated.Federation.Link.LinkRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The listing property</summary>
         public global::Wavvon.Sdk.Generated.Federation.Listing.ListingRequestBuilder Listing
         {
             get => new global::Wavvon.Sdk.Generated.Federation.Listing.ListingRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The members property</summary>
+        public global::Wavvon.Sdk.Generated.Federation.Members.MembersRequestBuilder Members
+        {
+            get => new global::Wavvon.Sdk.Generated.Federation.Members.MembersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The recovery property</summary>
+        public global::Wavvon.Sdk.Generated.Federation.Recovery.RecoveryRequestBuilder Recovery
+        {
+            get => new global::Wavvon.Sdk.Generated.Federation.Recovery.RecoveryRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The recoveryApprovalRequest property</summary>
+        public global::Wavvon.Sdk.Generated.Federation.RecoveryApprovalRequest.RecoveryApprovalRequestRequestBuilder RecoveryApprovalRequest
+        {
+            get => new global::Wavvon.Sdk.Generated.Federation.RecoveryApprovalRequest.RecoveryApprovalRequestRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The recoveryTotp property</summary>
+        public global::Wavvon.Sdk.Generated.Federation.RecoveryTotp.RecoveryTotpRequestBuilder RecoveryTotp
+        {
+            get => new global::Wavvon.Sdk.Generated.Federation.RecoveryTotp.RecoveryTotpRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The stickers property</summary>
         public global::Wavvon.Sdk.Generated.Federation.Stickers.StickersRequestBuilder Stickers

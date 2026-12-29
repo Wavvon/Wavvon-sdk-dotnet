@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Wavvon.Sdk.Generated.Models
 {
+    /// <summary>
+    /// `GET /me`. Required lists only what v0.2.0 already sent; the profile fields added since(pronouns, status, activities, colours, cover, favourite hubs and the privacy switches,birthday) are absent on an older hub, which a client reads as unset.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MeInfo : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>The accent_color property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -80,8 +81,6 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public List<global::Wavvon.Sdk.Generated.Models.MeInfo_favorite_hubs> FavoriteHubs { get; set; }
 #endif
-        /// <summary>The findable_by_allies property</summary>
-        public bool? FindableByAllies { get; set; }
         /// <summary>Badge ids hidden from other members on this card. Hubs advertising `badges.hide`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -168,7 +167,6 @@ namespace Wavvon.Sdk.Generated.Models
                 { "cover", n => { Cover = n.GetStringValue(); } },
                 { "display_name", n => { DisplayName = n.GetStringValue(); } },
                 { "favorite_hubs", n => { FavoriteHubs = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.MeInfo_favorite_hubs>(global::Wavvon.Sdk.Generated.Models.MeInfo_favorite_hubs.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "findable_by_allies", n => { FindableByAllies = n.GetBoolValue(); } },
                 { "hidden_badges", n => { HiddenBadges = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "name_color", n => { NameColor = n.GetStringValue(); } },
                 { "pronouns", n => { Pronouns = n.GetStringValue(); } },
@@ -195,7 +193,6 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteStringValue("cover", Cover);
             writer.WriteStringValue("display_name", DisplayName);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.MeInfo_favorite_hubs>("favorite_hubs", FavoriteHubs);
-            writer.WriteBoolValue("findable_by_allies", FindableByAllies);
             writer.WriteCollectionOfPrimitiveValues<string>("hidden_badges", HiddenBadges);
             writer.WriteStringValue("name_color", NameColor);
             writer.WriteStringValue("pronouns", Pronouns);

@@ -50,7 +50,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item
 #endif
         /// <summary>Shown on arrival (capability `channels.browse`). Null makes a channel inherit its category&apos;s; a category refuses null with 400. Needs channels.manage.</summary>
         public bool? DefaultShown { get; set; }
-        /// <summary>The description property</summary>
+        /// <summary>Absent keeps it; null or an empty string clears it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }

@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Hub.Settings
 {
     /// <summary>
@@ -35,20 +36,20 @@ namespace Wavvon.Sdk.Generated.Hub.Settings
         /// <summary>
         /// Besides the settings, `attachments_usage` is `{used_bytes, cap_bytes, warning, evictions}`: disk used by attachment blobs against `attachments_cap_bytes`, whether it is at `attachments_warn_percent`, and the blobs evicted for space since the hub started. `stream_limits` is the same object as on `/info`, and `landing` the one on the invite preview. `lobby_enabled` (boolean, default true) is the waiting-room switch set by `PATCH /admin/settings/lobby`, and `challenge_difficulty` (`easy` or `medium`, default `easy`) the anti-spam difficulty set by `PATCH /admin/settings/challenge`; both are advertised as the `settings.readback` capability. Requires `hub.settings`.
         /// </summary>
-        /// <returns>A <see cref="Stream"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.HubSettings"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<Stream?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.HubSettings?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<Stream> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.HubSettings> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.HubSettings>(requestInfo, global::Wavvon.Sdk.Generated.Models.HubSettings.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Besides the settings, `attachments_usage` is `{used_bytes, cap_bytes, warning, evictions}`: disk used by attachment blobs against `attachments_cap_bytes`, whether it is at `attachments_warn_percent`, and the blobs evicted for space since the hub started. `stream_limits` is the same object as on `/info`, and `landing` the one on the invite preview. `lobby_enabled` (boolean, default true) is the waiting-room switch set by `PATCH /admin/settings/lobby`, and `challenge_difficulty` (`easy` or `medium`, default `easy`) the anti-spam difficulty set by `PATCH /admin/settings/challenge`; both are advertised as the `settings.readback` capability. Requires `hub.settings`.
@@ -66,6 +67,7 @@ namespace Wavvon.Sdk.Generated.Hub.Settings
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>

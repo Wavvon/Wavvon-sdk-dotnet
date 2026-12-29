@@ -14,8 +14,18 @@ namespace Wavvon.Sdk.Generated.Identity.Pairing.Offer
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Must equal the stored chain&apos;s head sequence (409 otherwise).</summary>
+        public long? ControlSeq { get; set; }
         /// <summary>The expires_at property</summary>
         public long? ExpiresAt { get; set; }
+        /// <summary>Must equal the stored chain&apos;s head hash (409 otherwise).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? HeadHash { get; set; }
+#nullable restore
+#else
+        public string HeadHash { get; set; }
+#endif
         /// <summary>The home_hubs property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -24,16 +34,16 @@ namespace Wavvon.Sdk.Generated.Identity.Pairing.Offer
 #else
         public List<string> HomeHubs { get; set; }
 #endif
-        /// <summary>The issued_at property</summary>
-        public long? IssuedAt { get; set; }
-        /// <summary>The master_pubkey property</summary>
+        /// <summary>The identity_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? MasterPubkey { get; set; }
+        public string? IdentityId { get; set; }
 #nullable restore
 #else
-        public string MasterPubkey { get; set; }
+        public string IdentityId { get; set; }
 #endif
+        /// <summary>The issued_at property</summary>
+        public long? IssuedAt { get; set; }
         /// <summary>The pairing_token property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -75,10 +85,12 @@ namespace Wavvon.Sdk.Generated.Identity.Pairing.Offer
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "control_seq", n => { ControlSeq = n.GetLongValue(); } },
                 { "expires_at", n => { ExpiresAt = n.GetLongValue(); } },
+                { "head_hash", n => { HeadHash = n.GetStringValue(); } },
                 { "home_hubs", n => { HomeHubs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "identity_id", n => { IdentityId = n.GetStringValue(); } },
                 { "issued_at", n => { IssuedAt = n.GetLongValue(); } },
-                { "master_pubkey", n => { MasterPubkey = n.GetStringValue(); } },
                 { "pairing_token", n => { PairingToken = n.GetStringValue(); } },
                 { "signature", n => { Signature = n.GetStringValue(); } },
             };
@@ -90,10 +102,12 @@ namespace Wavvon.Sdk.Generated.Identity.Pairing.Offer
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteLongValue("control_seq", ControlSeq);
             writer.WriteLongValue("expires_at", ExpiresAt);
+            writer.WriteStringValue("head_hash", HeadHash);
             writer.WriteCollectionOfPrimitiveValues<string>("home_hubs", HomeHubs);
+            writer.WriteStringValue("identity_id", IdentityId);
             writer.WriteLongValue("issued_at", IssuedAt);
-            writer.WriteStringValue("master_pubkey", MasterPubkey);
             writer.WriteStringValue("pairing_token", PairingToken);
             writer.WriteStringValue("signature", Signature);
             writer.WriteAdditionalData(AdditionalData);

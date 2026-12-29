@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using Wavvon.Sdk.Generated.Admin.Certs.Item;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Admin.Certs
 {
     /// <summary>
@@ -48,20 +49,20 @@ namespace Wavvon.Sdk.Generated.Admin.Certs
         /// <summary>
         /// List cert issuances, newest first (admin; paged on hubs advertising list.cursor.admin)
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Admin.Certs.Certs&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.CertIssuance&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Admin.Certs.Certs>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Admin.Certs.CertsRequestBuilder.CertsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.CertIssuance>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Admin.Certs.CertsRequestBuilder.CertsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Admin.Certs.Certs>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Admin.Certs.CertsRequestBuilder.CertsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.CertIssuance>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Admin.Certs.CertsRequestBuilder.CertsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Admin.Certs.Certs>(requestInfo, global::Wavvon.Sdk.Generated.Admin.Certs.Certs.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.CertIssuance>(requestInfo, global::Wavvon.Sdk.Generated.Models.CertIssuance.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>

@@ -48,7 +48,7 @@ namespace Wavvon.Sdk.Generated.Models
         public int? MaxLen { get; set; }
         /// <summary>The min_choices property</summary>
         public int? MinChoices { get; set; }
-        /// <summary>The multiline property</summary>
+        /// <summary>False when left out of a request.</summary>
         public bool? Multiline { get; set; }
         /// <summary>The prompt property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -66,7 +66,6 @@ namespace Wavvon.Sdk.Generated.Models
         public SurveyQuestionAdmin()
         {
             AdditionalData = new Dictionary<string, object>();
-            Multiline = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

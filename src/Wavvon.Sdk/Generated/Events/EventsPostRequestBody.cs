@@ -35,6 +35,8 @@ namespace Wavvon.Sdk.Generated.Events
         public long? EndsAt { get; set; }
         /// <summary>The hub_wide property</summary>
         public bool? HubWide { get; set; }
+        /// <summary>Made by the client and adopted by the hub, which makes one when it is absent. The same request sent again answers with what is stored; an id used by someone else or somewhere else is 409 `id_taken`.</summary>
+        public Guid? Id { get; set; }
         /// <summary>The location property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -94,6 +96,7 @@ namespace Wavvon.Sdk.Generated.Events
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "ends_at", n => { EndsAt = n.GetLongValue(); } },
                 { "hub_wide", n => { HubWide = n.GetBoolValue(); } },
+                { "id", n => { Id = n.GetGuidValue(); } },
                 { "location", n => { Location = n.GetStringValue(); } },
                 { "propagate_to_children", n => { PropagateToChildren = n.GetBoolValue(); } },
                 { "reminder_minutes", n => { ReminderMinutes = n.GetLongValue(); } },
@@ -113,6 +116,7 @@ namespace Wavvon.Sdk.Generated.Events
             writer.WriteStringValue("description", Description);
             writer.WriteLongValue("ends_at", EndsAt);
             writer.WriteBoolValue("hub_wide", HubWide);
+            writer.WriteGuidValue("id", Id);
             writer.WriteStringValue("location", Location);
             writer.WriteBoolValue("propagate_to_children", PropagateToChildren);
             writer.WriteLongValue("reminder_minutes", ReminderMinutes);

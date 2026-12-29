@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Users.Item.Permissions.Why
 {
     /// <summary>
@@ -35,20 +36,20 @@ namespace Wavvon.Sdk.Generated.Users.Item.Permissions.Why
         /// <summary>
         /// Answers *role Moderators, allowed on #general*. Two axes are debuggable by reading and not by guessing, and every operator question about permissions is this one. Reading your own answer is always allowed; reading someone else&apos;s needs `members.read`.`sources` is every row bearing on the answer, in the order the resolver folds them: the hub-wide baseline first, then the channel&apos;s ancestor chain root to target. An owner&apos;s answer carries `is_owner` and no sources, because no role explains it.
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Users.Item.Permissions.Why.WhyGetResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.PermissionExplanation"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Users.Item.Permissions.Why.WhyGetResponse?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Users.Item.Permissions.Why.WhyRequestBuilder.WhyRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.PermissionExplanation?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Users.Item.Permissions.Why.WhyRequestBuilder.WhyRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Users.Item.Permissions.Why.WhyGetResponse> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Users.Item.Permissions.Why.WhyRequestBuilder.WhyRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.PermissionExplanation> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Users.Item.Permissions.Why.WhyRequestBuilder.WhyRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Users.Item.Permissions.Why.WhyGetResponse>(requestInfo, global::Wavvon.Sdk.Generated.Users.Item.Permissions.Why.WhyGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.PermissionExplanation>(requestInfo, global::Wavvon.Sdk.Generated.Models.PermissionExplanation.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Answers *role Moderators, allowed on #general*. Two axes are debuggable by reading and not by guessing, and every operator question about permissions is this one. Reading your own answer is always allowed; reading someone else&apos;s needs `members.read`.`sources` is every row bearing on the answer, in the order the resolver folds them: the hub-wide baseline first, then the channel&apos;s ancestor chain root to target. An owner&apos;s answer carries `is_owner` and no sources, because no role explains it.

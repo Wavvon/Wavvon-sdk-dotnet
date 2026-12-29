@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 using Wavvon.Sdk.Generated.Soundboard.Item;
 using Wavvon.Sdk.Generated.Soundboard.Settings;
 namespace Wavvon.Sdk.Generated.Soundboard
@@ -54,41 +55,41 @@ namespace Wavvon.Sdk.Generated.Soundboard
         /// <summary>
         /// Any authenticated member may list; playing one is gated separately by use_soundboard. There is no cap on the number of clips, so clients page to exhaustion.
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Soundboard.Soundboard&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.SoundboardClip&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Soundboard.Soundboard>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Soundboard.SoundboardRequestBuilder.SoundboardRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.SoundboardClip>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Soundboard.SoundboardRequestBuilder.SoundboardRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Soundboard.Soundboard>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Soundboard.SoundboardRequestBuilder.SoundboardRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.SoundboardClip>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Soundboard.SoundboardRequestBuilder.SoundboardRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Soundboard.Soundboard>(requestInfo, global::Wavvon.Sdk.Generated.Soundboard.Soundboard.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.SoundboardClip>(requestInfo, global::Wavvon.Sdk.Generated.Models.SoundboardClip.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>
         /// Multipart upload: `name` (text), optional `emoji` (text), `audio` (Opus-in-Ogg file). The duration and byte limits are the hub&apos;s (`GET /soundboard/settings`; 10 s and 512 KB by default). There is no cap on the number of clips.
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Soundboard.SoundboardPostResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.SoundboardClip"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Soundboard.SoundboardPostResponse?> PostAsync(MultipartBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.SoundboardClip?> PostAsync(MultipartBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Soundboard.SoundboardPostResponse> PostAsync(MultipartBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.SoundboardClip> PostAsync(MultipartBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Soundboard.SoundboardPostResponse>(requestInfo, global::Wavvon.Sdk.Generated.Soundboard.SoundboardPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.SoundboardClip>(requestInfo, global::Wavvon.Sdk.Generated.Models.SoundboardClip.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Any authenticated member may list; playing one is gated separately by use_soundboard. There is no cap on the number of clips, so clients page to exhaustion.

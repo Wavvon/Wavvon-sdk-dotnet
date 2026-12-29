@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using Wavvon.Sdk.Generated.Admin.Stickers.Blocklist.Item;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Admin.Stickers.Blocklist
 {
     /// <summary>
@@ -48,20 +49,20 @@ namespace Wavvon.Sdk.Generated.Admin.Stickers.Blocklist
         /// <summary>
         /// Blocked hashes, newest first (stickers.moderate)
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Admin.Stickers.Blocklist.Blocklist&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.BlockedSticker&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Admin.Stickers.Blocklist.Blocklist>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Admin.Stickers.Blocklist.BlocklistRequestBuilder.BlocklistRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.BlockedSticker>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Admin.Stickers.Blocklist.BlocklistRequestBuilder.BlocklistRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Admin.Stickers.Blocklist.Blocklist>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Admin.Stickers.Blocklist.BlocklistRequestBuilder.BlocklistRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.BlockedSticker>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Admin.Stickers.Blocklist.BlocklistRequestBuilder.BlocklistRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Admin.Stickers.Blocklist.Blocklist>(requestInfo, global::Wavvon.Sdk.Generated.Admin.Stickers.Blocklist.Blocklist.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.BlockedSticker>(requestInfo, global::Wavvon.Sdk.Generated.Models.BlockedSticker.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>

@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Admin.AuditLog
 {
     /// <summary>
@@ -35,20 +36,20 @@ namespace Wavvon.Sdk.Generated.Admin.AuditLog
         /// <summary>
         /// Pages backwards: each page holds entries older than `cursor`. Apps that replay the log forwards use `GET /me/events`.
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Admin.AuditLog.AuditLog&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.AuditLogEntry&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Admin.AuditLog.AuditLog>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Admin.AuditLog.AuditLogRequestBuilder.AuditLogRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.AuditLogEntry>?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Admin.AuditLog.AuditLogRequestBuilder.AuditLogRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Admin.AuditLog.AuditLog>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Admin.AuditLog.AuditLogRequestBuilder.AuditLogRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.AuditLogEntry>> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Admin.AuditLog.AuditLogRequestBuilder.AuditLogRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Admin.AuditLog.AuditLog>(requestInfo, global::Wavvon.Sdk.Generated.Admin.AuditLog.AuditLog.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.AuditLogEntry>(requestInfo, global::Wavvon.Sdk.Generated.Models.AuditLogEntry.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>

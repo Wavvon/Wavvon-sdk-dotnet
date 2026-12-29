@@ -14,7 +14,7 @@ namespace Wavvon.Sdk.Generated.Soundboard.Settings
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The max_clip_secs property</summary>
+        /// <summary>1 to 60, checked by the hub.</summary>
         public long? MaxClipSecs { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Soundboard.Settings.SettingsPatchRequestBody"/> and sets the default values.

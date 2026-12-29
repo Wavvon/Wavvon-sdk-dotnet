@@ -22,8 +22,14 @@ namespace Wavvon.Sdk.Generated.Auth.Verify
 #else
         public string CanonicalPubkey { get; set; }
 #endif
-        /// <summary>&apos;lobby&apos; means the user must complete PoW in /lobby before full access.&apos;alliance_voice&apos; is a visitor from an allied hub, admitted to one sharedvoice channel and confined to /info, the DH-key routes and /ws.&apos;peer&apos; is a federating hub (sent `is_hub: true` and is not a member),confined to the federation routes and refused at /ws.</summary>
-        public global::Wavvon.Sdk.Generated.Auth.Verify.VerifyPostResponse_scope? Scope { get; set; }
+        /// <summary>&apos;lobby&apos; means the user must complete PoW in /lobby before full access.&apos;alliance_voice&apos; is a visitor from an allied hub, admitted to one sharedvoice channel and confined to /info, the DH-key routes and /ws.&apos;peer&apos; is a federating hub (sent `is_hub: true` and is not a member),confined to the federation routes and refused at /ws.Known values: `member`, `lobby`, `alliance_voice`, `peer`. A newer hub may add a value: read an unknown one as a session this client does not know.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Scope { get; set; }
+#nullable restore
+#else
+        public string Scope { get; set; }
+#endif
         /// <summary>Session token, 32 random bytes hex. Send as `Authorization: Bearer &lt;token&gt;` and as `/ws?token=`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -58,7 +64,7 @@ namespace Wavvon.Sdk.Generated.Auth.Verify
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "canonical_pubkey", n => { CanonicalPubkey = n.GetStringValue(); } },
-                { "scope", n => { Scope = n.GetEnumValue<global::Wavvon.Sdk.Generated.Auth.Verify.VerifyPostResponse_scope>(); } },
+                { "scope", n => { Scope = n.GetStringValue(); } },
                 { "token", n => { Token = n.GetStringValue(); } },
             };
         }
@@ -70,7 +76,7 @@ namespace Wavvon.Sdk.Generated.Auth.Verify
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("canonical_pubkey", CanonicalPubkey);
-            writer.WriteEnumValue<global::Wavvon.Sdk.Generated.Auth.Verify.VerifyPostResponse_scope>("scope", Scope);
+            writer.WriteStringValue("scope", Scope);
             writer.WriteStringValue("token", Token);
             writer.WriteAdditionalData(AdditionalData);
         }

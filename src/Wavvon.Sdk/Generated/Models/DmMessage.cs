@@ -42,13 +42,13 @@ namespace Wavvon.Sdk.Generated.Models
         public long? CreatedAt { get; set; }
         /// <summary>The delivery_failed property</summary>
         public bool? DeliveryFailed { get; set; }
-        /// <summary>1-on-1 encrypted envelope (docs/wire-format.md).</summary>
+        /// <summary>1-on-1 encrypted envelope, v3 (wire-format.md).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Wavvon.Sdk.Generated.Models.DmMessage_encrypted_envelope? EncryptedEnvelope { get; set; }
+        public global::Wavvon.Sdk.Generated.Models.DmEnvelopeV3? EncryptedEnvelope { get; set; }
 #nullable restore
 #else
-        public global::Wavvon.Sdk.Generated.Models.DmMessage_encrypted_envelope EncryptedEnvelope { get; set; }
+        public global::Wavvon.Sdk.Generated.Models.DmEnvelopeV3 EncryptedEnvelope { get; set; }
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -106,7 +106,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "conversation_id", n => { ConversationId = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetLongValue(); } },
                 { "delivery_failed", n => { DeliveryFailed = n.GetBoolValue(); } },
-                { "encrypted_envelope", n => { EncryptedEnvelope = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.DmMessage_encrypted_envelope>(global::Wavvon.Sdk.Generated.Models.DmMessage_encrypted_envelope.CreateFromDiscriminatorValue); } },
+                { "encrypted_envelope", n => { EncryptedEnvelope = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.DmEnvelopeV3>(global::Wavvon.Sdk.Generated.Models.DmEnvelopeV3.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "is_encrypted", n => { IsEncrypted = n.GetBoolValue(); } },
                 { "sender", n => { Sender = n.GetStringValue(); } },
@@ -125,7 +125,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteStringValue("conversation_id", ConversationId);
             writer.WriteLongValue("created_at", CreatedAt);
             writer.WriteBoolValue("delivery_failed", DeliveryFailed);
-            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.DmMessage_encrypted_envelope>("encrypted_envelope", EncryptedEnvelope);
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.DmEnvelopeV3>("encrypted_envelope", EncryptedEnvelope);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("is_encrypted", IsEncrypted);
             writer.WriteStringValue("sender", Sender);

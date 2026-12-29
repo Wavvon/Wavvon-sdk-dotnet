@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Join.Item
 {
     /// <summary>
@@ -33,22 +34,22 @@ namespace Wavvon.Sdk.Generated.Join.Item
         {
         }
         /// <summary>
-        /// Preview an invite (public)
+        /// A caller that does not accept HTML gets the preview below. A browser gets the hub&apos;s own page instead: the hosted web client straight away when the hub hosts one and the admin lists no other client (or with `?client=hosted`), otherwise an &quot;Open with...&quot; page listing the hosted client and the entries of `GET /invite-clients`, or the hub&apos;s address when there is nothing to list. A retired code is 404 either way.
         /// </summary>
-        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Join.Item.WithCodeGetResponse"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.InvitePreview"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Join.Item.WithCodeGetResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.InvitePreview?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Join.Item.WithCodeGetResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.InvitePreview> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Join.Item.WithCodeGetResponse>(requestInfo, global::Wavvon.Sdk.Generated.Join.Item.WithCodeGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.InvitePreview>(requestInfo, global::Wavvon.Sdk.Generated.Models.InvitePreview.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Increments the invite&apos;s use count and auto-approves the caller, bypassing the approval queue, except while a join application is enabled or a ban-evasion flag holds the caller. An invite bound to the caller&apos;s key approves through an application too, and lets the member declare an app profile without `apps.register` (capability `apps.boundinvite`).
@@ -68,7 +69,7 @@ namespace Wavvon.Sdk.Generated.Join.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Preview an invite (public)
+        /// A caller that does not accept HTML gets the preview below. A browser gets the hub&apos;s own page instead: the hosted web client straight away when the hub hosts one and the admin lists no other client (or with `?client=hosted`), otherwise an &quot;Open with...&quot; page listing the hosted client and the entries of `GET /invite-clients`, or the hub&apos;s address when there is nothing to list. A retired code is 404 either way.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

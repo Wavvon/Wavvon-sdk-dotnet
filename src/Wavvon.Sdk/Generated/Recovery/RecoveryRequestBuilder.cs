@@ -6,10 +6,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 using System;
-using Wavvon.Sdk.Generated.Recovery.Contacts;
-using Wavvon.Sdk.Generated.Recovery.Requests;
-using Wavvon.Sdk.Generated.Recovery.RotateKey;
-using Wavvon.Sdk.Generated.Recovery.RotationRequest;
+using Wavvon.Sdk.Generated.Recovery.Passkey;
+using Wavvon.Sdk.Generated.Recovery.PasskeyJs;
 namespace Wavvon.Sdk.Generated.Recovery
 {
     /// <summary>
@@ -18,25 +16,15 @@ namespace Wavvon.Sdk.Generated.Recovery
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RecoveryRequestBuilder : BaseRequestBuilder
     {
-        /// <summary>The contacts property</summary>
-        public global::Wavvon.Sdk.Generated.Recovery.Contacts.ContactsRequestBuilder Contacts
+        /// <summary>The passkey property</summary>
+        public global::Wavvon.Sdk.Generated.Recovery.Passkey.PasskeyRequestBuilder Passkey
         {
-            get => new global::Wavvon.Sdk.Generated.Recovery.Contacts.ContactsRequestBuilder(PathParameters, RequestAdapter);
+            get => new global::Wavvon.Sdk.Generated.Recovery.Passkey.PasskeyRequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>The requests property</summary>
-        public global::Wavvon.Sdk.Generated.Recovery.Requests.RequestsRequestBuilder Requests
+        /// <summary>The passkeyJs property</summary>
+        public global::Wavvon.Sdk.Generated.Recovery.PasskeyJs.PasskeyJsRequestBuilder PasskeyJs
         {
-            get => new global::Wavvon.Sdk.Generated.Recovery.Requests.RequestsRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The rotateKey property</summary>
-        public global::Wavvon.Sdk.Generated.Recovery.RotateKey.RotateKeyRequestBuilder RotateKey
-        {
-            get => new global::Wavvon.Sdk.Generated.Recovery.RotateKey.RotateKeyRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The rotationRequest property</summary>
-        public global::Wavvon.Sdk.Generated.Recovery.RotationRequest.RotationRequestRequestBuilder RotationRequest
-        {
-            get => new global::Wavvon.Sdk.Generated.Recovery.RotationRequest.RotationRequestRequestBuilder(PathParameters, RequestAdapter);
+            get => new global::Wavvon.Sdk.Generated.Recovery.PasskeyJs.PasskeyJsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Recovery.RecoveryRequestBuilder"/> and sets the default values.

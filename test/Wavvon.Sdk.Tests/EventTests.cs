@@ -11,12 +11,38 @@ namespace Wavvon.Sdk.Tests;
 public sealed class ParseTests
 {
     [Fact]
+    public void IdentityFramesAreTyped()
+    {
+        var changed = Assert.IsType<IdentityControlChangedEvent>(WsEvent.Parse("""{"type":"identity_control_changed","identity_id":"id","sequence":3}"""));
+        Assert.Equal(("id", 3UL), (changed.IdentityId, changed.Sequence));
+        var recovery = Assert.IsType<IdentityRecoveryRequestedEvent>(WsEvent.Parse(
+            """{"type":"identity_recovery_requested","identity_id":"id","request_id":"r","request_hash":"h","running_hub":"k","device_label":"laptop","opened_at":5,"wait_ends_at":null}"""));
+        Assert.Null(recovery.WaitEndsAt);
+        Assert.Equal("laptop", recovery.DeviceLabel);
+        var approval = Assert.IsType<RecoveryApprovalRequestedEvent>(WsEvent.Parse(
+            """{"type":"recovery_approval_requested","friend_id":"f","identity_id":"id","request_id":"r","request_hash":"h","factor_id":"x","salt":"00","running_hub_url":"https://a","device_label":"d","opened_at":9}"""));
+        Assert.Equal("https://a", approval.RunningHubUrl);
+        Assert.IsType<UnknownEvent>(WsEvent.Parse("""{"type":"identity_control_changed","identity_id":"id","sequence":"three"}"""));
+    }
+
+    [Fact]
     public void TypesKnownFrames()
     {
         var e = Assert.IsType<ReplayUnavailableEvent>(WsEvent.Parse("""{"type":"replay_unavailable","earliest_seq":5,"earliest_at":1}"""));
         Assert.Equal(5, e.EarliestSeq);
         var typing = Assert.IsType<TypingEvent>(WsEvent.Parse("""{"type":"typing","channel_id":"c","public_key":"p","display_name":null,"typing":true}"""));
         Assert.True(typing.IsTyping);
+    }
+
+    [Fact]
+    public void ADmNamesItsMessageWhenTheHubDoes()
+    {
+        var dm = Assert.IsType<DmEvent>(WsEvent.Parse("""{"type":"dm","conversation_id":"c","message_id":"m","sender":"s","sender_name":null,"content":"hi","timestamp":4}"""));
+        Assert.Equal("m", dm.MessageId);
+        var old = Assert.IsType<DmEvent>(WsEvent.Parse("""{"type":"dm","conversation_id":"c","sender":"s","sender_name":null,"content":"hi","timestamp":4}"""));
+        Assert.Null(old.MessageId);
+        var failed = Assert.IsType<DmDeliveryFailedEvent>(WsEvent.Parse("""{"type":"dm_delivery_failed","conversation_id":"c","message_id":"m"}"""));
+        Assert.Equal("m", failed.MessageId);
     }
 
     [Fact]

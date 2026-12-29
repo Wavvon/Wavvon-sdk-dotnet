@@ -50,7 +50,7 @@ namespace Wavvon.Sdk.Generated.Roles.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The permissions property</summary>
+        /// <summary>An empty list clears every permission; absent or null keeps them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Permissions { get; set; }
@@ -60,6 +60,8 @@ namespace Wavvon.Sdk.Generated.Roles.Item
 #endif
         /// <summary>The priority property</summary>
         public long? Priority { get; set; }
+        /// <summary>Refused with 400 outside 0 to 1,000,000, and on the built-in everyone role. Capability `roles.talkpower`.</summary>
+        public long? TalkPower { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Roles.Item.WithRole_PatchRequestBody"/> and sets the default values.
         /// </summary>
@@ -93,6 +95,7 @@ namespace Wavvon.Sdk.Generated.Roles.Item
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "permissions", n => { Permissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "priority", n => { Priority = n.GetLongValue(); } },
+                { "talk_power", n => { TalkPower = n.GetLongValue(); } },
             };
         }
         /// <summary>
@@ -110,6 +113,7 @@ namespace Wavvon.Sdk.Generated.Roles.Item
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfPrimitiveValues<string>("permissions", Permissions);
             writer.WriteLongValue("priority", Priority);
+            writer.WriteLongValue("talk_power", TalkPower);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

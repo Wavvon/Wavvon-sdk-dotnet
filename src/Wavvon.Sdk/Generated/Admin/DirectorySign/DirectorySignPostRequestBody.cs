@@ -30,7 +30,7 @@ namespace Wavvon.Sdk.Generated.Admin.DirectorySign
 #else
         public string HubUrl { get; set; }
 #endif
-        /// <summary>The invite_code property</summary>
+        /// <summary>The invite the listing offers; null offers none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? InviteCode { get; set; }

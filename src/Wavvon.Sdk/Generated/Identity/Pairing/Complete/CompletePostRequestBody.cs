@@ -15,13 +15,21 @@ namespace Wavvon.Sdk.Generated.Identity.Pairing.Complete
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The cert property</summary>
+        /// <summary>Signed by the controller key of the identity&apos;s control chain (wire-format.md). Live when signed in the head&apos;s era or carried by the head.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Wavvon.Sdk.Generated.Models.SubkeyCert? Cert { get; set; }
 #nullable restore
 #else
         public global::Wavvon.Sdk.Generated.Models.SubkeyCert Cert { get; set; }
+#endif
+        /// <summary>The history_sha256 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? HistorySha256 { get; set; }
+#nullable restore
+#else
+        public string HistorySha256 { get; set; }
 #endif
         /// <summary>The pairing_token property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -39,13 +47,13 @@ namespace Wavvon.Sdk.Generated.Identity.Pairing.Complete
 #else
         public string WrappedBlobKeyHex { get; set; }
 #endif
-        /// <summary>The wrapped_dh_seed_hex property</summary>
+        /// <summary>The wrapped_history_key_hex property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? WrappedDhSeedHex { get; set; }
+        public string? WrappedHistoryKeyHex { get; set; }
 #nullable restore
 #else
-        public string WrappedDhSeedHex { get; set; }
+        public string WrappedHistoryKeyHex { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Identity.Pairing.Complete.CompletePostRequestBody"/> and sets the default values.
@@ -73,9 +81,10 @@ namespace Wavvon.Sdk.Generated.Identity.Pairing.Complete
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "cert", n => { Cert = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.SubkeyCert>(global::Wavvon.Sdk.Generated.Models.SubkeyCert.CreateFromDiscriminatorValue); } },
+                { "history_sha256", n => { HistorySha256 = n.GetStringValue(); } },
                 { "pairing_token", n => { PairingToken = n.GetStringValue(); } },
                 { "wrapped_blob_key_hex", n => { WrappedBlobKeyHex = n.GetStringValue(); } },
-                { "wrapped_dh_seed_hex", n => { WrappedDhSeedHex = n.GetStringValue(); } },
+                { "wrapped_history_key_hex", n => { WrappedHistoryKeyHex = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -86,9 +95,10 @@ namespace Wavvon.Sdk.Generated.Identity.Pairing.Complete
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.SubkeyCert>("cert", Cert);
+            writer.WriteStringValue("history_sha256", HistorySha256);
             writer.WriteStringValue("pairing_token", PairingToken);
             writer.WriteStringValue("wrapped_blob_key_hex", WrappedBlobKeyHex);
-            writer.WriteStringValue("wrapped_dh_seed_hex", WrappedDhSeedHex);
+            writer.WriteStringValue("wrapped_history_key_hex", WrappedHistoryKeyHex);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

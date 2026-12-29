@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using Wavvon.Sdk.Generated.Alliances.Item.Managers.Item;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Alliances.Item.Managers
 {
     /// <summary>
@@ -48,20 +49,20 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Managers
         /// <summary>
         /// The per-alliance grant list (decisions.md, &quot;Alliance permissions&quot;): the local roles that may invite another hub into this alliance, share and unshare a channel in it, and set the per-share policies. `alliances.manage` answers for every alliance and is not listed here. Readable by anyone who may act on this alliance, and by holders of `roles.manage`, who edit it. Present only on hubs advertising `alliance.permissions`.
         /// </summary>
-        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Alliances.Item.Managers.Managers&gt;</returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.AllianceManager&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<List<global::Wavvon.Sdk.Generated.Alliances.Item.Managers.Managers>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.AllianceManager>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<List<global::Wavvon.Sdk.Generated.Alliances.Item.Managers.Managers>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.AllianceManager>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Alliances.Item.Managers.Managers>(requestInfo, global::Wavvon.Sdk.Generated.Alliances.Item.Managers.Managers.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.AllianceManager>(requestInfo, global::Wavvon.Sdk.Generated.Models.AllianceManager.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>

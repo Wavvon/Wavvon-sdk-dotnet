@@ -30,6 +30,8 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Posts
 #else
         public string Body { get; set; }
 #endif
+        /// <summary>Made by the client and adopted by the hub, which makes one when it is absent. The same request sent again answers with what is stored; an id used by someone else or somewhere else is 409 `id_taken`.</summary>
+        public Guid? Id { get; set; }
         /// <summary>The tag_ids property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -73,6 +75,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Posts
             {
                 { "attachment_ids", n => { AttachmentIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "body", n => { Body = n.GetStringValue(); } },
+                { "id", n => { Id = n.GetGuidValue(); } },
                 { "tag_ids", n => { TagIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
             };
@@ -86,6 +89,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Posts
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("attachment_ids", AttachmentIds);
             writer.WriteStringValue("body", Body);
+            writer.WriteGuidValue("id", Id);
             writer.WriteCollectionOfPrimitiveValues<string>("tag_ids", TagIds);
             writer.WriteStringValue("title", Title);
             writer.WriteAdditionalData(AdditionalData);

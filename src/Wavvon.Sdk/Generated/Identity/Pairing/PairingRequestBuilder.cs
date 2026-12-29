@@ -8,7 +8,9 @@ using System.Threading.Tasks;
 using System;
 using Wavvon.Sdk.Generated.Identity.Pairing.Claim;
 using Wavvon.Sdk.Generated.Identity.Pairing.Complete;
+using Wavvon.Sdk.Generated.Identity.Pairing.History;
 using Wavvon.Sdk.Generated.Identity.Pairing.Offer;
+using Wavvon.Sdk.Generated.Identity.Pairing.Refuse;
 using Wavvon.Sdk.Generated.Identity.Pairing.Status;
 namespace Wavvon.Sdk.Generated.Identity.Pairing
 {
@@ -28,10 +30,20 @@ namespace Wavvon.Sdk.Generated.Identity.Pairing
         {
             get => new global::Wavvon.Sdk.Generated.Identity.Pairing.Complete.CompleteRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The history property</summary>
+        public global::Wavvon.Sdk.Generated.Identity.Pairing.History.HistoryRequestBuilder History
+        {
+            get => new global::Wavvon.Sdk.Generated.Identity.Pairing.History.HistoryRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The offer property</summary>
         public global::Wavvon.Sdk.Generated.Identity.Pairing.Offer.OfferRequestBuilder Offer
         {
             get => new global::Wavvon.Sdk.Generated.Identity.Pairing.Offer.OfferRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The refuse property</summary>
+        public global::Wavvon.Sdk.Generated.Identity.Pairing.Refuse.RefuseRequestBuilder Refuse
+        {
+            get => new global::Wavvon.Sdk.Generated.Identity.Pairing.Refuse.RefuseRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The status property</summary>
         public global::Wavvon.Sdk.Generated.Identity.Pairing.Status.StatusRequestBuilder Status

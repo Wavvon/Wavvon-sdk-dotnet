@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using Wavvon.Sdk.Generated.Alliances.Item.Channels.Item;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Alliances.Item.Channels
 {
     /// <summary>
@@ -48,20 +49,21 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels
         /// <summary>
         /// List channels shared into this alliance
         /// </summary>
-        /// <returns>A <see cref="Stream"/></returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.AllianceSharedChannel&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<Stream?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.AllianceSharedChannel>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<Stream> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.AllianceSharedChannel>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.AllianceSharedChannel>(requestInfo, global::Wavvon.Sdk.Generated.Models.AllianceSharedChannel.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return collectionResult?.AsList();
         }
         /// <summary>
         /// Needs **both**: the right to act on this alliance (`alliances.manage` or the alliance&apos;s own grant list) and `channels.manage` on the channel being shared — sharing exposes a channel to people outside this hub, so managing one federation link must not be enough to do it alone. A shared channel is only added or removed: what visitors from allied hubs may do in it is set in the channel&apos;s permissions, on the base role &quot;Alleati&quot; and the alliance roles (`PUT /channels/{channel_id}/permissions/{role_id}`). The first time a channel is shared, &quot;Alleati&quot; is given `messages.read`, `messages.send` and `voice.join` on it, which is what the old defaults allowed; a channel that already has permissions set for the alliance keeps them. `include_descendants` always takes the value sent.
@@ -99,6 +101,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Channels
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>

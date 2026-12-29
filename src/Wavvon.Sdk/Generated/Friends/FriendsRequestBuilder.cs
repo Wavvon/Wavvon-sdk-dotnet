@@ -10,6 +10,7 @@ using System.Threading;
 using System;
 using Wavvon.Sdk.Generated.Friends.Item;
 using Wavvon.Sdk.Generated.Friends.Pending;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Friends
 {
     /// <summary>
@@ -54,23 +55,24 @@ namespace Wavvon.Sdk.Generated.Friends
         /// <summary>
         /// List accepted friends
         /// </summary>
-        /// <returns>A <see cref="Stream"/></returns>
+        /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.Friend&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<Stream?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.Friend>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<Stream> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Wavvon.Sdk.Generated.Models.Friend>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Wavvon.Sdk.Generated.Models.Friend>(requestInfo, global::Wavvon.Sdk.Generated.Models.Friend.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            return collectionResult?.AsList();
         }
         /// <summary>
-        /// Send a friend request
+        /// Stored here as pending and queued to the home hubs of both people (`POST /federation/friends`): the recipient sees it on their own home hubs. Asking someone whose request to you is pending accepts it. When this hub holds no home hub list for the person and no `hub_url` is given, the request stays on this hub. Asking again refreshes the stored `hub_url` and name. Hubs before 0.13 record a request with a `hub_url` as accepted at once, on the sender&apos;s side only (Wavvon-server#733).
         /// </summary>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -104,10 +106,11 @@ namespace Wavvon.Sdk.Generated.Friends
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>
-        /// Send a friend request
+        /// Stored here as pending and queued to the home hubs of both people (`POST /federation/friends`): the recipient sees it on their own home hubs. Asking someone whose request to you is pending accepts it. When this hub holds no home hub list for the person and no `hub_url` is given, the request stays on this hub. Asking again refreshes the stored `hub_url` and name. Hubs before 0.13 record a request with a `hub_url` as accepted at once, on the sender&apos;s side only (Wavvon-server#733).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

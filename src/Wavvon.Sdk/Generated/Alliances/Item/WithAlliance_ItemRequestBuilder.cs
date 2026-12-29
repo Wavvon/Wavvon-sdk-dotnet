@@ -9,16 +9,17 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using Wavvon.Sdk.Generated.Alliances.Item.Channels;
+using Wavvon.Sdk.Generated.Alliances.Item.Emojis;
 using Wavvon.Sdk.Generated.Alliances.Item.Invite;
 using Wavvon.Sdk.Generated.Alliances.Item.Join;
 using Wavvon.Sdk.Generated.Alliances.Item.Leave;
 using Wavvon.Sdk.Generated.Alliances.Item.Managers;
-using Wavvon.Sdk.Generated.Alliances.Item.People;
-using Wavvon.Sdk.Generated.Alliances.Item.PeopleVisibility;
 using Wavvon.Sdk.Generated.Alliances.Item.PushInvite;
 using Wavvon.Sdk.Generated.Alliances.Item.Roles;
+using Wavvon.Sdk.Generated.Alliances.Item.Stickers;
 using Wavvon.Sdk.Generated.Alliances.Item.Uploads;
 using Wavvon.Sdk.Generated.Alliances.Item.VoiceGrant;
+using Wavvon.Sdk.Generated.Models;
 namespace Wavvon.Sdk.Generated.Alliances.Item
 {
     /// <summary>
@@ -31,6 +32,11 @@ namespace Wavvon.Sdk.Generated.Alliances.Item
         public global::Wavvon.Sdk.Generated.Alliances.Item.Channels.ChannelsRequestBuilder Channels
         {
             get => new global::Wavvon.Sdk.Generated.Alliances.Item.Channels.ChannelsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The emojis property</summary>
+        public global::Wavvon.Sdk.Generated.Alliances.Item.Emojis.EmojisRequestBuilder Emojis
+        {
+            get => new global::Wavvon.Sdk.Generated.Alliances.Item.Emojis.EmojisRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The invite property</summary>
         public global::Wavvon.Sdk.Generated.Alliances.Item.Invite.InviteRequestBuilder Invite
@@ -52,16 +58,6 @@ namespace Wavvon.Sdk.Generated.Alliances.Item
         {
             get => new global::Wavvon.Sdk.Generated.Alliances.Item.Managers.ManagersRequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>The people property</summary>
-        public global::Wavvon.Sdk.Generated.Alliances.Item.People.PeopleRequestBuilder People
-        {
-            get => new global::Wavvon.Sdk.Generated.Alliances.Item.People.PeopleRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The peopleVisibility property</summary>
-        public global::Wavvon.Sdk.Generated.Alliances.Item.PeopleVisibility.PeopleVisibilityRequestBuilder PeopleVisibility
-        {
-            get => new global::Wavvon.Sdk.Generated.Alliances.Item.PeopleVisibility.PeopleVisibilityRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>The pushInvite property</summary>
         public global::Wavvon.Sdk.Generated.Alliances.Item.PushInvite.PushInviteRequestBuilder PushInvite
         {
@@ -71,6 +67,11 @@ namespace Wavvon.Sdk.Generated.Alliances.Item
         public global::Wavvon.Sdk.Generated.Alliances.Item.Roles.RolesRequestBuilder Roles
         {
             get => new global::Wavvon.Sdk.Generated.Alliances.Item.Roles.RolesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The stickers property</summary>
+        public global::Wavvon.Sdk.Generated.Alliances.Item.Stickers.StickersRequestBuilder Stickers
+        {
+            get => new global::Wavvon.Sdk.Generated.Alliances.Item.Stickers.StickersRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The uploads property</summary>
         public global::Wavvon.Sdk.Generated.Alliances.Item.Uploads.UploadsRequestBuilder Uploads
@@ -101,20 +102,20 @@ namespace Wavvon.Sdk.Generated.Alliances.Item
         /// <summary>
         /// Get alliance details and member hubs
         /// </summary>
-        /// <returns>A <see cref="Stream"/></returns>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.AllianceDetail"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<Stream?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.AllianceDetail?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<Stream> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.AllianceDetail> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.AllianceDetail>(requestInfo, global::Wavvon.Sdk.Generated.Models.AllianceDetail.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get alliance details and member hubs
@@ -132,6 +133,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>

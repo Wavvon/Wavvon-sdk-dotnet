@@ -50,6 +50,7 @@ public abstract record WsEvent
                 "reactions_updated" => Read<ReactionsUpdatedEvent>(root),
                 "typing" => Read<TypingEvent>(root),
                 "dm" => Read<DmEvent>(root),
+                "dm_delivery_failed" => Read<DmDeliveryFailedEvent>(root),
                 "hub_event" => Read<HubEvent>(root),
                 "replay_complete" => Read<ReplayCompleteEvent>(root),
                 "replay_unavailable" => Read<ReplayUnavailableEvent>(root),
@@ -57,6 +58,9 @@ public abstract record WsEvent
                 "app_open" => Read<AppOpenEvent>(root),
                 "app_close" => Read<AppCloseEvent>(root),
                 "mini_app_message" => Read<MiniAppMessageEvent>(root),
+                "identity_control_changed" => Read<IdentityControlChangedEvent>(root),
+                "identity_recovery_requested" => Read<IdentityRecoveryRequestedEvent>(root),
+                "recovery_approval_requested" => Read<RecoveryApprovalRequestedEvent>(root),
                 _ => new UnknownEvent(type, frame),
             };
         }
@@ -149,7 +153,13 @@ public sealed record TypingEvent(
 /// <param name="SenderName">The sender's display name, if any.</param>
 /// <param name="Content">The text.</param>
 /// <param name="Timestamp">When it was sent.</param>
-public sealed record DmEvent(string ConversationId, string Sender, string? SenderName, string Content, long Timestamp) : WsEvent;
+/// <param name="MessageId">The message; <c>null</c> from a hub before 0.13.</param>
+public sealed record DmEvent(string ConversationId, string Sender, string? SenderName, string Content, long Timestamp, string? MessageId = null) : WsEvent;
+
+/// <summary>No home hub of the recipient took a direct message of yours, after about 35 minutes of tries.</summary>
+/// <param name="ConversationId">The conversation.</param>
+/// <param name="MessageId">The message that did not arrive.</param>
+public sealed record DmDeliveryFailedEvent(string ConversationId, string MessageId) : WsEvent;
 
 /// <summary>
 /// One envelope for live push, replay and outgoing webhooks (apps.md §5). The event connection tracks
@@ -211,6 +221,45 @@ public sealed record AppCloseEvent(string AppId, string ChannelId) : WsEvent;
 /// <param name="Payload">Whatever the two sides agreed on.</param>
 /// <param name="FromPubkey">The player who sent it, when the hub relays to the host.</param>
 public sealed record MiniAppMessageEvent(string AppId, string ChannelId, string Payload, string? FromPubkey) : WsEvent;
+
+/// <summary>
+/// An identity this program talks to, or its own, has a new control record: read its chain again
+/// (<see cref="Devices.HandleEventAsync"/> does).
+/// </summary>
+/// <param name="IdentityId">The identity.</param>
+/// <param name="Sequence">Its new control sequence.</param>
+public sealed record IdentityControlChangedEvent(string IdentityId, ulong Sequence) : WsEvent;
+
+/// <summary>
+/// Someone opened a recovery of this program's identity at a home hub. A program has no recovery
+/// policy, so this is a notice only.
+/// </summary>
+/// <param name="IdentityId">The identity.</param>
+/// <param name="RequestId">The request.</param>
+/// <param name="RequestHash">Its hash.</param>
+/// <param name="RunningHub">The key of the hub the request runs at.</param>
+/// <param name="DeviceLabel">The name of the device asking.</param>
+/// <param name="OpenedAt">Unix seconds.</param>
+/// <param name="WaitEndsAt">When the waiting period ends, Unix seconds, when known.</param>
+public sealed record IdentityRecoveryRequestedEvent(
+    string IdentityId, string RequestId, string RequestHash, string RunningHub, string DeviceLabel, ulong OpenedAt, ulong? WaitEndsAt) : WsEvent;
+
+/// <summary>
+/// This identity is a friend guardian of <see cref="IdentityId"/>, whose recovery asks for its
+/// approval. The SDK signs no approval: answering is a person's decision.
+/// </summary>
+/// <param name="FriendId">This identity, as the guardian.</param>
+/// <param name="IdentityId">The identity being recovered.</param>
+/// <param name="RequestId">The request.</param>
+/// <param name="RequestHash">Its hash.</param>
+/// <param name="FactorId">The guardian factor.</param>
+/// <param name="Salt">The factor's salt, hex.</param>
+/// <param name="RunningHubUrl">Where the request runs.</param>
+/// <param name="DeviceLabel">The name of the device asking.</param>
+/// <param name="OpenedAt">Unix seconds.</param>
+public sealed record RecoveryApprovalRequestedEvent(
+    string FriendId, string IdentityId, string RequestId, string RequestHash, string FactorId, string Salt, string RunningHubUrl,
+    string DeviceLabel, ulong OpenedAt) : WsEvent;
 
 /// <summary>A frame a tier-1 program sends over the socket.</summary>
 /// <param name="Type">The wire <c>type</c>.</param>
