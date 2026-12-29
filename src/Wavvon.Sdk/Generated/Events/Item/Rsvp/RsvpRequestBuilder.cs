@@ -21,7 +21,7 @@ namespace Wavvon.Sdk.Generated.Events.Item.Rsvp
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RsvpRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events/{event_id}/rsvp", pathParameters)
+        public RsvpRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events/{event_id}/rsvp{?channel_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,7 +29,7 @@ namespace Wavvon.Sdk.Generated.Events.Item.Rsvp
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RsvpRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events/{event_id}/rsvp", rawUrl)
+        public RsvpRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events/{event_id}/rsvp{?channel_id*}", rawUrl)
         {
         }
         /// <summary>
@@ -40,11 +40,11 @@ namespace Wavvon.Sdk.Generated.Events.Item.Rsvp
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task PostAsync(global::Wavvon.Sdk.Generated.Events.Item.Rsvp.RsvpPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task PostAsync(global::Wavvon.Sdk.Generated.Events.Item.Rsvp.RsvpPostRequestBody body, Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.Rsvp.RsvpRequestBuilder.RsvpRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task PostAsync(global::Wavvon.Sdk.Generated.Events.Item.Rsvp.RsvpPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task PostAsync(global::Wavvon.Sdk.Generated.Events.Item.Rsvp.RsvpPostRequestBody body, Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.Rsvp.RsvpRequestBuilder.RsvpRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -59,11 +59,11 @@ namespace Wavvon.Sdk.Generated.Events.Item.Rsvp
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Wavvon.Sdk.Generated.Events.Item.Rsvp.RsvpPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Wavvon.Sdk.Generated.Events.Item.Rsvp.RsvpPostRequestBody body, Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.Rsvp.RsvpRequestBuilder.RsvpRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Wavvon.Sdk.Generated.Events.Item.Rsvp.RsvpPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Wavvon.Sdk.Generated.Events.Item.Rsvp.RsvpPostRequestBody body, Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.Rsvp.RsvpRequestBuilder.RsvpRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -80,6 +80,23 @@ namespace Wavvon.Sdk.Generated.Events.Item.Rsvp
         public global::Wavvon.Sdk.Generated.Events.Item.Rsvp.RsvpRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Wavvon.Sdk.Generated.Events.Item.Rsvp.RsvpRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// RSVP to an event (upserts the caller&apos;s status)
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class RsvpRequestBuilderPostQueryParameters 
+        {
+            /// <summary>The channel it is in. Needed when an allied hub owns that channel (alliance-channels.md); ignored otherwise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("channel_id")]
+            public string? ChannelId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("channel_id")]
+            public string ChannelId { get; set; }
+#endif
         }
     }
 }

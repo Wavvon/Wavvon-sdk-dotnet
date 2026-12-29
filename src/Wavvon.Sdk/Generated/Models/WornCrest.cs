@@ -55,7 +55,7 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string Icon { get; set; }
 #endif
-        /// <summary>This hub&apos;s cached copy, /crests/image/{hash}.</summary>
+        /// <summary>The copy on the hub that answers: /crests/image/{hash}?from={key}, where the key is the hub that made the copy. Ask the address as it is.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ImageUrl { get; set; }

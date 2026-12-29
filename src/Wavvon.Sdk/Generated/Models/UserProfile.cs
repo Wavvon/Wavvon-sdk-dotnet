@@ -148,6 +148,14 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string StatusMessage { get; set; }
 #endif
+        /// <summary>The name of the allied hub this person is a member of, present while that hub does not answer: only the name, the picture, the name color and the crest are filled in. The hub answers so within a few seconds instead of refusing.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? UnreachableHub { get; set; }
+#nullable restore
+#else
+        public string UnreachableHub { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Models.UserProfile"/> and sets the default values.
         /// </summary>
@@ -192,6 +200,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "roles", n => { Roles = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RoleSummary>(global::Wavvon.Sdk.Generated.Models.RoleSummary.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "show_hubs", n => { ShowHubs = n.GetBoolValue(); } },
                 { "status_message", n => { StatusMessage = n.GetStringValue(); } },
+                { "unreachable_hub", n => { UnreachableHub = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -220,6 +229,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.RoleSummary>("roles", Roles);
             writer.WriteBoolValue("show_hubs", ShowHubs);
             writer.WriteStringValue("status_message", StatusMessage);
+            writer.WriteStringValue("unreachable_hub", UnreachableHub);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -39,7 +39,7 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string HistorySha256 { get; set; }
 #endif
-        /// <summary>Known values: `pending`, `claimed`, `complete`, `expired`. A newer hub may add a value: read an unknown one as not complete.</summary>
+        /// <summary>Known values: `pending`, `claimed`, `complete`, `refused`, `expired`. A newer hub may add a value: read an unknown one as not complete.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? State { get; set; }

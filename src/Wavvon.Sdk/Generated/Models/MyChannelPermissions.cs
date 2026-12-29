@@ -24,6 +24,8 @@ namespace Wavvon.Sdk.Generated.Models
 #endif
         /// <summary>The hub&apos;s owner: every check passes.</summary>
         public bool? IsOwner { get; set; }
+        /// <summary>Asked through an allied hub by a member of the hub that owns the channel. They write there as themselves, so the list holds only reading and voice. Absent when false.</summary>
+        public bool? MemberOfOwner { get; set; }
         /// <summary>The permissions property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -59,6 +61,7 @@ namespace Wavvon.Sdk.Generated.Models
             {
                 { "channel_id", n => { ChannelId = n.GetStringValue(); } },
                 { "is_owner", n => { IsOwner = n.GetBoolValue(); } },
+                { "member_of_owner", n => { MemberOfOwner = n.GetBoolValue(); } },
                 { "permissions", n => { Permissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
@@ -71,6 +74,7 @@ namespace Wavvon.Sdk.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("channel_id", ChannelId);
             writer.WriteBoolValue("is_owner", IsOwner);
+            writer.WriteBoolValue("member_of_owner", MemberOfOwner);
             writer.WriteCollectionOfPrimitiveValues<string>("permissions", Permissions);
             writer.WriteAdditionalData(AdditionalData);
         }

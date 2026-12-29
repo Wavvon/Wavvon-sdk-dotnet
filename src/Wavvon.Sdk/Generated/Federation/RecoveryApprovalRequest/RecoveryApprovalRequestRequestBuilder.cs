@@ -33,7 +33,7 @@ namespace Wavvon.Sdk.Generated.Federation.RecoveryApprovalRequest
         {
         }
         /// <summary>
-        /// Hub-to-hub. The member&apos;s sessions receive `recovery_approval_requested`; the app fetches the request from the running hub before showing anything.
+        /// Hub-to-hub. The member&apos;s sessions receive `recovery_approval_requested`, now and on every later connection; the app fetches the request from the running hub before showing anything, and drops one it answered or one that is over.
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Federation.RecoveryApprovalRequest.RecoveryApprovalRequestPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -53,7 +53,7 @@ namespace Wavvon.Sdk.Generated.Federation.RecoveryApprovalRequest
             return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Federation.RecoveryApprovalRequest.RecoveryApprovalRequestPostResponse>(requestInfo, global::Wavvon.Sdk.Generated.Federation.RecoveryApprovalRequest.RecoveryApprovalRequestPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Hub-to-hub. The member&apos;s sessions receive `recovery_approval_requested`; the app fetches the request from the running hub before showing anything.
+        /// Hub-to-hub. The member&apos;s sessions receive `recovery_approval_requested`, now and on every later connection; the app fetches the request from the running hub before showing anything, and drops one it answered or one that is over.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -82,6 +82,14 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public global::Wavvon.Sdk.Generated.Models.Masquerade Masquerade { get; set; }
 #endif
+        /// <summary>Omitted unless set. The poll this message is the card of.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PollId { get; set; }
+#nullable restore
+#else
+        public string PollId { get; set; }
+#endif
         /// <summary>The reactions property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -167,6 +175,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "game", n => { Game = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.GameLaunchCard>(global::Wavvon.Sdk.Generated.Models.GameLaunchCard.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "masquerade", n => { Masquerade = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.Masquerade>(global::Wavvon.Sdk.Generated.Models.Masquerade.CreateFromDiscriminatorValue); } },
+                { "poll_id", n => { PollId = n.GetStringValue(); } },
                 { "reactions", n => { Reactions = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.Reaction>(global::Wavvon.Sdk.Generated.Models.Reaction.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "reply_count", n => { ReplyCount = n.GetLongValue(); } },
                 { "reply_to", n => { ReplyTo = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.ReplyContext>(global::Wavvon.Sdk.Generated.Models.ReplyContext.CreateFromDiscriminatorValue); } },
@@ -193,6 +202,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.GameLaunchCard>("game", Game);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.Masquerade>("masquerade", Masquerade);
+            writer.WriteStringValue("poll_id", PollId);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.Reaction>("reactions", Reactions);
             writer.WriteLongValue("reply_count", ReplyCount);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.ReplyContext>("reply_to", ReplyTo);

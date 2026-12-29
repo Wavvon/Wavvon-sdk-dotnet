@@ -52,7 +52,7 @@ namespace Wavvon.Sdk.Generated.Events.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithEvent_ItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events/{event_id}", pathParameters)
+        public WithEvent_ItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events/{event_id}{?channel_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -60,7 +60,7 @@ namespace Wavvon.Sdk.Generated.Events.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithEvent_ItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events/{event_id}", rawUrl)
+        public WithEvent_ItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events/{event_id}{?channel_id*}", rawUrl)
         {
         }
         /// <summary>
@@ -70,11 +70,11 @@ namespace Wavvon.Sdk.Generated.Events.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task DeleteAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.WithEvent_ItemRequestBuilder.WithEvent_ItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task DeleteAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.WithEvent_ItemRequestBuilder.WithEvent_ItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
@@ -88,11 +88,11 @@ namespace Wavvon.Sdk.Generated.Events.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Models.EventDetail?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.EventDetail?> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.WithEvent_ItemRequestBuilder.WithEvent_ItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Models.EventDetail> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.EventDetail> GetAsync(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.WithEvent_ItemRequestBuilder.WithEvent_ItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -107,11 +107,11 @@ namespace Wavvon.Sdk.Generated.Events.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Wavvon.Sdk.Generated.Models.Event?> PutAsync(global::Wavvon.Sdk.Generated.Events.Item.WithEvent_PutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.Event?> PutAsync(global::Wavvon.Sdk.Generated.Events.Item.WithEvent_PutRequestBody body, Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.WithEvent_ItemRequestBuilder.WithEvent_ItemRequestBuilderPutQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Wavvon.Sdk.Generated.Models.Event> PutAsync(global::Wavvon.Sdk.Generated.Events.Item.WithEvent_PutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Wavvon.Sdk.Generated.Models.Event> PutAsync(global::Wavvon.Sdk.Generated.Events.Item.WithEvent_PutRequestBody body, Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.WithEvent_ItemRequestBuilder.WithEvent_ItemRequestBuilderPutQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -125,11 +125,11 @@ namespace Wavvon.Sdk.Generated.Events.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.WithEvent_ItemRequestBuilder.WithEvent_ItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.WithEvent_ItemRequestBuilder.WithEvent_ItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
@@ -143,11 +143,11 @@ namespace Wavvon.Sdk.Generated.Events.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.WithEvent_ItemRequestBuilder.WithEvent_ItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.WithEvent_ItemRequestBuilder.WithEvent_ItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -163,11 +163,11 @@ namespace Wavvon.Sdk.Generated.Events.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPutRequestInformation(global::Wavvon.Sdk.Generated.Events.Item.WithEvent_PutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Wavvon.Sdk.Generated.Events.Item.WithEvent_PutRequestBody body, Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.WithEvent_ItemRequestBuilder.WithEvent_ItemRequestBuilderPutQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPutRequestInformation(global::Wavvon.Sdk.Generated.Events.Item.WithEvent_PutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Wavvon.Sdk.Generated.Events.Item.WithEvent_PutRequestBody body, Action<RequestConfiguration<global::Wavvon.Sdk.Generated.Events.Item.WithEvent_ItemRequestBuilder.WithEvent_ItemRequestBuilderPutQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -185,6 +185,57 @@ namespace Wavvon.Sdk.Generated.Events.Item
         public global::Wavvon.Sdk.Generated.Events.Item.WithEvent_ItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Wavvon.Sdk.Generated.Events.Item.WithEvent_ItemRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Delete an event (creator or admin)
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithEvent_ItemRequestBuilderDeleteQueryParameters 
+        {
+            /// <summary>The channel it is in. Needed when an allied hub owns that channel (alliance-channels.md); ignored otherwise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("channel_id")]
+            public string? ChannelId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("channel_id")]
+            public string ChannelId { get; set; }
+#endif
+        }
+        /// <summary>
+        /// Get an event with RSVP counts
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithEvent_ItemRequestBuilderGetQueryParameters 
+        {
+            /// <summary>The channel it is in. Needed when an allied hub owns that channel (alliance-channels.md); ignored otherwise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("channel_id")]
+            public string? ChannelId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("channel_id")]
+            public string ChannelId { get; set; }
+#endif
+        }
+        /// <summary>
+        /// Update an event (creator or admin)
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithEvent_ItemRequestBuilderPutQueryParameters 
+        {
+            /// <summary>The channel it is in. Needed when an allied hub owns that channel (alliance-channels.md); ignored otherwise.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("channel_id")]
+            public string? ChannelId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("channel_id")]
+            public string ChannelId { get; set; }
+#endif
         }
     }
 }

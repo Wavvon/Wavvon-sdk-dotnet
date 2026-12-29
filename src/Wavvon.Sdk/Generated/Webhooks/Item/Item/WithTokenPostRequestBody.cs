@@ -38,6 +38,8 @@ namespace Wavvon.Sdk.Generated.Webhooks.Item.Item
 #else
         public global::Wavvon.Sdk.Generated.Webhooks.Item.Item.WithTokenPostRequestBody_embeds Embeds { get; set; }
 #endif
+        /// <summary>Made by the client and adopted by the hub, which makes one when it is absent. The same request sent again answers with what is stored; an id used by someone else or somewhere else is 409 `id_taken`.</summary>
+        public Guid? Id { get; set; }
         /// <summary>Shown instead of the webhook&apos;s display name on this message (stored as its `masquerade`)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -74,6 +76,7 @@ namespace Wavvon.Sdk.Generated.Webhooks.Item.Item
                 { "avatar_url", n => { AvatarUrl = n.GetStringValue(); } },
                 { "content", n => { Content = n.GetStringValue(); } },
                 { "embeds", n => { Embeds = n.GetObjectValue<global::Wavvon.Sdk.Generated.Webhooks.Item.Item.WithTokenPostRequestBody_embeds>(global::Wavvon.Sdk.Generated.Webhooks.Item.Item.WithTokenPostRequestBody_embeds.CreateFromDiscriminatorValue); } },
+                { "id", n => { Id = n.GetGuidValue(); } },
                 { "username", n => { Username = n.GetStringValue(); } },
             };
         }
@@ -87,6 +90,7 @@ namespace Wavvon.Sdk.Generated.Webhooks.Item.Item
             writer.WriteStringValue("avatar_url", AvatarUrl);
             writer.WriteStringValue("content", Content);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Webhooks.Item.Item.WithTokenPostRequestBody_embeds>("embeds", Embeds);
+            writer.WriteGuidValue("id", Id);
             writer.WriteStringValue("username", Username);
             writer.WriteAdditionalData(AdditionalData);
         }

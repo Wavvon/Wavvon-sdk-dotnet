@@ -33,7 +33,7 @@ namespace Wavvon.Sdk.Generated.Voice.Participants
         {
         }
         /// <summary>
-        /// Participants in the caller&apos;s current voice channel
+        /// Rooms of allied hubs are included on hubs advertising `alliance.channels`.
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Voice.Participants.ParticipantsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +51,7 @@ namespace Wavvon.Sdk.Generated.Voice.Participants
             return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Voice.Participants.ParticipantsGetResponse>(requestInfo, global::Wavvon.Sdk.Generated.Voice.Participants.ParticipantsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Participants in the caller&apos;s current voice channel
+        /// Rooms of allied hubs are included on hubs advertising `alliance.channels`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -39,6 +39,8 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Messages
 #else
         public global::Wavvon.Sdk.Generated.Models.GameLaunchCard Game { get; set; }
 #endif
+        /// <summary>Made by the client and adopted by the hub, which makes one when it is absent. The same request sent again answers with what is stored; an id used by someone else or somewhere else is 409 `id_taken`.</summary>
+        public Guid? Id { get; set; }
         /// <summary>Message ID being replied to</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -83,6 +85,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Messages
                 { "attachment_ids", n => { AttachmentIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "content", n => { Content = n.GetStringValue(); } },
                 { "game", n => { Game = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.GameLaunchCard>(global::Wavvon.Sdk.Generated.Models.GameLaunchCard.CreateFromDiscriminatorValue); } },
+                { "id", n => { Id = n.GetGuidValue(); } },
                 { "reply_to", n => { ReplyTo = n.GetStringValue(); } },
                 { "sticker_id", n => { StickerId = n.GetStringValue(); } },
             };
@@ -97,6 +100,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Messages
             writer.WriteCollectionOfPrimitiveValues<string>("attachment_ids", AttachmentIds);
             writer.WriteStringValue("content", Content);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.GameLaunchCard>("game", Game);
+            writer.WriteGuidValue("id", Id);
             writer.WriteStringValue("reply_to", ReplyTo);
             writer.WriteStringValue("sticker_id", StickerId);
             writer.WriteAdditionalData(AdditionalData);

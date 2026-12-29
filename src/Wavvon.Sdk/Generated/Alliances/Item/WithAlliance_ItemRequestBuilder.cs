@@ -9,12 +9,11 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using Wavvon.Sdk.Generated.Alliances.Item.Channels;
+using Wavvon.Sdk.Generated.Alliances.Item.Emojis;
 using Wavvon.Sdk.Generated.Alliances.Item.Invite;
 using Wavvon.Sdk.Generated.Alliances.Item.Join;
 using Wavvon.Sdk.Generated.Alliances.Item.Leave;
 using Wavvon.Sdk.Generated.Alliances.Item.Managers;
-using Wavvon.Sdk.Generated.Alliances.Item.People;
-using Wavvon.Sdk.Generated.Alliances.Item.PeopleVisibility;
 using Wavvon.Sdk.Generated.Alliances.Item.PushInvite;
 using Wavvon.Sdk.Generated.Alliances.Item.Roles;
 using Wavvon.Sdk.Generated.Alliances.Item.Stickers;
@@ -33,6 +32,11 @@ namespace Wavvon.Sdk.Generated.Alliances.Item
         public global::Wavvon.Sdk.Generated.Alliances.Item.Channels.ChannelsRequestBuilder Channels
         {
             get => new global::Wavvon.Sdk.Generated.Alliances.Item.Channels.ChannelsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The emojis property</summary>
+        public global::Wavvon.Sdk.Generated.Alliances.Item.Emojis.EmojisRequestBuilder Emojis
+        {
+            get => new global::Wavvon.Sdk.Generated.Alliances.Item.Emojis.EmojisRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The invite property</summary>
         public global::Wavvon.Sdk.Generated.Alliances.Item.Invite.InviteRequestBuilder Invite
@@ -53,16 +57,6 @@ namespace Wavvon.Sdk.Generated.Alliances.Item
         public global::Wavvon.Sdk.Generated.Alliances.Item.Managers.ManagersRequestBuilder Managers
         {
             get => new global::Wavvon.Sdk.Generated.Alliances.Item.Managers.ManagersRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The people property</summary>
-        public global::Wavvon.Sdk.Generated.Alliances.Item.People.PeopleRequestBuilder People
-        {
-            get => new global::Wavvon.Sdk.Generated.Alliances.Item.People.PeopleRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The peopleVisibility property</summary>
-        public global::Wavvon.Sdk.Generated.Alliances.Item.PeopleVisibility.PeopleVisibilityRequestBuilder PeopleVisibility
-        {
-            get => new global::Wavvon.Sdk.Generated.Alliances.Item.PeopleVisibility.PeopleVisibilityRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The pushInvite property</summary>
         public global::Wavvon.Sdk.Generated.Alliances.Item.PushInvite.PushInviteRequestBuilder PushInvite

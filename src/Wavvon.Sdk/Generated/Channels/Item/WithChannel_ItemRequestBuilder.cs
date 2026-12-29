@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using Wavvon.Sdk.Generated.Channels.Item.Bans;
+using Wavvon.Sdk.Generated.Channels.Item.Members;
 using Wavvon.Sdk.Generated.Channels.Item.Messages;
 using Wavvon.Sdk.Generated.Channels.Item.MyPermissions;
 using Wavvon.Sdk.Generated.Channels.Item.Permissions;
@@ -39,6 +40,11 @@ namespace Wavvon.Sdk.Generated.Channels.Item
         public global::Wavvon.Sdk.Generated.Channels.Item.Bans.BansRequestBuilder Bans
         {
             get => new global::Wavvon.Sdk.Generated.Channels.Item.Bans.BansRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The members property</summary>
+        public global::Wavvon.Sdk.Generated.Channels.Item.Members.MembersRequestBuilder Members
+        {
+            get => new global::Wavvon.Sdk.Generated.Channels.Item.Members.MembersRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The messages property</summary>
         public global::Wavvon.Sdk.Generated.Channels.Item.Messages.MessagesRequestBuilder Messages

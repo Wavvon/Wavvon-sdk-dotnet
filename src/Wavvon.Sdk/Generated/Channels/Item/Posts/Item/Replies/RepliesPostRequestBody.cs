@@ -30,6 +30,8 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Posts.Item.Replies
 #else
         public string Body { get; set; }
 #endif
+        /// <summary>Made by the client and adopted by the hub, which makes one when it is absent. The same request sent again answers with what is stored; an id used by someone else or somewhere else is 409 `id_taken`.</summary>
+        public Guid? Id { get; set; }
         /// <summary>Optional parent reply within the same post</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -65,6 +67,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Posts.Item.Replies
             {
                 { "attachment_ids", n => { AttachmentIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "body", n => { Body = n.GetStringValue(); } },
+                { "id", n => { Id = n.GetGuidValue(); } },
                 { "reply_to_id", n => { ReplyToId = n.GetStringValue(); } },
             };
         }
@@ -77,6 +80,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Posts.Item.Replies
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("attachment_ids", AttachmentIds);
             writer.WriteStringValue("body", Body);
+            writer.WriteGuidValue("id", Id);
             writer.WriteStringValue("reply_to_id", ReplyToId);
             writer.WriteAdditionalData(AdditionalData);
         }
