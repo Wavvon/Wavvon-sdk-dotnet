@@ -33,7 +33,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Stickers.Item
         {
         }
         /// <summary>
-        /// What an allied message&apos;s rewritten sticker `url` points at: this hub fetches `/stickers/{sha256}` from the member hub that holds it and streams it, storing nothing, as `/alliances/{alliance_id}/uploads/{id}` does for files. Public.
+        /// Where a sticker in an allied channel is read from: this hub fetches `/stickers/{sha256}` from the member hub that holds it and streams it, storing nothing, as `/alliances/{alliance_id}/uploads/{id}` does for files. Public.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +51,7 @@ namespace Wavvon.Sdk.Generated.Alliances.Item.Stickers.Item
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// What an allied message&apos;s rewritten sticker `url` points at: this hub fetches `/stickers/{sha256}` from the member hub that holds it and streams it, storing nothing, as `/alliances/{alliance_id}/uploads/{id}` does for files. Public.
+        /// Where a sticker in an allied channel is read from: this hub fetches `/stickers/{sha256}` from the member hub that holds it and streams it, storing nothing, as `/alliances/{alliance_id}/uploads/{id}` does for files. Public.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -12,8 +12,28 @@ namespace Wavvon.Sdk.Generated.Models
     public partial class AllianceSharedChannel : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>Whether the caller may enter it: read it, or join it for a voice room. Absent means true; hubs advertising `alliance.channels` send it.</summary>
+        public bool? Accessible { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>True when `accessible` is false because the hub that owns the channel has banned the caller. Absent means false.</summary>
+        public bool? Banned { get; set; }
+        /// <summary>An uploaded banner image, at `/uploads/{id}` on this hub for its own channel and `/alliances/{alliance_id}/uploads/{id}` for an ally&apos;s.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BannerFileId { get; set; }
+#nullable restore
+#else
+        public string BannerFileId { get; set; }
+#endif
+        /// <summary>The banner_url property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BannerUrl { get; set; }
+#nullable restore
+#else
+        public string BannerUrl { get; set; }
+#endif
         /// <summary>The channel_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -38,6 +58,32 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string ChannelType { get; set; }
 #endif
+        /// <summary>The color property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Color { get; set; }
+#nullable restore
+#else
+        public string Color { get; set; }
+#endif
+        /// <summary>The custom_icon_svg property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomIconSvg { get; set; }
+#nullable restore
+#else
+        public string CustomIconSvg { get; set; }
+#endif
+        /// <summary>The description property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
+#endif
+        /// <summary>The forum_require_tag property</summary>
+        public bool? ForumRequireTag { get; set; }
         /// <summary>The hub_name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -54,8 +100,18 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string HubPublicKey { get; set; }
 #endif
+        /// <summary>The icon property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Icon { get; set; }
+#nullable restore
+#else
+        public string Icon { get; set; }
+#endif
         /// <summary>The is_category property</summary>
         public bool? IsCategory { get; set; }
+        /// <summary>The nsfw property</summary>
+        public bool? Nsfw { get; set; }
         /// <summary>The parent_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -64,7 +120,11 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string ParentId { get; set; }
 #endif
-        /// <summary>True when the owning hub did not answer: the entry is the last list it gave, and the channel cannot be used until it answers again (a relayed call for it answers 502 `alliance_owner_unreachable`). Absent means false; hubs before 0.13 never send it (Wavvon-server#729).</summary>
+        /// <summary>Whether the caller keeps it in their channel list (`PUT /channels/{channel_id}/visibility`). Absent means true; hubs advertising `alliance.channels` send it.</summary>
+        public bool? Shown { get; set; }
+        /// <summary>As on the channel itself, like the description, icon, colour and banner above; each is omitted unless set. Hubs advertising `alliance.channels` send them.</summary>
+        public long? SlowmodeSecs { get; set; }
+        /// <summary>True while the hub that owns the channel cannot be reached: the entry is the last list it gave, and a request about the channel answers 503 `allied_hub_unreachable` until the link is back. Absent means false; hubs before 0.13 never send it.</summary>
         public bool? Unreachable { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Models.AllianceSharedChannel"/> and sets the default values.
@@ -91,13 +151,25 @@ namespace Wavvon.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "accessible", n => { Accessible = n.GetBoolValue(); } },
+                { "banned", n => { Banned = n.GetBoolValue(); } },
+                { "banner_file_id", n => { BannerFileId = n.GetStringValue(); } },
+                { "banner_url", n => { BannerUrl = n.GetStringValue(); } },
                 { "channel_id", n => { ChannelId = n.GetStringValue(); } },
                 { "channel_name", n => { ChannelName = n.GetStringValue(); } },
                 { "channel_type", n => { ChannelType = n.GetStringValue(); } },
+                { "color", n => { Color = n.GetStringValue(); } },
+                { "custom_icon_svg", n => { CustomIconSvg = n.GetStringValue(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
+                { "forum_require_tag", n => { ForumRequireTag = n.GetBoolValue(); } },
                 { "hub_name", n => { HubName = n.GetStringValue(); } },
                 { "hub_public_key", n => { HubPublicKey = n.GetStringValue(); } },
+                { "icon", n => { Icon = n.GetStringValue(); } },
                 { "is_category", n => { IsCategory = n.GetBoolValue(); } },
+                { "nsfw", n => { Nsfw = n.GetBoolValue(); } },
                 { "parent_id", n => { ParentId = n.GetStringValue(); } },
+                { "shown", n => { Shown = n.GetBoolValue(); } },
+                { "slowmode_secs", n => { SlowmodeSecs = n.GetLongValue(); } },
                 { "unreachable", n => { Unreachable = n.GetBoolValue(); } },
             };
         }
@@ -108,13 +180,25 @@ namespace Wavvon.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("accessible", Accessible);
+            writer.WriteBoolValue("banned", Banned);
+            writer.WriteStringValue("banner_file_id", BannerFileId);
+            writer.WriteStringValue("banner_url", BannerUrl);
             writer.WriteStringValue("channel_id", ChannelId);
             writer.WriteStringValue("channel_name", ChannelName);
             writer.WriteStringValue("channel_type", ChannelType);
+            writer.WriteStringValue("color", Color);
+            writer.WriteStringValue("custom_icon_svg", CustomIconSvg);
+            writer.WriteStringValue("description", Description);
+            writer.WriteBoolValue("forum_require_tag", ForumRequireTag);
             writer.WriteStringValue("hub_name", HubName);
             writer.WriteStringValue("hub_public_key", HubPublicKey);
+            writer.WriteStringValue("icon", Icon);
             writer.WriteBoolValue("is_category", IsCategory);
+            writer.WriteBoolValue("nsfw", Nsfw);
             writer.WriteStringValue("parent_id", ParentId);
+            writer.WriteBoolValue("shown", Shown);
+            writer.WriteLongValue("slowmode_secs", SlowmodeSecs);
             writer.WriteBoolValue("unreachable", Unreachable);
             writer.WriteAdditionalData(AdditionalData);
         }

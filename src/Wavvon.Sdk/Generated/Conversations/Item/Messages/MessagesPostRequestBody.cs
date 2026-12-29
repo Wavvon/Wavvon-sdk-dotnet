@@ -49,7 +49,7 @@ namespace Wavvon.Sdk.Generated.Conversations.Item.Messages
 #else
         public List<string> LeftOutDevices { get; set; }
 #endif
-        /// <summary>With a v2 plaintext_signature: the id the client chose and signed. The hub adopts it. Required alongside a signature on a dms.plaintext.v2 hub.</summary>
+        /// <summary>The id the client chose for a plaintext DM, covered by a v2 plaintext_signature and required alongside one. The hub adopts it, as it adopts the `message_id` of an encrypted_envelope: the same message sent again answers with what is stored, and an id used by someone else or in another conversation is 409 `id_taken`.</summary>
         public Guid? MessageId { get; set; }
         /// <summary>Hex Ed25519 signature over the federated plaintext DM bytes (wire-format.md, v2 on a hub advertising dms.plaintext.v2). A recipient on another hub refuses an unsigned plaintext DM.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

@@ -34,7 +34,7 @@ namespace Wavvon.Sdk.Generated.Channels.Unread
         {
         }
         /// <summary>
-        /// Unread message counts for every channel the caller can read
+        /// In a forum, the posts and replies others wrote.
         /// </summary>
         /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.UnreadCount&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,7 +53,7 @@ namespace Wavvon.Sdk.Generated.Channels.Unread
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Unread message counts for every channel the caller can read
+        /// In a forum, the posts and replies others wrote.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

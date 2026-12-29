@@ -17,6 +17,8 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Polls
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The ends_at property</summary>
         public long? EndsAt { get; set; }
+        /// <summary>Made by the client and adopted by the hub, which makes one when it is absent. The same request sent again answers with what is stored; an id used by someone else or somewhere else is 409 `id_taken`.</summary>
+        public Guid? Id { get; set; }
         /// <summary>The max_choices property</summary>
         public long? MaxChoices { get; set; }
         /// <summary>The options property</summary>
@@ -62,6 +64,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Polls
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "ends_at", n => { EndsAt = n.GetLongValue(); } },
+                { "id", n => { Id = n.GetGuidValue(); } },
                 { "max_choices", n => { MaxChoices = n.GetLongValue(); } },
                 { "options", n => { Options = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.PollOption>(global::Wavvon.Sdk.Generated.Models.PollOption.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "question", n => { Question = n.GetStringValue(); } },
@@ -75,6 +78,7 @@ namespace Wavvon.Sdk.Generated.Channels.Item.Polls
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("ends_at", EndsAt);
+            writer.WriteGuidValue("id", Id);
             writer.WriteLongValue("max_choices", MaxChoices);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.PollOption>("options", Options);
             writer.WriteStringValue("question", Question);

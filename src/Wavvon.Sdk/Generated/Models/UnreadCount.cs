@@ -22,6 +22,8 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string ChannelId { get; set; }
 #endif
+        /// <summary>Up to where the caller read (unix ms, 0 = never). Anallied hub counts its member&apos;s mentions from there.</summary>
+        public long? LastReadAt { get; set; }
         /// <summary>Of the unread, those addressed to the caller (mentionsand replies). Capability `notifications.inbox`.</summary>
         public long? MentionCount { get; set; }
         /// <summary>Whether the caller shows the channel (capability`channels.browse`). A hidden channel is reported soBrowse channels can mark new activity, but addsnothing to the hub&apos;s total.</summary>
@@ -54,6 +56,7 @@ namespace Wavvon.Sdk.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "channel_id", n => { ChannelId = n.GetStringValue(); } },
+                { "last_read_at", n => { LastReadAt = n.GetLongValue(); } },
                 { "mention_count", n => { MentionCount = n.GetLongValue(); } },
                 { "shown", n => { Shown = n.GetBoolValue(); } },
                 { "unread_count", n => { UnreadCountProp = n.GetLongValue(); } },
@@ -67,6 +70,7 @@ namespace Wavvon.Sdk.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("channel_id", ChannelId);
+            writer.WriteLongValue("last_read_at", LastReadAt);
             writer.WriteLongValue("mention_count", MentionCount);
             writer.WriteBoolValue("shown", Shown);
             writer.WriteLongValue("unread_count", UnreadCountProp);

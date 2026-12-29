@@ -7,11 +7,20 @@ using System.IO;
 using System;
 namespace Wavvon.Sdk.Generated.Models
 {
+    /// <summary>
+    /// `acceptance` is what the PUT asks for, so a device with no other copy can write the table back; absent on hubs before 0.13.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class RecoveryFriendRow : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
+        /// <summary>A friend&apos;s consent to be a recovery guardian, signed by one of their devices (wire-format.md, `wavvon/guardian-acceptance/v1`), with the cert and chain a peer checks.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Wavvon.Sdk.Generated.Models.GuardianAcceptance? Acceptance { get; set; }
+#nullable restore
+#else
+        public global::Wavvon.Sdk.Generated.Models.GuardianAcceptance Acceptance { get; set; }
+#endif
         /// <summary>The accepted_at property</summary>
         public long? AcceptedAt { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -73,6 +82,7 @@ namespace Wavvon.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "acceptance", n => { Acceptance = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.GuardianAcceptance>(global::Wavvon.Sdk.Generated.Models.GuardianAcceptance.CreateFromDiscriminatorValue); } },
                 { "accepted_at", n => { AcceptedAt = n.GetLongValue(); } },
                 { "commitment", n => { Commitment = n.GetStringValue(); } },
                 { "friend_hubs", n => { FriendHubs = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -87,6 +97,7 @@ namespace Wavvon.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.GuardianAcceptance>("acceptance", Acceptance);
             writer.WriteLongValue("accepted_at", AcceptedAt);
             writer.WriteStringValue("commitment", Commitment);
             writer.WriteCollectionOfPrimitiveValues<string>("friend_hubs", FriendHubs);

@@ -48,8 +48,6 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Whether this hub shows its people to the alliance.</summary>
-        public bool? PeopleVisible { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Models.AllianceDetail"/> and sets the default values.
         /// </summary>
@@ -80,7 +78,6 @@ namespace Wavvon.Sdk.Generated.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "members", n => { Members = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.AllianceMember>(global::Wavvon.Sdk.Generated.Models.AllianceMember.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "people_visible", n => { PeopleVisible = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -95,7 +92,6 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteStringValue("id", Id);
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.AllianceMember>("members", Members);
             writer.WriteStringValue("name", Name);
-            writer.WriteBoolValue("people_visible", PeopleVisible);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

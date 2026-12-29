@@ -143,6 +143,8 @@ namespace Wavvon.Sdk.Generated.Models
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>This hub&apos;s clock, unix seconds. Sign with it, never with the device&apos;s own clock, whereverthe hub compares the signed time with its own: a recovery request&apos;s `opened_at`, a signedplaintext DM&apos;s `created_at`, a pairing offer&apos;s `issued_at` and `expires_at`. Absent onhubs up to v0.12.0.</summary>
+        public long? Now { get; set; }
         /// <summary>The nsfw property</summary>
         public bool? Nsfw { get; set; }
         /// <summary>The hub&apos;s Ed25519 identity, hex. This is the hub&apos;s ID.</summary>
@@ -272,6 +274,7 @@ namespace Wavvon.Sdk.Generated.Models
                 { "message_disclosures", n => { MessageDisclosures = n.GetCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.HubInfo_message_disclosures>(global::Wavvon.Sdk.Generated.Models.HubInfo_message_disclosures.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "min_security_level", n => { MinSecurityLevel = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "now", n => { Now = n.GetLongValue(); } },
                 { "nsfw", n => { Nsfw = n.GetBoolValue(); } },
                 { "public_key", n => { PublicKey = n.GetStringValue(); } },
                 { "rotation", n => { Rotation = n.GetObjectValue<global::Wavvon.Sdk.Generated.Models.HubInfo_rotation>(global::Wavvon.Sdk.Generated.Models.HubInfo_rotation.CreateFromDiscriminatorValue); } },
@@ -314,6 +317,7 @@ namespace Wavvon.Sdk.Generated.Models
             writer.WriteCollectionOfObjectValues<global::Wavvon.Sdk.Generated.Models.HubInfo_message_disclosures>("message_disclosures", MessageDisclosures);
             writer.WriteIntValue("min_security_level", MinSecurityLevel);
             writer.WriteStringValue("name", Name);
+            writer.WriteLongValue("now", Now);
             writer.WriteBoolValue("nsfw", Nsfw);
             writer.WriteStringValue("public_key", PublicKey);
             writer.WriteObjectValue<global::Wavvon.Sdk.Generated.Models.HubInfo_rotation>("rotation", Rotation);

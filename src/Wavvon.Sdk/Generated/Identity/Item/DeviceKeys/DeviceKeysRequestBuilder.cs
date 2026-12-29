@@ -47,7 +47,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.DeviceKeys
         {
         }
         /// <summary>
-        /// `pubkey` is an identity id, which is also the roster pubkey of any user who presented a device cert; a raw key with no chain has no devices. Local when this hub is a home hub of the identity. Otherwise `hub` names a hub this one already knows; the hub reads the identity&apos;s designation and control chain from it and the union of its home hubs&apos; lists (cached for ten minutes). `control` carries the chain, so a client verifies every record and cert itself. `last_seen_at` is given only to the owner&apos;s own session.
+        /// `pubkey` is an identity id, which is also the roster pubkey of any user who presented a device cert; a raw key with no chain has no devices. Local when this hub is a home hub of the identity. Otherwise `hub` names a hub this one already knows; the hub reads the identity&apos;s designation and control chain from it and the union of its home hubs&apos; lists (cached for ten minutes; the last list, however old, when no home hub answers). `control` carries the chain, so a client verifies every record and cert itself. `last_seen_at` is given only to the owner&apos;s own session.
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.DeviceKeys"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -85,7 +85,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.DeviceKeys
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// `pubkey` is an identity id, which is also the roster pubkey of any user who presented a device cert; a raw key with no chain has no devices. Local when this hub is a home hub of the identity. Otherwise `hub` names a hub this one already knows; the hub reads the identity&apos;s designation and control chain from it and the union of its home hubs&apos; lists (cached for ten minutes). `control` carries the chain, so a client verifies every record and cert itself. `last_seen_at` is given only to the owner&apos;s own session.
+        /// `pubkey` is an identity id, which is also the roster pubkey of any user who presented a device cert; a raw key with no chain has no devices. Local when this hub is a home hub of the identity. Otherwise `hub` names a hub this one already knows; the hub reads the identity&apos;s designation and control chain from it and the union of its home hubs&apos; lists (cached for ten minutes; the last list, however old, when no home hub answers). `control` carries the chain, so a client verifies every record and cert itself. `last_seen_at` is given only to the owner&apos;s own session.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -134,7 +134,7 @@ namespace Wavvon.Sdk.Generated.Identity.Item.DeviceKeys
             return new global::Wavvon.Sdk.Generated.Identity.Item.DeviceKeys.DeviceKeysRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// `pubkey` is an identity id, which is also the roster pubkey of any user who presented a device cert; a raw key with no chain has no devices. Local when this hub is a home hub of the identity. Otherwise `hub` names a hub this one already knows; the hub reads the identity&apos;s designation and control chain from it and the union of its home hubs&apos; lists (cached for ten minutes). `control` carries the chain, so a client verifies every record and cert itself. `last_seen_at` is given only to the owner&apos;s own session.
+        /// `pubkey` is an identity id, which is also the roster pubkey of any user who presented a device cert; a raw key with no chain has no devices. Local when this hub is a home hub of the identity. Otherwise `hub` names a hub this one already knows; the hub reads the identity&apos;s designation and control chain from it and the union of its home hubs&apos; lists (cached for ten minutes; the last list, however old, when no home hub answers). `control` carries the chain, so a client verifies every record and cert itself. `last_seen_at` is given only to the owner&apos;s own session.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DeviceKeysRequestBuilderGetQueryParameters 
