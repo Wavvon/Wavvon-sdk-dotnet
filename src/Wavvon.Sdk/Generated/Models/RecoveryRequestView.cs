@@ -14,6 +14,8 @@ namespace Wavvon.Sdk.Generated.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The master may still cancel it (capability `recovery.simple`). Absent on older hubs, where it is neither `locked` nor `earlier`.</summary>
+        public bool? Cancellable { get; set; }
         /// <summary>Null until the running hub has announced the request.</summary>
         public long? ClockStartedAt { get; set; }
         /// <summary>The request starts from a policy that was replaced since (capability `recovery.anchored`): every guardian is needed. Absent on older hubs.</summary>
@@ -22,7 +24,7 @@ namespace Wavvon.Sdk.Generated.Models
         public long? ExpiresAt { get; set; }
         /// <summary>The factor_count property</summary>
         public int? FactorCount { get; set; }
-        /// <summary>Every guardian is proven: nobody can cancel it any more.</summary>
+        /// <summary>Every guardian is proven: nobody can cancel it any more. Never true for a policy with one guardian, or one whose guardians a single home hub could all prove.</summary>
         public bool? Locked { get; set; }
         /// <summary>What the recovering device puts in its recovery record&apos;s evidence. Present once vouched.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -111,6 +113,7 @@ namespace Wavvon.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "cancellable", n => { Cancellable = n.GetBoolValue(); } },
                 { "clock_started_at", n => { ClockStartedAt = n.GetLongValue(); } },
                 { "earlier", n => { Earlier = n.GetBoolValue(); } },
                 { "expires_at", n => { ExpiresAt = n.GetLongValue(); } },
@@ -135,6 +138,7 @@ namespace Wavvon.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("cancellable", Cancellable);
             writer.WriteLongValue("clock_started_at", ClockStartedAt);
             writer.WriteBoolValue("earlier", Earlier);
             writer.WriteLongValue("expires_at", ExpiresAt);

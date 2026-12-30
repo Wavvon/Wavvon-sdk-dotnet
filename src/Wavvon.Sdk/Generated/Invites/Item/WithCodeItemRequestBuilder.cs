@@ -33,7 +33,7 @@ namespace Wavvon.Sdk.Generated.Invites.Item
         {
         }
         /// <summary>
-        /// Revoke an invite (manage_invites)
+        /// Revoke an invite (invites.revoke, for one&apos;s own too)
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -50,7 +50,7 @@ namespace Wavvon.Sdk.Generated.Invites.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Revoke an invite (manage_invites)
+        /// Revoke an invite (invites.revoke, for one&apos;s own too)
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
