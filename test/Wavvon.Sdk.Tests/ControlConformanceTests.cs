@@ -250,7 +250,23 @@ public sealed class ControlConformanceTests
         RecoveryEvidence.ValidatePolicy(p);
         var reordered = p with { Factors = [p.Factors[2], p.Factors[0], p.Factors[1]] };
         Assert.Equal(S(v, "signing_bytes"), Hex(RecoveryEvidence.PolicySigningBytes(reordered)));
-        Assert.Throws<ControlChainException>(() => RecoveryEvidence.ValidatePolicy(p with { Threshold = 1 }));
+    }
+
+    [Fact]
+    public void Recovery_policy_rules()
+    {
+        var cases = Vector("recovery_policy_rules")["cases"]!.AsArray();
+        Assert.NotEmpty(cases);
+        foreach (var c in cases)
+        {
+            var json = Policy();
+            json["threshold"] = c!["threshold"]!.GetValue<uint>();
+            json["factors"] = c["factors"]!.DeepClone();
+            var p = As<RecoveryPolicy>(json);
+            var error = Xunit.Record.Exception(() => RecoveryEvidence.ValidatePolicy(p));
+            Assert.True(c["valid"]!.GetValue<bool>() == error is null, $"{c["name"]}: {error?.Message}");
+            Assert.True(error is null or ControlChainException);
+        }
     }
 
     [Fact]
