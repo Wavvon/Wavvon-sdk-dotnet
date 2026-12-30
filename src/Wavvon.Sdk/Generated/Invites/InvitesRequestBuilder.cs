@@ -47,7 +47,7 @@ namespace Wavvon.Sdk.Generated.Invites
         {
         }
         /// <summary>
-        /// Newest first, and only the invites that can still admit someone — an expired or used-up one is returned only with `include_inactive=true`. Paged only on hubs advertising `list.cursor.lists`.
+        /// With `invites.revoke` every invite; with `invites.create` alone only the caller&apos;s own (capability `invites.permissions`; an older hub asks for `invites.manage` and lists all). Newest first, and only the invites that can still admit someone — an expired or used-up one is returned only with `include_inactive=true`. Paged only on hubs advertising `list.cursor.lists`.
         /// </summary>
         /// <returns>A List&lt;global::Wavvon.Sdk.Generated.Models.Invite&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -66,7 +66,7 @@ namespace Wavvon.Sdk.Generated.Invites
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// With `bound_pubkey` set the invite admits that identity and nobody else, and `max_uses` is forced to 1 — a code that names its recipient and admits several people is a contradiction. On hubs advertising `invites.bound`; an older hub ignores the field and mints an ordinary bearer code, which is why a client must test for the string before offering it.Redeeming a bound invite also **satisfies the admission challenge**: an admin naming one key is the human act the challenge asks about, so a client with nobody watching its screen can join a hub that has `challenge_mode` on. A bearer invite buys no such exemption.
+        /// On a hub without the capability `invites.permissions` this takes `invites.manage`.With `bound_pubkey` set the invite admits that identity and nobody else, and `max_uses` is forced to 1 — a code that names its recipient and admits several people is a contradiction. On hubs advertising `invites.bound`; an older hub ignores the field and mints an ordinary bearer code, which is why a client must test for the string before offering it.Redeeming a bound invite also **satisfies the admission challenge**: an admin naming one key is the human act the challenge asks about, so a client with nobody watching its screen can join a hub that has `challenge_mode` on. A bearer invite buys no such exemption.
         /// </summary>
         /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Models.Invite"/></returns>
         /// <param name="body">The request body</param>
@@ -86,7 +86,7 @@ namespace Wavvon.Sdk.Generated.Invites
             return await RequestAdapter.SendAsync<global::Wavvon.Sdk.Generated.Models.Invite>(requestInfo, global::Wavvon.Sdk.Generated.Models.Invite.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Newest first, and only the invites that can still admit someone — an expired or used-up one is returned only with `include_inactive=true`. Paged only on hubs advertising `list.cursor.lists`.
+        /// With `invites.revoke` every invite; with `invites.create` alone only the caller&apos;s own (capability `invites.permissions`; an older hub asks for `invites.manage` and lists all). Newest first, and only the invites that can still admit someone — an expired or used-up one is returned only with `include_inactive=true`. Paged only on hubs advertising `list.cursor.lists`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -105,7 +105,7 @@ namespace Wavvon.Sdk.Generated.Invites
             return requestInfo;
         }
         /// <summary>
-        /// With `bound_pubkey` set the invite admits that identity and nobody else, and `max_uses` is forced to 1 — a code that names its recipient and admits several people is a contradiction. On hubs advertising `invites.bound`; an older hub ignores the field and mints an ordinary bearer code, which is why a client must test for the string before offering it.Redeeming a bound invite also **satisfies the admission challenge**: an admin naming one key is the human act the challenge asks about, so a client with nobody watching its screen can join a hub that has `challenge_mode` on. A bearer invite buys no such exemption.
+        /// On a hub without the capability `invites.permissions` this takes `invites.manage`.With `bound_pubkey` set the invite admits that identity and nobody else, and `max_uses` is forced to 1 — a code that names its recipient and admits several people is a contradiction. On hubs advertising `invites.bound`; an older hub ignores the field and mints an ordinary bearer code, which is why a client must test for the string before offering it.Redeeming a bound invite also **satisfies the admission challenge**: an admin naming one key is the human act the challenge asks about, so a client with nobody watching its screen can join a hub that has `challenge_mode` on. A bearer invite buys no such exemption.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -136,7 +136,7 @@ namespace Wavvon.Sdk.Generated.Invites
             return new global::Wavvon.Sdk.Generated.Invites.InvitesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Newest first, and only the invites that can still admit someone — an expired or used-up one is returned only with `include_inactive=true`. Paged only on hubs advertising `list.cursor.lists`.
+        /// With `invites.revoke` every invite; with `invites.create` alone only the caller&apos;s own (capability `invites.permissions`; an older hub asks for `invites.manage` and lists all). Newest first, and only the invites that can still admit someone — an expired or used-up one is returned only with `include_inactive=true`. Paged only on hubs advertising `list.cursor.lists`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class InvitesRequestBuilderGetQueryParameters 

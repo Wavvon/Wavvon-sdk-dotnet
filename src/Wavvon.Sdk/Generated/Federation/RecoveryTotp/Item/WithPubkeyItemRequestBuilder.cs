@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using Wavvon.Sdk.Generated.Federation.RecoveryTotp.Item.Item;
 namespace Wavvon.Sdk.Generated.Federation.RecoveryTotp.Item
 {
     /// <summary>
@@ -16,6 +17,18 @@ namespace Wavvon.Sdk.Generated.Federation.RecoveryTotp.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithPubkeyItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>Gets an item from the Wavvon.Sdk.Generated.federation.recoveryTotp.item.item collection</summary>
+        /// <param name="position">Unique identifier of the item</param>
+        /// <returns>A <see cref="global::Wavvon.Sdk.Generated.Federation.RecoveryTotp.Item.Item.WithFactor_ItemRequestBuilder"/></returns>
+        public global::Wavvon.Sdk.Generated.Federation.RecoveryTotp.Item.Item.WithFactor_ItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                urlTplParams.Add("factor_id", position);
+                return new global::Wavvon.Sdk.Generated.Federation.RecoveryTotp.Item.Item.WithFactor_ItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Wavvon.Sdk.Generated.Federation.RecoveryTotp.Item.WithPubkeyItemRequestBuilder"/> and sets the default values.
         /// </summary>

@@ -298,19 +298,19 @@ internal sealed record RecoveryEvidence
     }
 
     /// <summary>
-    /// The rules every hub applies: at least two guardians, a threshold in 2..guardians, a wait of a
-    /// day or more, well-formed guardian data, and no single home hub able to reach the threshold.
+    /// The rules every hub applies: at least one guardian, a threshold in 1..guardians, a wait of a
+    /// day or more and well-formed guardian data.
     /// </summary>
     public static void ValidatePolicy(RecoveryPolicy p)
     {
         var factors = p.Factors;
-        if (factors.Count < 2)
+        if (factors.Count == 0)
         {
-            throw new ControlChainException("a policy needs at least 2 guardians");
+            throw new ControlChainException("a policy needs at least 1 guardian");
         }
-        if (p.Threshold < 2 || p.Threshold > factors.Count)
+        if (p.Threshold < 1 || p.Threshold > factors.Count)
         {
-            throw new ControlChainException("the threshold must be between 2 and the number of guardians");
+            throw new ControlChainException("the threshold must be between 1 and the number of guardians");
         }
         if (p.WaitSeconds < MinWaitSeconds)
         {
@@ -333,15 +333,6 @@ internal sealed record RecoveryEvidence
                 throw new ControlChainException("factor ids must be distinct and non-empty");
             }
             ValidateFactor(f, hubs);
-        }
-        var totp = factors.Count(f => f.Kind == "totp");
-        foreach (var h in p.HomeHubs)
-        {
-            var own = factors.Count(f => f.Kind == "admin" && f.AdminHub == h.HubPubkey);
-            if (totp + own >= p.Threshold)
-            {
-                throw new ControlChainException($"home hub {h.Url} could reach the threshold alone");
-            }
         }
     }
 
